@@ -1192,3 +1192,13 @@
   color: var(--ricepaper);
 }
 
+
+/* Our Portfolio senza filtri rapidi (30/11/2026, Chiara dopo la call: pagina
+   pulita e lineare). Sul telefono lo spazio tra il testo e le schede veniva
+   dal margine dei filtri (le schede hanno margin-top 0): ora lo dà il testo.
+   Su desktop le schede hanno già --title-gap sopra */
+@media (max-width: 599.98px) {
+  .dv-port .dv-port-text + .np-cards {
+    margin-top: 1.75rem;
+  }
+}

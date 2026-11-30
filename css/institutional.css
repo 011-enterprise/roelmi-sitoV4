@@ -425,3 +425,17 @@
 .in-card-bg::after {
   background-color: rgba(247, 243, 235, 0.45);
 }
+
+/* Niente loghi né sigilli (30/11/2026, cliente: non hanno i loghi e non li
+   vogliono). La scheda torna a una colonna: titolo, testo, link in fondo */
+.in-card {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "text"
+    "links";
+}
+
+.in-card-title {
+  align-self: start;
+}
