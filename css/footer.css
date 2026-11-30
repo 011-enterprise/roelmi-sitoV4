@@ -724,3 +724,24 @@
     flex-wrap: wrap;
   }
 }
+
+/* Colonna Subsidiaries (30/11/2026, cliente: le filiali sono una tendina del
+   menu e hanno una pagina ciascuna; nel footer una colonna con le 4 filiali,
+   tolta la voce "Subsidiaries" da Company). Quattro colonne dopo il logo;
+   sul tablet logo sopra e quattro colonne; sul telefono una colonna a
+   tendine come prima (le regole qui sotto vengono dopo quelle sopra) */
+.ft-main {
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1023.98px) {
+  .ft-main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 699.98px) {
+  .ft-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

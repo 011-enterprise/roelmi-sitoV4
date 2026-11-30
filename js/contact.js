@@ -12,7 +12,8 @@
   'use strict';
 
   /* Ora locale delle sedi */
-  var times = Array.prototype.slice.call(document.querySelectorAll('.ct-office-time time[data-tz]'));
+  // 30/11/2026: anche le pagine delle filiali (.local-time, genera-filiali.js)
+  var times = Array.prototype.slice.call(document.querySelectorAll('.ct-office-time time[data-tz], .local-time time[data-tz]'));
   function drawTimes() {
     var now = new Date();
     times.forEach(function (t) {
@@ -30,6 +31,17 @@
   if (times.length && window.Intl) {
     drawTimes();
     window.setInterval(drawTimes, 30000);
+  }
+
+  /* Region già scelta (30/11/2026): dalle pagine delle filiali il bottone
+     "Write to our team" porta a contact.html?region=EMEA (NA, APAC…).
+     Si sceglie l opzione che inizia con quel codice; chi scrive può cambiarla */
+  var region = document.getElementById('ctRegion');
+  var wanted = (window.location.search.match(/[?&]region=([A-Z]+)/) || [])[1];
+  if (region && wanted) {
+    Array.prototype.forEach.call(region.options, function (o) {
+      if (o.value.indexOf(wanted + ' ') === 0) region.value = o.value;
+    });
   }
 
   /* Sedi a tendina sul telefono */
