@@ -154,7 +154,7 @@
     --mol-w: 72px;
     grid-column: 1;
     grid-row: 1;
-    justify-self: start;
+    justify-self: center;   /* 01/12/2026 (Chiara): centrata su tablet e telefono, come le gocce della NIP (prima a sinistra) */
   }
 
   .cp-hero .page-stage-title {

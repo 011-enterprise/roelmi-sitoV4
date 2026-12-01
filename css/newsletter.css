@@ -396,3 +396,14 @@
   line-height: 1.5;
   color: var(--hard-grey);   /* sul vetro chiaro sopra la texture: niente grigio secondario */
 }
+
+/* Etichetta Email su telefono (01/12/2026, screenshot di Chiara: "Email
+   address" attaccata al bordo del campo). Sotto 480px il campo diventa una
+   pillola a sé con il suo bordo e il rientro 1.25rem (base.css): l etichetta
+   partiva da 0 e toccava il bordo. Ora parte dove parte il testo */
+@media (max-width: 479.98px) {
+  .nl-label.nl-label--in {
+    left: calc(1.25rem + 1px);
+    right: calc(1.25rem + 1px);
+  }
+}
