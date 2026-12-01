@@ -382,3 +382,71 @@
   aspect-ratio: 16 / 9;
   border-radius: var(--r-card);
 }
+
+/* ==========================================================================
+   Progetti di Cooperation & R&D Activities (01/12/2026): stesso template
+   Articolo, tre blocchi in più (genera-articolo.js, contesto PROJ)
+   ========================================================================== */
+
+/* Dati del bando: righe con linea sottile, etichetta piccola sopra */
+.ar-facts {
+  border-top: 1px solid var(--line);
+}
+
+.ar-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.35rem clamp(1rem, 0.5rem + 2vw, 2rem);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ar-fact dt {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);   /* 6.2:1 su Ricepaper */
+}
+
+.ar-fact dd {
+  line-height: 1.6;
+}
+
+/* Loghi dei finanziatori: fondo BIANCO (eccezione alla palette: sono loghi,
+   e le regole di pubblicità UE li vogliono su fondo bianco), così anche la
+   striscia JPG di NINSOLA, già bianca, non si stacca */
+.ar-logos {
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-inner);
+  background-color: #FFFFFF;
+}
+
+.ar-logos img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Frase obbligatoria dell UE sotto i loghi */
+.ar-note {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ar-col > .ar-facts + h2 {
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+}
+
+@media (max-width: 599.98px) {
+  .ar-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}

@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Cooperation & R&D Activities: cooperation.html (01/12/2026, generatore
+   ../SITO 4 - strumenti/genera-cooperazione.js). Apertura .page-hero,
+   schede del Blog (blog.css + blog-page.css), chiusura .cta-band: qui solo
+   il sottotitolo dei progetti conclusi e la tinta della chiusura.
+   I singoli progetti usano il template Articolo (article.css)
+   ========================================================================== */
+
+/* "Concluded projects": secondo titolo nella stessa sezione Ocean,
+   Iwona come i titoli, più piccolo del titolo di sezione */
+.cp-subtitle {
+  margin-top: var(--section-y);
+  font-family: var(--font-display);
+  font-size: var(--fs-large);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-tight);
+  color: var(--fg);   /* Ricepaper su Ocean 4.70:1, testo grande */
+}
+
+.cp-subtitle + .blog-grid {
+  margin-top: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+}
+
+/* Chiusura: polvere bianca tinta Cerulean in moltiplica (come Markets) */
+.cp-close .cta-band-bg {
+  background-color: var(--cerulean);
+}
+
+.cp-close .cta-band-bg img {
+  mix-blend-mode: multiply;
+}
