@@ -12,9 +12,13 @@
 (function () {
   'use strict';
 
-  var btn = document.querySelector('.pd-watch');
+  // 01/12/2026: due bottoni aprono la stessa finestra, "Watch the video"
+  // nei Technical details (.pd-watch) e la seconda CTA dell apertura
+  // (data-video-open); alla chiusura il fuoco torna a quello usato
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.pd-watch, [data-video-open]'));
   var dialog = document.getElementById('pdVideo');
-  if (!btn || !dialog || typeof dialog.showModal !== 'function') return;
+  if (!btns.length || !dialog || typeof dialog.showModal !== 'function') return;
+  var opener = btns[0];
 
   var frame = dialog.querySelector('.pd-video-frame');
   var src = frame.getAttribute('data-video-src');
@@ -44,9 +48,12 @@
     frame.innerHTML = placeholder;
   }
 
-  btn.addEventListener('click', function () {
-    load();
-    dialog.showModal();
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      opener = b;
+      load();
+      dialog.showModal();
+    });
   });
 
   dialog.querySelector('[data-video-close]').addEventListener('click', function () {
@@ -60,6 +67,6 @@
 
   dialog.addEventListener('close', function () {
     unload();
-    btn.focus();
+    opener.focus();
   });
 })();

@@ -324,3 +324,248 @@ html.motion-paused .sb-other-arrow {
     grid-row: 1 / span 3;
   }
 }
+
+/* ==========================================================================
+   Filiale con i contenuti del suo sito (01/12/2026, per ora USA da
+   roelmiusa.com), seconda versione (Chiara: "coerente con il sito nuovo,
+   non una ricreazione del loro sito"): apertura con la polvere e il logo,
+   box Why (componente di careers.css), ROELMI GROUP su Ocean, fascia NIP
+   comune, contatti con telefono, email e documenti
+   ========================================================================== */
+
+/* Apertura: polvere-logo4 (rosa Antique con la goccia del logo), niente
+   tinta; goccia a destra, fuori dal vetro (come Careers e About) */
+.sb-hero .page-stage-media.sb-hero-media {
+  background-color: transparent;
+}
+
+.sb-hero-media img {
+  mix-blend-mode: normal;
+  object-position: 85% 50%;
+}
+
+.sb-hero-sub {
+  margin-top: 0.6rem;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+/* Box Why dopo la descrizione: un solo spazio (due sezioni chiare) */
+.sb-desc + .sb-why {
+  padding-top: 0;
+}
+
+/* ROELMI GROUP su Ocean, seconda versione (01/12/2026, Chiara: "troppo
+   semplice, i loghi in bianco"). Tre colonne senza schede, separate da
+   linee sottili Ricepaper; loghi bianchi (PNG resi Ricepaper con lo sfondo
+   trasparente, simbolo ROELMI con i colori del logo in Ricepaper); mercato
+   piccolo, frase in Iwona, link con freccia. Testi Ricepaper su Ocean 4.70:1.
+   Tutta la colonna è cliccabile; al passaggio la sottolineatura si
+   ispessisce e la freccia scorre (la prima colonna non ha margine a
+   sinistra, per allinearsi al titolo: niente velo di sfondo) */
+.sb-group {
+  overflow: hidden;
+}
+
+/* Goccia del logo enorme e tenue dietro la sezione, tagliata a destra */
+.sb-group-drop {
+  position: absolute;
+  top: 50%;
+  right: -6%;
+  z-index: 0;
+  width: clamp(260px, 30vw, 460px);
+  aspect-ratio: 520 / 760;   /* goccia piena del sito */
+  background-color: var(--ricepaper);
+  opacity: 0.07;
+  -webkit-mask: var(--drop-full) center / contain no-repeat;
+  mask: var(--drop-full) center / contain no-repeat;
+  transform: translateY(-50%) rotate(12deg);
+  pointer-events: none;
+}
+
+.sb-group .container {
+  position: relative;
+  z-index: 1;
+}
+
+.sb-group-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--title-gap);
+  border-top: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line-on-dark);
+}
+
+.sb-group-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  color: var(--fg);
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.sb-group-col + .sb-group-col {
+  border-left: 1px solid var(--line-on-dark);
+}
+
+.sb-group-col:first-child {
+  padding-left: 0;
+}
+
+/* Logo bianco: stessa altezza per tutti, allineato a sinistra */
+.sb-group-mark {
+  height: clamp(36px, 1.5rem + 1.5vw, 52px);
+  margin-bottom: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+
+.sb-group-mark img,
+.sb-group-mark svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.sb-group-mark svg {
+  aspect-ratio: 753.85 / 143.19;
+}
+
+/* Simbolo ufficiale ROELMI HPC in negativo (come sul Ocean del footer di un
+   tempo): grigio e azzurro del logo diventano Ricepaper */
+.sb-group-logo-svg {
+  --logo-ink: var(--ricepaper);
+  --logo-accent: var(--ricepaper);
+  color: var(--ricepaper);
+}
+
+.sb-group-market {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.sb-group-text {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-large);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--ls-tight);
+}
+
+.sb-group-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: var(--fs-cta);
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sb-group-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;   /* tutta la colonna è il link */
+}
+
+.sb-group-link::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask: var(--arrow-right) center / contain no-repeat;
+  mask: var(--arrow-right) center / contain no-repeat;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.sb-group-link:focus-visible {
+  outline: none;
+}
+
+.sb-group-col:has(.sb-group-link:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sb-group-col:hover .sb-group-link {
+    text-decoration-thickness: 2px;
+  }
+
+  .sb-group-col:hover .sb-group-link::after {
+    transform: translateX(3px);
+  }
+}
+
+.motion-paused .sb-group-col,
+.motion-paused .sb-group-link::after {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-group-col,
+  .sb-group-link::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .sb-group-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-group-col,
+  .sb-group-col:first-child {
+    padding-inline: 0;
+  }
+
+  .sb-group-col + .sb-group-col {
+    border-left: 0;
+    border-top: 1px solid var(--line-on-dark);
+  }
+}
+
+/* Contatti: link di telefono, email e documenti */
+.sb-contact-row dd a {
+  color: var(--hard-grey);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sb-contact-row dd a:hover {
+  color: var(--ocean);
+}
+
+.sb-contact-row dd a:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 2px;
+}
+
+.sb-docs {
+  display: grid;
+  gap: 0.35rem;
+}
+
+
+/* Revisione degli spazi (01/12/2026, Chiara: "spazi tutti sballati",
+   skill frontend-design). Regola del sito: tra sezioni chiare un solo
+   --section-y, tra due blocchi della stessa sezione --section-y, tra titolo
+   e contenuto --title-gap.
+   1. Il riquadro del box Why ereditava da Careers margin-top --title-gap
+      (lì segue la frase d introduzione): qui segue la sezione descrizione,
+      che ha già il suo spazio sotto → lo spazio era doppio */
+.sb-why .cr-why-stage {
+  margin-top: 0;
+}
+
+/* 2. Fascia NIP su theme-soft: tolte le macchie pastello del tema (come in
+   About, .ab-nip-sec): restava il gradiente Olive più le macchie */
+.sb-nip {
+  background-image: none;
+}

@@ -334,3 +334,10 @@
     opacity: 1 !important;
   }
 }
+
+/* Revisione degli spazi (01/12/2026): tra la frase d introduzione e il
+   riquadro sono due blocchi della stessa sezione → --section-y come nel
+   resto del sito (prima --title-gap, lo spazio dei titoli) */
+.cr-why-intro + .cr-why-stage {
+  margin-top: var(--section-y);
+}

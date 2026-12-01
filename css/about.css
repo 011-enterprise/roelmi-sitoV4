@@ -1327,3 +1327,53 @@
 .ab-partners + .ab-close {
   padding-top: 0;
 }
+
+/* Loghi veri di Membership e Partnership (01/12/2026, dal sito attuale, in
+   images/loghi/). Scheda a fondo BIANCO (eccezione alla palette: sono loghi
+   con fondo bianco, sul Ricepaper si vedrebbe il rettangolo), filo sottile al
+   posto del tratteggio del segnaposto; logo intero dentro la scheda.
+   La prima lista ha alt = nome dell associazione/azienda.
+   Correzione (stesso giorno, screenshot di Chiara: "troppo grandi"): schede
+   più piccole e basse, 2:1. min-height 0 + overflow: senza, l altezza del
+   file del logo vinceva sulla proporzione e le schede diventavano quadrate */
+.ab-logo.ab-logo--img {
+  width: clamp(150px, 6rem + 6vw, 210px);
+  aspect-ratio: 2 / 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.6rem, 0.4rem + 0.5vw, 0.9rem) clamp(0.9rem, 0.6rem + 0.8vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-inner);
+  background-color: #FFFFFF;
+}
+
+/* Il logo è posizionato dentro la scheda con misure in percentuale della
+   scheda stessa (che ha un altezza certa, dalla proporzione 2:1) e si
+   rimpicciolisce per starci intero (contain). Correzione: dentro la griglia
+   il 100% di altezza non si risolveva, il logo restava alla sua misura
+   naturale e la scheda lo tagliava */
+.ab-logo.ab-logo--img {
+  position: relative;
+  --logo-px: clamp(0.9rem, 0.6rem + 0.8vw, 1.25rem);
+  --logo-py: clamp(0.6rem, 0.4rem + 0.5vw, 0.9rem);
+}
+
+.ab-logo--img img {
+  position: absolute;
+  top: var(--logo-py);
+  left: var(--logo-px);
+  width: calc(100% - 2 * var(--logo-px));
+  height: calc(100% - 2 * var(--logo-py));
+  object-fit: contain;
+}
+
+/* Quattro copie della lista (una letta, tre aria-hidden) invece di due: con
+   pochi loghi (Partnership, 6) due copie erano più corte dello schermo e a
+   destra restava un buco. Lo scorrimento sposta di una lista = un quarto */
+.ab-partners-track--x4 {
+  animation-name: ab-partners-scroll-x4;
+}
+
+@keyframes ab-partners-scroll-x4 {
+  to { transform: translate3d(-25%, 0, 0); }
+}
