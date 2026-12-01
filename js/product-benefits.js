@@ -15,8 +15,10 @@
 
   var stage = document.querySelector('[data-benefits]');
   if (!stage) return;
-  var items = Array.prototype.slice.call(stage.querySelectorAll('.pd-benefit'));
-  var list = stage.querySelector('.pd-benefit-list');
+  // 01/12/2026: anche il box "Why work with us?" di Careers (data-benefit /
+  // data-benefit-list), stessa animazione
+  var items = Array.prototype.slice.call(stage.querySelectorAll('.pd-benefit, [data-benefit]'));
+  var list = stage.querySelector('.pd-benefit-list, [data-benefit-list]');
   var hoverMq = window.matchMedia('(hover: hover) and (pointer: fine)');
   var ticking = false;
 

@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Careers: careers.html (01/12/2026, generatore
+   ../SITO 4 - strumenti/genera-careers.js). Apertura .page-hero (base.css),
+   modulo con form.css / form.js come i Contatti. Qui solo:
+   - bottoni nel vetro dell apertura
+   - Why work with us?: riquadro con la polvere e tre vetri chiari (come i
+     Key benefits delle pagine prodotto)
+   - Join us: testo a sinistra, pannello di vetro chiaro con il modulo
+   Contrasti: Hard Grey su Ricepaper e sul vetro chiaro ≥ 12:1, grigio
+   secondario su Ricepaper 6.2:1
+   ========================================================================== */
+
+/* Titoli di sezione (come le altre pagine) */
+.cr-section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--ls-title);
+  color: var(--hard-grey);
+}
+
+.cr-section-title span:not(.eyebrow) {
+  display: block;
+  margin-top: 1rem;
+}
+
+/* 1 · Apertura: i due bottoni sotto la frase */
+.cr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   2 · Why work with us?
+   -------------------------------------------------------------------------- */
+.cr-why {
+  padding-top: 0;   /* un solo spazio dopo l apertura */
+}
+
+/* Frase del sito attuale come le descrizioni sotto le aperture */
+.cr-why-intro {
+  max-width: 56ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 0.98rem + 1.02vw, 2.02rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+  color: var(--hard-grey);
+}
+
+.cr-why-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--title-gap);
+  margin-top: var(--title-gap);
+  padding: var(--stage-pad);
+  border-radius: var(--r-stage);
+}
+
+/* Polvere bianca tinta Cerulean in moltiplica, come i Key benefits */
+.cr-why-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--cerulean);
+}
+
+.cr-why-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+/* Vetro chiaro (titolo e i tre punti) */
+.cr-why-head,
+.cr-reason {
+  border-radius: var(--r-card);
+  background-color: rgba(247, 243, 235, 0.72);
+  background-image: var(--glass-light-sheen);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-light-line);
+  color: var(--hard-grey);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cr-why-head,
+  .cr-reason {
+    background-color: rgba(247, 243, 235, 0.9);
+  }
+}
+
+.cr-why-head {
+  justify-self: start;
+  max-width: 100%;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.cr-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  margin-top: clamp(4rem, 2rem + 8vw, 10rem);   /* lascia vedere la polvere */
+}
+
+.cr-reason {
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+.cr-reason-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.cr-reason p {
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   3 · Join us
+   -------------------------------------------------------------------------- */
+.cr-join-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.cr-text {
+  max-width: 40ch;
+  margin-top: var(--title-gap);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--hard-grey);
+}
+
+.cr-join-actions {
+  margin-top: 1.5rem;
+}
+
+/* Pannello del modulo: vetro chiaro come quello dei Contatti */
+.cr-form-panel {
+  padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--r-card);
+  background-color: rgba(247, 243, 235, 0.72);
+  background-image: var(--glass-light-sheen);
+  box-shadow: var(--glass-light-line), 0 0 0 1px var(--line), 0 24px 48px rgba(25, 25, 25, 0.08);
+}
+
+.cr-form-panel:focus {
+  outline: none;   /* il fuoco arriva qui dal bottone "Submit your resume": il primo campo è il passo successivo */
+}
+
+.cr-form-panel:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 4px;
+}
+
+.cr-form-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-large);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-tight);
+  color: var(--hard-grey);
+}
+
+.cr-form-panel .fm-note {
+  margin-top: 0.6rem;
+}
+
+.cr-form-panel .fm-form {
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023.98px) {
+  .cr-reasons {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: clamp(2rem, 1rem + 6vw, 5rem);
+  }
+
+  .cr-join-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .cr-section-title {
+    font-size: 2rem;
+  }
+
+  .cr-why-intro {
+    max-width: none;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .cr-hero-actions .btn,
+  .cr-join-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Immagini colorate e animazione (01/12/2026, Chiara: "immagini tutte
+   bianche, serve un po di animazione"; il box come i Key benefits)
+   ========================================================================== */
+
+/* Apertura: polvere-logo1 (verde Olive) ferma (01/12/2026, Chiara: niente animazione,
+   la polvere con il logo come About). La goccia sta a destra a metà altezza:
+   inquadratura agganciata a destra, il vetro a sinistra non la copre
+   (come le altre polveri con il logo) */
+.cr-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 85% 50%;
+}
+
+/* Why work with us?: texture-17 (gel pastello della palette) senza tinta */
+.cr-why-bg {
+  background-color: transparent;
+}
+
+.cr-why-bg img {
+  mix-blend-mode: normal;
+  transform: translate3d(calc(var(--bx, 0) * -18px), calc(var(--by, 0) * -18px), 0) scale(1.08);
+  transition: transform 0.8s var(--ease-out);
+}
+
+/* Numero del punto (decorativo), come i Key benefits su vetro chiaro */
+.cr-reason-n {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(25, 25, 25, 0.55);
+  border-radius: 50%;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ls-caps);
+  color: var(--hard-grey);
+  transition:
+    background-color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out);
+}
+
+.cr-reason {
+  transition:
+    -webkit-backdrop-filter 0.7s var(--ease-out),
+    backdrop-filter 0.7s var(--ease-out),
+    box-shadow 0.6s var(--ease-out),
+    translate 0.7s var(--ease-out),
+    opacity 0.7s var(--ease-out);
+}
+
+/* Fuoco (scroll, js/product-benefits.js) o mouse: meno sfocato, sollevato,
+   numero pieno. La tinta del vetro non cambia: il testo resta ≥ 4.5:1 */
+.cr-reason.is-focus,
+.cr-reason:hover {
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 243, 235, 0.7),
+    0 18px 36px rgba(25, 25, 25, 0.25);
+  translate: 0 -6px;
+}
+
+.cr-reason.is-focus .cr-reason-n,
+.cr-reason:hover .cr-reason-n {
+  border-color: var(--hard-grey);
+  background-color: var(--hard-grey);
+  color: var(--ricepaper);
+}
+
+@media (hover: none) {
+  .cr-reason:hover:not(.is-focus) {
+    translate: none;
+    box-shadow: var(--glass-light-line);
+  }
+
+  .cr-reason:hover:not(.is-focus) .cr-reason-n {
+    border-color: rgba(25, 25, 25, 0.55);
+    background-color: transparent;
+    color: var(--hard-grey);
+  }
+}
+
+/* Entrata: i tre vetri arrivano dal basso uno dopo l altro (solo con JS e
+   movimento); finita l entrata (.is-done) niente ritardi */
+.cr-why-stage.is-animated:not(.is-in) .cr-reason {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+.cr-why-stage.is-animated .cr-reason:nth-child(2) { transition-delay: 0s, 0s, 0s, 0.12s, 0.12s; }
+.cr-why-stage.is-animated .cr-reason:nth-child(3) { transition-delay: 0s, 0s, 0s, 0.24s, 0.24s; }
+.cr-why-stage.is-done .cr-reason { transition-delay: 0s; }
+
+/* Fermo (Stop animation / reduced-motion) */
+.motion-paused .cr-why-bg img {
+  transform: scale(1.08) !important;
+}
+
+.motion-paused .cr-reason {
+  translate: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-why-bg img,
+  .cr-reason {
+    transition: none;
+  }
+
+  .cr-reason {
+    translate: none !important;
+    opacity: 1 !important;
+  }
+}
