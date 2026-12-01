@@ -30,3 +30,138 @@
 .cp-close .cta-band-bg img {
   mix-blend-mode: multiply;
 }
+
+/* ==========================================================================
+   Molecola dell apertura (01/12/2026, Chiara: animazione come le tre gocce
+   della pagina NIP, a tema R&D). Nel vetro chiaro, a destra di titolo e
+   frase (sotto i 900px sopra il titolo). Sei atomi nei colori della
+   palette con il filo Hard Grey (sul vetro chiaro è il filo a dare il
+   contrasto, come i punti della mappa), legami Hard Grey, goccia del logo
+   al centro. Decorativa (aria-hidden).
+   Movimento: una volta sola, ~3.4 s (atomi che arrivano, legami che si
+   disegnano, goccia), poi ferma: sotto i 5 secondi, niente bottone Stop.
+   Stato di base = molecola già formata: è quello che si vede con
+   Stop animation, reduced-motion e senza JS
+   ========================================================================== */
+.cp-hero .page-stage-glass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  align-items: center;
+}
+
+.cp-hero .page-stage-title,
+.cp-hero .page-stage-lead {
+  grid-column: 1;
+}
+
+.cp-mol {
+  --mol-w: clamp(92px, 3.5rem + 4vw, 136px);
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: var(--mol-w);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.cp-mol svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cp-bond {
+  fill: none;
+  stroke: var(--hard-grey);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.cp-bond--inner {
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+/* 01/12/2026 (Chiara): atomi senza contorno, come le gocce della NIP */
+.cp-atom {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cp-atom--ocean    { fill: var(--ocean); }
+.cp-atom--olive    { fill: var(--olive); }
+.cp-atom--cerulean { fill: var(--cerulean); }
+.cp-atom--antique  { fill: var(--antique); }
+
+/* Goccia del logo al centro, nel suo azzurro (regola del brand) */
+.cp-mol-drop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18%;
+  aspect-ratio: 520 / 760;   /* goccia piena del sito (--drop-full) */
+  background-color: var(--logo-blue);
+  -webkit-mask: var(--drop-full) center / contain no-repeat;
+  mask: var(--drop-full) center / contain no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .cp-atom {
+    animation: cp-atom-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--i) * 0.1s) both;
+  }
+
+  html:not(.motion-paused) .cp-bond {
+    animation: cp-bond-draw 0.35s ease-out calc(1.5s + var(--i) * 0.18s) both;
+  }
+
+  html:not(.motion-paused) .cp-bond--inner {
+    animation-delay: calc(1.6s + var(--i) * 0.18s);
+  }
+
+  html:not(.motion-paused) .cp-mol-drop {
+    animation: cp-drop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.8s both;
+  }
+}
+
+@keyframes cp-atom-in {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes cp-bond-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes cp-drop-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Tablet e telefono: la molecola sopra il titolo, più piccola */
+@media (max-width: 899.98px) {
+  .cp-hero .page-stage-glass {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .cp-mol {
+    --mol-w: 72px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .cp-hero .page-stage-title {
+    grid-row: 2;
+  }
+
+  .cp-hero .page-stage-lead {
+    grid-row: 3;
+  }
+}
