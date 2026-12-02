@@ -104,7 +104,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -164,7 +164,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -251,10 +251,10 @@
          ================================================================== -->
     <section class="pd-desc section theme-light grain" aria-labelledby="pd-desc-title">
       <div class="container">
-        <h2 class="pd-section-title" id="pd-desc-title">
+        <div class="pd-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>The product</span>
-          <span data-reveal data-reveal-delay="0.1">What is TechnoHYAL HyaPearl and what does it do</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="pd-desc-title"><span data-reveal data-reveal-delay="0.1">What is TechnoHYAL HyaPearl and what does it do</span>
+        </h2></div>
         <p class="pd-statement" data-scroll-words>TechnoHYAL HyaPearl is the combination of <strong class="accent">second-generation sodium hyaluronate</strong>, obtained through fermentation and specific fractionation processes, with a <strong class="accent">lipophilic matrix derived from food industry by-products</strong>.</p>
         <p class="pd-desc-more" data-reveal>TechnoHYAL HyaPearl makes HA lipo-available, allowing its hydrating properties to be incorporated into oily and anhydrous cosmetic formulations. It rapidly penetrates the epidermal tissues starting just 30 minutes after application, significantly and lastingly increasing lip hydration and providing deep skin comfort. Furthermore, it strengthens the skin barrier and gives formulas a soft, smooth feel.</p>
       </div>
@@ -283,10 +283,10 @@
             <img src="images/prodotti/key-benefits/technohyal-hyapearl.jpg" alt="" loading="lazy" decoding="async">
           </div>
 
-          <h2 class="pd-section-title pd-benefits-head glass" id="pd-benefits-title" data-reveal>
+          <div class="pd-section-title pd-benefits-head glass eyebrow-head" data-reveal>
             <span class="eyebrow">Why choose it</span>
-            <span>Key benefits</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="pd-benefits-title"><span>Key benefits</span>
+          </h2></div>
 
           <ul class="pd-benefit-list">
             <li class="pd-benefit glass">
@@ -315,10 +315,10 @@
     <section class="pd-tech section theme-light grain" id="technical-details" aria-labelledby="pd-tech-title">
       <div class="container">
         <div class="pd-tech-head">
-          <h2 class="pd-section-title" id="pd-tech-title">
+          <div class="pd-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Technical data</span>
-            <span data-reveal data-reveal-delay="0.1">Technical details</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="pd-tech-title"><span data-reveal data-reveal-delay="0.1">Technical details</span>
+          </h2></div>
         </div>
 
         <div class="pd-tech-layout">
@@ -377,10 +377,10 @@
         <!-- Titolo a sinistra, link al Finder a destra sulla stessa riga
              (04/11/2026, Chiara: niente bottone grande sotto le schede) -->
         <div class="pd-related-head">
-          <h2 class="pd-section-title" id="pd-related-title">
+          <div class="pd-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>More ingredients</span>
-            <span data-reveal data-reveal-delay="0.1">Related products</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="pd-related-title"><span data-reveal data-reveal-delay="0.1">Related products</span>
+          </h2></div>
           <!-- Stop del liquido delle schede nella riga del titolo, a destra (26/11/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
             <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
@@ -412,7 +412,7 @@
          ================================================================== -->
     <section class="pd-contact pd-color section theme-light grain" style="--pd-tint: #9C9C9C" id="contact" aria-labelledby="pd-contact-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="pd-contact-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -427,7 +427,7 @@
               <a class="btn btn--outline" href="formulation-area.html">Formulation Area</a>   <!-- 25/11/2026 (cliente): nutra = Symphony, Formulation Area solo per i cosmetici -->
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -537,6 +537,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata su telefono -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/product-picto.js" defer></script>
   <script src="js/force-field.js" defer></script>
   <script src="js/product-charts.js" defer></script>

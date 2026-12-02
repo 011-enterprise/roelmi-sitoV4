@@ -99,7 +99,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -159,7 +159,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -205,10 +205,10 @@
             <img class="dv-hero-img dv-hero-img--nutra-olive" src="images/texture/polvere-13.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="dv-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Markets</span>
-              <span>Nutraceutical</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="dv-title"><span>Nutraceutical</span>
+            </h1></div>
             <p class="page-stage-lead">Mind and body wellbeing from the inside-out</p>
             <div class="dv-hero-actions">
               <a class="btn btn--solid" href="ingredient-finder.html?market=Nutraceutical">Discover the ingredients</a>
@@ -224,10 +224,10 @@
          ================================================================== -->
     <section class="dv-desc section theme-light grain" aria-labelledby="dv-desc-title">
       <div class="container">
-        <h2 class="dv-section-title" id="dv-desc-title">
+        <div class="dv-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>About the division</span>
-          <span data-reveal data-reveal-delay="0.1">Mind and body wellbeing from the inside-out</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="dv-desc-title"><span data-reveal data-reveal-delay="0.1">Mind and body wellbeing from the inside-out</span>
+        </h2></div>
         <p class="dv-statement" data-scroll-words>Health is a state of <strong class="accent">complete harmony between body, mind and spirit</strong>. We offer customers access to enhance the best <strong class="accent">natural ingredient-based and sustainable solutions</strong> with a wide range of components, active ingredients, and foods with <strong class="accent">positive effects for health</strong>, prevention, and treatment of diseases.</p>
       </div>
     </section>
@@ -238,10 +238,10 @@
          ================================================================== -->
     <section class="dv-tech-sec section theme-light grain" aria-labelledby="dv-tech-title">
       <div class="container">
-        <h2 class="dv-section-title" id="dv-tech-title">
+        <div class="dv-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Our technologies</span>
-          <span data-reveal data-reveal-delay="0.1">Biotech &amp; Nature</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="dv-tech-title"><span data-reveal data-reveal-delay="0.1">Biotech &amp; Nature</span>
+        </h2></div>
         <!-- 12/11/2026 (Chiara): su desktop l immagine resta ferma a sinistra
              (colonna sticky) mentre il testo scorre a destra; arrivando a
              Nature l immagine cambia con una dissolvenza (js/division.js).
@@ -286,10 +286,10 @@
     <section class="dv-ingr section theme-ocean grain" aria-labelledby="dv-ingr-title">
       <div class="container">
         <div class="dv-ingr-head">
-          <h2 class="dv-section-title" id="dv-ingr-title">
+          <div class="dv-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Our ingredients</span>
-            <span data-reveal data-reveal-delay="0.1">Nutraceutical portfolio</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="dv-ingr-title"><span data-reveal data-reveal-delay="0.1">Nutraceutical portfolio</span>
+          </h2></div>
           <!-- Stop del liquido delle schede nella riga del titolo, a destra (26/11/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
             <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
@@ -440,7 +440,7 @@
          ================================================================== -->
     <section class="dv-close dv-close--olive section theme-light grain" aria-labelledby="dv-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="dv-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -455,7 +455,7 @@
               <a class="btn btn--outline" href="ingredient-finder.html?market=Nutraceutical">Ingredient Finder</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -565,6 +565,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata su telefono -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/scroll-words.js" defer></script>
   <script src="js/division.js" defer></script>
 </body>

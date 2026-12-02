@@ -522,9 +522,8 @@
    Telefono, pagina più corta (13/11/2026, Chiara: "la pagina è
    lunghissima"). Stessi contenuti, meno altezza (circa 600px in meno):
    - apertura: fascia di polvere un po' più bassa (min 7rem)
-   - argomenti: le 5 pillole in una riga che scorre di lato (prima 3 righe);
-     sono radio veri: con le frecce della tastiera la scelta scorre e resta
-     visibile. La pillola tagliata a destra fa capire che la riga continua
+   - argomenti: le 5 pillole vanno a capo (02/12/2026, AccessiWay: prima
+     una riga che scorreva di lato, non usabile senza gesto)
    - Name e Surname affiancati (sono corti); gli altri campi restano interi
    - messaggio: area di testo più bassa (si allunga scrivendo, resize)
    - sedi: a tendina (blocco sotto)
@@ -534,27 +533,9 @@
      Figma): l apertura su telefono è uguale ad About, riquadro con la
      cornice di polvere comune di .page-stage */
 
-  .ct-topic-list {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: -1.1rem;
-    padding: 4px 1.1rem 6px;
-    scroll-padding-inline: 1.1rem;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-
-  .ct-topic-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ct-topic {
-    flex: none;
-  }
-
-  .ct-topic span {
-    white-space: nowrap;
-  }
+  /* 02/12/2026 (retest AccessiWay n. 52): niente più riga che scorre di
+     lato col dito; le pillole vanno a capo su più righe, come su desktop
+     (regola base .ct-topic-list: flex-wrap wrap) */
 
   .ct-form-panel .fm-row:has(#ctName) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

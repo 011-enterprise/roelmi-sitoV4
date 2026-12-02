@@ -99,7 +99,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -159,7 +159,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -205,10 +205,10 @@
             <img class="dv-hero-img dv-hero-img--pc" src="images/texture/polvere-10.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="dv-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Markets</span>
-              <span>Personal Care</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="dv-title"><span>Personal Care</span>
+            </h1></div>
             <p class="page-stage-lead">High-performing ingredients for effective cosmetic solutions.</p>
             <div class="dv-hero-actions">
               <a class="btn btn--solid" href="ingredient-finder.html?market=Personal+Care">Discover the ingredients</a>
@@ -223,10 +223,10 @@
          ================================================================== -->
     <section class="dv-desc section theme-light grain" aria-labelledby="dv-desc-title">
       <div class="container">
-        <h2 class="dv-section-title" id="dv-desc-title">
+        <div class="dv-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Personal Care</span>
-          <span data-reveal data-reveal-delay="0.1">From formulators’ ideas to cosmetic solutions</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="dv-desc-title"><span data-reveal data-reveal-delay="0.1">From formulators’ ideas to cosmetic solutions</span>
+        </h2></div>
         <p class="dv-statement dv-statement--static">We develop <strong class="accent">high-performing ingredients to transform</strong> formulators’ <strong class="accent">ideas</strong> into effective and performance-enhancing <strong class="accent">cosmetic solutions</strong>. By combining scientific method, biotechnology and the leveraging of natural richness, we aim to explore new possibilities for <strong class="accent">the personal care sector</strong>, prioritizing performance, sensory appeal and <a href="nip.html">responsible resource use</a>.</p>
       </div>
     </section>
@@ -240,10 +240,10 @@
           <img src="images/texture/polvere-6.jpg" alt="" loading="lazy" decoding="async">
         </figure>
         <div class="dv-how-body">
-          <h2 class="dv-section-title" id="dv-how-title">
+          <div class="dv-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>How we work</span>
-            <span data-reveal data-reveal-delay="0.1">Our approach goes beyond traditional ingredient development</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="dv-how-title"><span data-reveal data-reveal-delay="0.1">Our approach goes beyond traditional ingredient development</span>
+          </h2></div>
           <p class="dv-how-text">We focus on delivering <strong>high-purity</strong>, <strong>high-performance cosmetic ingredients</strong> through carefully selected <strong>technologies</strong>, promoting the ethical use of resources, safety and efficacy of the compounds and the preservation of biological activity. By integrating scientific knowledge, advanced formulation expertise and a deep understanding of <strong>skin and hair physiology</strong>, we transform research into functional solutions that deliver measurable benefits beyond the purely structural or chemical properties of raw materials.</p>
         </div>
       </div>
@@ -256,10 +256,10 @@
     <section class="dv-ingr dv-port section theme-ocean grain" aria-labelledby="dv-ingr-title">
       <div class="container">
         <div class="dv-ingr-head">
-          <h2 class="dv-section-title" id="dv-ingr-title">
+          <div class="dv-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>The portfolio to explore</span>
-            <span data-reveal data-reveal-delay="0.1">The science of cosmetic ingredients. Endless possibilities.</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="dv-ingr-title"><span data-reveal data-reveal-delay="0.1">The science of cosmetic ingredients. Endless possibilities.</span>
+          </h2></div>
           <!-- Stop del liquido delle schede nella riga del titolo, a destra (26/11/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
             <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
@@ -339,10 +339,10 @@
          ================================================================== -->
     <section class="dv-lines section theme-light grain" aria-labelledby="dv-lines-title">
       <div class="container">
-        <h2 class="dv-section-title" id="dv-lines-title">
+        <div class="dv-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Beauty ingredients</span>
-          <span data-reveal data-reveal-delay="0.1">Our lines</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="dv-lines-title"><span data-reveal data-reveal-delay="0.1">Our lines</span>
+        </h2></div>
         <ul class="dv-lines-list">
           <li>
             <article class="dv-line dv-line--photo" style="--line-color: #F2E5B0" aria-labelledby="dv-line-0">
@@ -384,7 +384,7 @@
          ================================================================== -->
     <section class="dv-form dv-close dv-close--antique section theme-light grain" aria-labelledby="dv-form-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="dv-form-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-5.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -398,7 +398,7 @@
               <a class="btn btn--solid" href="formulation-area.html">Discover the Formulation Area</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -418,10 +418,10 @@
         </svg>
       </div>
       <div class="container">
-        <h2 class="dv-section-title" id="dv-more-title">
+        <div class="dv-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Discover more</span>
-          <span data-reveal data-reveal-delay="0.1">Beyond our ingredients</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="dv-more-title"><span data-reveal data-reveal-delay="0.1">Beyond our ingredients</span>
+        </h2></div>
         <ul class="dv-boxes-list dv-boxes-list--2">
           <li>
             <article class="dv-box theme-cerulean" aria-labelledby="dv-box-0">
@@ -450,7 +450,7 @@
     <!-- Chiusura: fascia comune .cta-band, testi del cliente (Box Contatti) -->
     <section class="dv-close dv-close--antique section theme-light grain" aria-labelledby="dv-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="dv-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -463,7 +463,7 @@
               <a class="btn btn--solid" href="contact.html">We would love to hear from you</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -573,6 +573,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata su telefono -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/scroll-words.js" defer></script>
   <script src="js/division.js" defer></script>
 </body>

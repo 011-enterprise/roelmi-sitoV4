@@ -39,7 +39,16 @@
     setTimeout(function () { if (!el.classList.contains('is-visible')) el.hidden = true; }, 450);
   }
 
+  // Schermo basso (zoom 400%, telefono in orizzontale): il pop-up coprirebbe
+  // quasi tutto, quindi compare solo la linguetta (retest AccessiWay n. 7)
+  var shortScreen = window.matchMedia('(max-height: 479.98px)');
+
   function show() {
+    if (shortScreen.matches && tab) {
+      tab.setAttribute('aria-expanded', 'false');
+      reveal(tab);
+      return;
+    }
     reveal(popup);
     status.textContent = 'Event: ' + popup.querySelector('.site-popup-title').textContent + '. Press Escape to close.';
   }

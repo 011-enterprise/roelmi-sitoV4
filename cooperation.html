@@ -100,7 +100,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -160,7 +160,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -205,10 +205,10 @@
             <img src="images/texture/polvere-11.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="cp-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Company</span>
-              <span>Cooperation &amp; R&amp;D Activities</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="cp-title"><span>Cooperation &amp; R&amp;D Activities</span>
+            </h1></div>
             <p class="page-stage-lead">Innovation at the heart of our thinking process</p>
             <div class="cp-mol" aria-hidden="true">
               <svg viewBox="0 0 120 120" focusable="false">
@@ -242,10 +242,10 @@
          ================================================================== -->
     <section class="cp-list bp-list section theme-ocean grain" aria-labelledby="cp-ongoing-title">
       <div class="container">
-        <h2 class="bp-section-title" id="cp-ongoing-title">
+        <div class="bp-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>R&amp;D activities</span>
-          <span data-reveal data-reveal-delay="0.1">Ongoing projects</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="cp-ongoing-title"><span data-reveal data-reveal-delay="0.1">Ongoing projects</span>
+        </h2></div>
         <div class="blog-grid">
           <article class="post">
             <div class="post-thumb" aria-hidden="true"><img src="images/progetti/ninsola.jpg" alt="" loading="lazy" decoding="async"></div>
@@ -289,7 +289,7 @@
          ================================================================== -->
     <section class="cp-close section theme-light grain" aria-labelledby="cp-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="cp-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -302,7 +302,7 @@
               <a class="btn btn--solid" href="contact.html">Contact us</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -411,5 +411,6 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
 </body>
 </html>

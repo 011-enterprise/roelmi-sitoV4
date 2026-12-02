@@ -99,7 +99,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -159,7 +159,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -209,10 +209,10 @@
           </div>
 
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="ct-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Contacts</span>
-              <span>Let’s talk</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="ct-title"><span>Let’s talk</span>
+            </h1></div>
             <p class="page-stage-lead">The contact form of this page can be used to contact all the sales teams of ROELMI HPC.</p>
             <ul class="page-stage-facts ct-facts">
               <li><span class="page-fact-k">Phone</span> <a class="page-fact-v" href="tel:+390233510150">+39 02 3351 0150</a></li>
@@ -243,10 +243,10 @@
       </div>
       <div class="container ct-form-grid">
         <div class="ct-form-head">
-          <h2 class="ct-section-title" id="ct-form-title">
+          <div class="ct-section-title eyebrow-head">
             <span class="eyebrow">Write to us</span>
-            <span>Connect with our experts</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="ct-form-title"><span>Connect with our experts</span>
+          </h2></div>
           <!-- Testo NOSTRO, da far approvare al cliente. Come tutte le
                descrizioni del sito: Iwona Medium, parole che si accendono con
                lo scroll, parole chiave Ocean (qui sta sul Ricepaper: il colore
@@ -352,10 +352,10 @@
          ================================================================== -->
     <section class="ct-offices section theme-light grain" aria-labelledby="ct-offices-title">
       <div class="container">
-        <h2 class="ct-section-title" id="ct-offices-title">
+        <div class="ct-section-title eyebrow-head">
           <span class="eyebrow">Our offices</span>
-          <span>Where to find us</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="ct-offices-title"><span>Where to find us</span>
+        </h2></div>
         <!-- Elenco delle sedi con l ora locale dal vivo (js/contact.js, Intl).
              Senza JS l ora resta nascosta. L ora non viene annunciata a ogni
              cambio (niente aria-live): si legge quando si arriva sulla riga -->
@@ -443,7 +443,7 @@
          ================================================================== -->
     <section class="ct-close section theme-light grain" aria-labelledby="ct-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="ct-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/texture-16.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -456,7 +456,7 @@
               <a class="btn btn--solid" href="ingredient-finder.html">Open Ingredient Finder</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -565,6 +565,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/scroll-words.js" defer></script>
   <script src="js/contact.js" defer></script>

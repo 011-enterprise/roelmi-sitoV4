@@ -99,7 +99,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -159,7 +159,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -210,12 +210,12 @@
             <img src="images/texture/polvere-nip.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="np-head glass" data-reveal>
-            <h1 class="np-title" id="np-title">
+            <div class="np-title eyebrow-head">
               <span class="eyebrow">NIP<sup class="reg">®</sup> Nature is People</span>
-              <span class="np-line np-line--nature"><span><b>Nature</b> inspires us.</span></span>
+              <h1 class="eyebrow-head-title" id="np-title"><span class="np-line np-line--nature"><span><b>Nature</b> inspires us.</span></span>
               <span class="np-line np-line--innovation"><span><b>Innovation</b> drives us.</span></span>
               <span class="np-line np-line--people"><span><b>People</b> make it possible.</span></span>
-            </h1>
+            </h1></div>
             <!-- Tre gocce (Nature · Innovation · People) che si avvicinano e
                  diventano una sola goccia con i tre colori. Decorativo -->
             <div class="np-drops" aria-hidden="true">
@@ -280,10 +280,10 @@
       <!-- Force Field "lattice" dietro i tre box (03/11/2026, Chiara) -->
       <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
       <div class="container">
-        <h2 class="np-pillars-title" id="np-pillars-title">
+        <div class="np-pillars-title eyebrow-head">
           <span class="eyebrow" data-reveal>Our three pillars</span>
-          <span data-reveal data-reveal-delay="0.1">Our <strong>sustainability approach</strong> is built around three interconnected pillars: <strong>Nature</strong>, <strong>Innovation</strong> and <strong>People</strong>.</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="np-pillars-title"><span data-reveal data-reveal-delay="0.1">Our <strong>sustainability approach</strong> is built around three interconnected pillars: <strong>Nature</strong>, <strong>Innovation</strong> and <strong>People</strong>.</span>
+        </h2></div>
 
         <ul class="np-pillars-grid" data-reveal data-reveal-delay="0.15">
           <!-- Box con l iniziale e sotto, sempre visibili, titolo e testo
@@ -336,10 +336,10 @@
       <canvas data-force-field-on class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
       <div class="container">
         <div class="section-head">
-          <h2 class="np-section-title" id="np-action-title">
+          <div class="np-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Our Sustainability Approach</span>
-            <span data-reveal data-reveal-delay="0.1">Sustainability in action</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="np-action-title"><span data-reveal data-reveal-delay="0.1">Sustainability in action</span>
+          </h2></div>
           <!-- Stop del liquido delle schede e del reticolo nella riga del titolo, a destra (26/11/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
             <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
@@ -404,7 +404,7 @@
          ================================================================== -->
     <section class="np-close section theme-light grain" aria-labelledby="np-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="np-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/texture-17.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -418,7 +418,7 @@
               <a class="btn btn--outline" href="#">Download the Sustainability Report</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -527,6 +527,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata su telefono -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/force-field.js" defer></script>
   <script src="js/nip-page.js" defer></script>
 </body>

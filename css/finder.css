@@ -1316,3 +1316,35 @@
     width: auto;
   }
 }
+
+/* ==========================================================================
+   Pannello filtri con lo zoom (02/12/2026, retest AccessiWay n. 48: a 1280px
+   con zoom 400% = 320×180 px il titolo "Filters" e la × finivano sotto
+   l'header e restava pochissimo spazio per i filtri)
+   - Pannello aperto: l'header si nasconde (js/finder.js mette
+     has-filters-open su <html>); la finestra copre tutto lo schermo
+   - Schermo basso: scorre tutto il pannello (titolo, filtri, bottoni)
+     invece del solo elenco, e i bottoni in fondo non restano incollati
+   ========================================================================== */
+@media (max-width: 899.98px) {
+  .has-filters-open .site-header {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 899.98px) and (max-height: 479.98px) {
+  .fx-filters {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 0.5rem;
+  }
+
+  .fx-form {
+    overflow: visible;
+  }
+
+  .fx-filters-foot {
+    position: static;
+  }
+}

@@ -201,3 +201,56 @@
     transform: translate3d(0, 0, 0) rotate(180deg);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Schermo basso (02/12/2026, retest AccessiWay n. 7: a 1280px con zoom 400%
+   = 320×180 px il pop-up finiva sotto l'header e fuori schermo).
+   Sotto i 480px di altezza il pop-up non si apre da solo (js/popup.js mostra
+   solo la linguetta); aperto dalla linguetta sta SOPRA l'header, alto al
+   massimo quanto lo schermo e scorrevole, con la × sempre visibile in cima
+   -------------------------------------------------------------------------- */
+@media (max-height: 479.98px) {
+  .site-popup {
+    top: 0.5rem;
+    bottom: auto;
+    z-index: 110;
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 1rem 0.85rem;
+  }
+
+  .site-popup-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: -0.35rem -0.6rem 0 0.25rem;
+    background-color: var(--antique);
+  }
+
+  .site-popup-tag {
+    padding-right: 0;
+  }
+
+  .site-popup-title {
+    margin-top: 0.25rem;
+  }
+
+  .site-popup-tab {
+    top: auto;
+    bottom: 0.5rem;
+    transform: translate3d(100%, 0, 0) rotate(180deg);
+  }
+
+  .site-popup-tab.is-visible {
+    transform: translate3d(0, 0, 0) rotate(180deg);
+  }
+}
+
+@media (max-height: 479.98px) and (prefers-reduced-motion: reduce) {
+  .site-popup-tab,
+  .site-popup-tab.is-visible {
+    transform: translate3d(0, 0, 0) rotate(180deg);
+  }
+}

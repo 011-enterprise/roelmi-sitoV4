@@ -185,7 +185,9 @@
     nav.classList.add('is-open');
     header.classList.add('is-menu-open');
     document.documentElement.classList.add('has-menu-open');
-    var first = nav.querySelector('.nav-link');
+    // 02/12/2026 (retest AccessiWay n. 53): il primo elemento del pannello è
+    // la ricerca, come a schermo (prima il focus andava subito su Company)
+    var first = nav.querySelector('.panel-search input, .nav-link');
     if (first) setTimeout(function () { first.focus(); }, 60);
   }
 
@@ -245,11 +247,27 @@
     header.classList.toggle('is-searching', open);
     searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     searchField.tabIndex = open ? 0 : -1;
+    // 02/12/2026 (retest AccessiWay n. 11 e 49): chiusa, la ricerca non si
+    // legge: campo ed etichetta fuori dall albero accessibile (inert), in
+    // sincronia con aria-expanded della lente
+    hideSearchParts(!open);
     if (open) setTimeout(function () { searchField.focus(); }, 60);
     else if (focusBtn) searchBtn.focus();
   }
 
+  var searchLabel = search && search.querySelector('label[for="' + (searchField && searchField.id) + '"]');
+
+  function hideSearchParts(hide) {
+    [searchField, searchLabel].forEach(function (el) {
+      if (!el) return;
+      el.inert = hide;
+      if (hide) el.setAttribute('aria-hidden', 'true');
+      else el.removeAttribute('aria-hidden');
+    });
+  }
+
   if (search && searchBtn && searchField) {
+    hideSearchParts(!search.classList.contains('is-open'));
     searchBtn.addEventListener('click', function () {
       var open = search.classList.contains('is-open');
       if (!open) { setSearch(true); return; }

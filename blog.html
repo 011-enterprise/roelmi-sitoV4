@@ -100,7 +100,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -160,7 +160,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -204,10 +204,10 @@
             <img class="bp-hero-img" src="images/texture/polvere-12.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="bp-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Blog</span>
-              <span>Discover our news</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="bp-title"><span>Discover our news</span>
+            </h1></div>
             <p class="page-stage-lead">New product launches, the exhibitions we attend and the science behind our ingredients.</p>
           </div>
         </div>
@@ -238,13 +238,13 @@
          ================================================================== -->
     <section class="bp-list section theme-ocean grain" aria-labelledby="bp-list-title">
       <div class="container">
-        <h2 class="bp-section-title" id="bp-list-title">
+        <div class="bp-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>All news</span>
-          <span data-reveal data-reveal-delay="0.1">Find the news you need</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="bp-list-title"><span data-reveal data-reveal-delay="0.1">Find the news you need</span>
+        </h2></div>
 
         <div class="bp-tools">
-          <form class="bp-search pill-field" role="search" id="bpSearchForm">
+          <form class="bp-search pill-field" role="search" aria-label="News search" id="bpSearchForm">
             <label class="sr-only" for="bpSearch">Search news</label>
             <input class="pill-input" id="bpSearch" name="q" type="search" placeholder="Search news" autocomplete="off">
             <button class="pill-submit" type="submit">Search</button>
@@ -363,10 +363,10 @@
           </div>
         <div class="nl-wrap nl-glass">
           <div class="nl-head" data-reveal>
-            <h2 class="nl-title" id="nlTitle">
+            <div class="nl-title eyebrow-head">
               <span class="eyebrow">ROELMI HPC’s Newsletter</span>
-              <span>Get in touch, subscribe to our Newsletter</span>
-            </h2>
+              <h2 class="eyebrow-head-title" id="nlTitle"><span>Get in touch, subscribe to our Newsletter</span>
+            </h2></div>
             <p class="nl-intro">Connect now and stay up to date with the latest news.</p>
           </div>
 
@@ -511,6 +511,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/newsletter.js" defer></script>
   <script src="js/blog-page.js" defer></script>
 </body>

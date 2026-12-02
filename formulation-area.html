@@ -102,7 +102,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -162,7 +162,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -208,13 +208,13 @@
           </button>
 
           <div class="fx-glass glass">
-            <h1 class="fx-title" id="fa-title">
+            <div class="fx-title eyebrow-head">
               <span class="eyebrow">Formulation Area</span>
-              <span>Your accelerator in innovation</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="fa-title"><span>Your accelerator in innovation</span>
+            </h1></div>
             <p class="fx-intro">Formulas developed by our lab with ROELMI HPC ingredients, from renewable sources and two technologies: Biotech and Nature. Filter by market, formula type, benefit or ingredient.</p>
 
-            <form class="fx-search" role="search" action="formulation-area.html" method="get">
+            <form class="fx-search" role="search" aria-label="Formulation search" action="formulation-area.html" method="get">
               <label class="sr-only" for="fxSearch">Search formula</label>
               <div class="pill-field">
                 <svg class="fx-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -414,7 +414,7 @@
                 <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
                 <span data-motion-label>Stop animation</span>
               </button>
-              <button class="btn btn--outline fx-open" type="button" aria-expanded="false" aria-controls="fxFilters">Filters<span class="fx-open-count"></span></button>
+              <button class="btn btn--outline fx-open" type="button" aria-haspopup="dialog" aria-controls="fxFilters">Filters<span class="fx-open-count"></span></button>
             </div>
           </div>
 
@@ -441,7 +441,7 @@
          ================================================================== -->
     <section class="fx-close section theme-light grain" aria-labelledby="fx-help-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="fx-help-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-5.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -455,7 +455,7 @@
               <a class="btn btn--outline" href="ingredient-finder.html">Ingredient Finder</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -565,6 +565,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/formulas-data.js" defer></script>
   <script src="js/finder.js" defer></script>
 </body>

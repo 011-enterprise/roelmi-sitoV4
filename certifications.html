@@ -99,7 +99,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -159,7 +159,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -203,10 +203,10 @@
             <img class="in-hero-img" src="images/texture/texture-6.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="in-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Company</span>
-              <span>Certifications</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="in-title"><span>Certifications</span>
+            </h1></div>
             <p class="page-stage-lead">ROELMI HPC adopts different knowledge-sharing methods, National and International standards to certify its way of life in Health &amp; Personal Care markets.</p>
           </div>
         </div>
@@ -218,10 +218,10 @@
          ================================================================== -->
     <section class="in-group section theme-light grain" aria-labelledby="in-iso-title">
       <div class="container">
-        <h2 class="in-section-title" id="in-iso-title">
+        <div class="in-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Management systems</span>
-          <span data-reveal data-reveal-delay="0.1">ISO standards and GMP</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="in-iso-title"><span data-reveal data-reveal-delay="0.1">ISO standards and GMP</span>
+        </h2></div>
         <ul class="in-cards in-cards--cerulean" data-reveal>
           <li class="in-card">
             <div class="in-card-bg" aria-hidden="true"></div>
@@ -268,10 +268,10 @@
          ================================================================== -->
     <section class="in-group section theme-light grain" aria-labelledby="in-product-title">
       <div class="container">
-        <h2 class="in-section-title" id="in-product-title">
+        <div class="in-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Products</span>
-          <span data-reveal data-reveal-delay="0.1">Product certifications</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="in-product-title"><span data-reveal data-reveal-delay="0.1">Product certifications</span>
+        </h2></div>
         <ul class="in-cards in-cards--antique" data-reveal>
           <li class="in-card">
             <div class="in-card-bg" aria-hidden="true"></div>
@@ -306,7 +306,7 @@
          ================================================================== -->
     <section class="in-close section theme-light grain" aria-labelledby="in-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="in-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -319,7 +319,7 @@
               <a class="btn btn--solid" href="contact.html">Contact us</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -428,5 +428,6 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
 </body>
 </html>

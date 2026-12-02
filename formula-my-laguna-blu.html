@@ -106,7 +106,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -166,7 +166,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -327,10 +327,10 @@
          ================================================================== -->
     <section class="pd-desc section theme-light grain" aria-labelledby="pd-desc-title">
       <div class="container">
-        <h2 class="pd-section-title" id="pd-desc-title">
+        <div class="pd-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Formula summary</span>
-          <span data-reveal data-reveal-delay="0.1">About this formula</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="pd-desc-title"><span data-reveal data-reveal-delay="0.1">About this formula</span>
+        </h2></div>
         <p class="pd-statement" data-scroll-words>A hyper-fluid face and neck cream in an easy-to-use dropper, designed to support a pro-age daily treatment. With a light feeling and fast absorption, it improves skin suppleness and elasticity with a deep hydration.</p>
       </div>
     </section>
@@ -358,10 +358,10 @@
             <img src="images/texture/polvere-5.jpg" alt="" loading="lazy" decoding="async">
           </div>
 
-          <h2 class="pd-section-title pd-benefits-head glass" id="pd-benefits-title" data-reveal>
+          <div class="pd-section-title pd-benefits-head glass eyebrow-head" data-reveal>
             <span class="eyebrow">Formula benefits</span>
-            <span>Key benefits</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="pd-benefits-title"><span>Key benefits</span>
+          </h2></div>
 
           <ul class="pd-benefit-list">
             <li class="pd-benefit glass">
@@ -409,10 +409,10 @@
         <!-- Titolo a sinistra, link al Finder a destra sulla stessa riga
              (04/11/2026, Chiara: niente bottone grande sotto le schede) -->
         <div class="pd-related-head">
-          <h2 class="pd-section-title" id="pd-related-title">
+          <div class="pd-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Made with</span>
-            <span data-reveal data-reveal-delay="0.1">ROELMI HPC ingredients</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="pd-related-title"><span data-reveal data-reveal-delay="0.1">ROELMI HPC ingredients</span>
+          </h2></div>
           <!-- Stop del liquido delle schede nella riga del titolo, a destra (26/11/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
             <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
@@ -498,7 +498,7 @@
          ================================================================== -->
     <section class="pd-contact pd-color section theme-light grain" style="--pd-tint: #9D9C9B" id="contact" aria-labelledby="pd-contact-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="pd-contact-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -513,7 +513,7 @@
               <a class="btn btn--outline" href="formulation-area.html">All formulas</a>   <!-- 25/11/2026 (cliente): nutra = Symphony, Formulation Area solo per i cosmetici -->
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -690,6 +690,7 @@
   <script src="js/action-cards.js" defer></script>   <!-- schede: liquido all entrata su telefono -->
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/product-picto.js" defer></script>
   <script src="js/force-field.js" defer></script>
   <script src="js/product-charts.js" defer></script>

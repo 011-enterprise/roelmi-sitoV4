@@ -326,6 +326,19 @@ body {
   color: var(--fg);
 }
 
+/* Etichetta FUORI dal titolo (02/12/2026, retest AccessiWay n. 51): prima
+   <h2 class="X"><span class="eyebrow">…</span><span>Titolo</span></h2>,
+   ora <div class="X eyebrow-head"><span class="eyebrow">…</span>
+   <h2 class="eyebrow-head-title" id="…"><span>Titolo</span></h2></div>.
+   Il contenitore tiene la classe di prima (stessi stili e posizione); il
+   titolo vero eredita tutto dal contenitore, così a vista non cambia niente
+   e il titolo letto dallo screen reader è solo il titolo */
+.eyebrow-head > .eyebrow-head-title {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
 /* Goccia piena (decorativa), sempre nel colore del logo (regola del brand) */
 .eyebrow::before {
   content: "";
@@ -1447,4 +1460,59 @@ a.btn:not(:has(svg)):hover::after,
   .page-stage:not(:has(.page-stage-motion)) {
     margin-bottom: 0;
   }
+}
+
+/* ==========================================================================
+   Frecce delle righe di schede che scorrono di lato (02/12/2026, retest
+   AccessiWay n. 33, WCAG 2.5.1): create da js/scroll-buttons.js subito dopo
+   la riga, visibili solo quando la riga scorre davvero (telefono, zoom).
+   Due bottoni rotondi 44px a destra, contorno nel colore del testo della
+   sezione (Hard Grey sul chiaro, Ricepaper su Ocean: stessi contrasti del
+   testo); hover pieno. A inizio/fine riga la freccia è spenta (aria-disabled,
+   resta raggiungibile col Tab)
+   ========================================================================== */
+.scroller-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.scroller-nav[hidden] {
+  display: none;
+}
+
+.scroller-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--fg);
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+}
+
+.scroller-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scroller-btn--prev svg {
+  transform: rotate(180deg);
+}
+
+.scroller-btn:not([aria-disabled="true"]):hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.scroller-btn[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
 }

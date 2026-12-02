@@ -101,7 +101,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -161,7 +161,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -247,10 +247,10 @@
     <section class="ar-more blog bp-list section theme-ocean grain" aria-labelledby="ar-more-title">
       <div class="container">
         <div class="ar-more-head">
-          <h2 class="bp-section-title" id="ar-more-title">
+          <div class="bp-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>R&amp;D activities</span>
-            <span data-reveal data-reveal-delay="0.1">More projects</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="ar-more-title"><span data-reveal data-reveal-delay="0.1">More projects</span>
+          </h2></div>
           <a class="ar-more-link" href="cooperation.html">All projects</a>
         </div>
         <div class="blog-grid">
@@ -288,10 +288,10 @@
           </div>
         <div class="nl-wrap nl-glass">
           <div class="nl-head" data-reveal>
-            <h2 class="nl-title" id="nlTitle">
+            <div class="nl-title eyebrow-head">
               <span class="eyebrow">ROELMI HPC’s Newsletter</span>
-              <span>Get in touch, subscribe to our Newsletter</span>
-            </h2>
+              <h2 class="eyebrow-head-title" id="nlTitle"><span>Get in touch, subscribe to our Newsletter</span>
+            </h2></div>
             <p class="nl-intro">Connect now and stay up to date with the latest news.</p>
           </div>
 
@@ -436,6 +436,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/newsletter.js" defer></script>
 </body>
 </html>

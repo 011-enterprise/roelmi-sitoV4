@@ -98,7 +98,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -158,7 +158,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -205,10 +205,10 @@
             <img src="images/texture/polvere-logo4.jpg" alt="" decoding="async" fetchpriority="high">
           </div>
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="sb-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">Subsidiaries</span>
-              <span>South Korea</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="sb-title"><span>South Korea</span>
+            </h1></div>
             <p class="page-stage-lead">ROELMI HPC Korea Ltd., Seongnam-si.</p>
             <ul class="page-stage-facts">
               <li><span class="page-fact-k">City</span> <span class="page-fact-v">Seongnam-si</span></li>
@@ -226,10 +226,10 @@
          ================================================================== -->
     <section class="sb-desc section theme-light grain" aria-labelledby="sb-desc-title">
       <div class="container">
-        <h2 class="sb-section-title" id="sb-desc-title">
+        <div class="sb-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>About the subsidiary</span>
-          <span data-reveal data-reveal-delay="0.1">ROELMI HPC Korea Ltd.</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="sb-desc-title"><span data-reveal data-reveal-delay="0.1">ROELMI HPC Korea Ltd.</span>
+        </h2></div>
         <p class="sb-statement" data-scroll-words><span class="sb-todo" lang="it">Descrizione della filiale: chi è, cosa fa, da quando, quali mercati e paesi segue — da fornire</span></p>
       </div>
     </section>
@@ -243,10 +243,10 @@
     <section class="sb-contact section theme-light grain" aria-labelledby="sb-contact-title">
       <div class="container sb-contact-grid">
         <div class="sb-contact-head">
-          <h2 class="sb-section-title" id="sb-contact-title">
+          <div class="sb-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Contacts</span>
-            <span data-reveal data-reveal-delay="0.1">Get in touch</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="sb-contact-title"><span data-reveal data-reveal-delay="0.1">Get in touch</span>
+          </h2></div>
           <a class="btn btn--solid" href="contact.html?region=APAC#form">Write to our team</a>
         </div>
         <dl class="sb-contact-list">
@@ -277,10 +277,10 @@
          ================================================================== -->
     <section class="sb-others section theme-ocean grain" aria-labelledby="sb-others-title">
       <div class="container">
-        <h2 class="sb-section-title" id="sb-others-title">
+        <div class="sb-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Subsidiaries</span>
-          <span data-reveal data-reveal-delay="0.1">Our other subsidiaries</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="sb-others-title"><span data-reveal data-reveal-delay="0.1">Our other subsidiaries</span>
+        </h2></div>
         <ul class="sb-other-list">
           <li class="sb-other">
             <h3 class="sb-other-city"><a class="sb-other-link" href="subsidiary-france.html">France</a></h3>
@@ -310,7 +310,7 @@
          ================================================================== -->
     <section class="sb-close section theme-light grain" aria-labelledby="sb-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="sb-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-3.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -323,7 +323,7 @@
               <a class="btn btn--solid" href="ingredient-finder.html">Open Ingredient Finder</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -432,6 +432,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/scroll-words.js" defer></script>
   <script src="js/contact.js" defer></script>   <!-- ora locale (.local-time) -->
 </body>

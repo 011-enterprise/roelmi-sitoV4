@@ -470,8 +470,10 @@
     panel.classList.add('is-open');
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
-    openBtn.setAttribute('aria-expanded', 'true');
-    document.documentElement.classList.add('has-menu-open');
+    // 02/12/2026 (retest AccessiWay n. 39 e 48): il bottone dichiara che apre
+    // una finestra (aria-haspopup="dialog" nell HTML, niente aria-expanded);
+    // a finestra aperta l header si nasconde e non la copre più
+    document.documentElement.classList.add('has-menu-open', 'has-filters-open');
     setTimeout(function () { closeBtn.focus(); }, 50);
   }
 
@@ -480,8 +482,7 @@
     panel.classList.remove('is-open');
     panel.removeAttribute('role');
     panel.removeAttribute('aria-modal');
-    openBtn.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.remove('has-menu-open');
+    document.documentElement.classList.remove('has-menu-open', 'has-filters-open');
     openBtn.focus();
   }
 

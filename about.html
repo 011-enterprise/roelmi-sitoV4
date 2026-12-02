@@ -98,7 +98,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <!-- Solo nel pannello (sotto i 1200px): ricerca qui e Account in fondo
              all'elenco, così la pillola resta goccia · menu (come SITO 3) -->
-        <form class="panel-search pill-field" role="search" action="ingredient-finder.html" method="get">
+        <form class="panel-search pill-field" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="panelSearch">Search ingredients</label>
           <input class="pill-input" id="panelSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off">
           <button class="pill-submit" type="submit">Search</button>
@@ -158,7 +158,7 @@
       <!-- Ricerca e account, come SITO 3. La ricerca si apre dentro la pillola
            e porta all'Ingredient Finder (js/header.js); Contact è una voce del menu -->
       <div class="header-actions">
-        <form class="header-search" role="search" action="ingredient-finder.html" method="get">
+        <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
           <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
@@ -210,10 +210,10 @@
           </div>
 
           <div class="page-stage-glass glass">
-            <h1 class="page-stage-title" id="ab-title">
+            <div class="page-stage-title eyebrow-head">
               <span class="eyebrow">About us</span>
-              <span>The story behind a name</span>
-            </h1>
+              <h1 class="eyebrow-head-title" id="ab-title"><span>The story behind a name</span>
+            </h1></div>
             <p class="page-stage-lead">We are a family-owned company with an international business.</p>
             <!-- Tre dati già presenti nella pagina (timeline, sedi) -->
             <ul class="page-stage-facts">
@@ -245,10 +245,10 @@
          ================================================================== -->
     <section class="ab-what section theme-light grain" aria-labelledby="ab-what-title">
       <div class="container">
-        <h2 class="ab-section-title" id="ab-what-title">
+        <div class="ab-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Our work</span>
-          <span data-reveal data-reveal-delay="0.1">What we do everyday</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="ab-what-title"><span data-reveal data-reveal-delay="0.1">What we do everyday</span>
+        </h2></div>
         <p class="ab-statement" data-reveal>We specialize in the development of active ingredients and functional ingredients for the <a href="personal-care.html">personal care market</a>, as well as for the <a href="nutraceutical.html">nutraceutical one</a>. Attention to detail is part of our everyday work, together with a strong commitment to quality and <strong>respect for the environment</strong>.</p>
       </div>
     </section>
@@ -271,7 +271,7 @@
         </svg>
       </div>
       <div class="container">
-        <aside class="cta-band cta-band--dark" aria-labelledby="ab-nip-title" data-reveal>
+        <div class="cta-band cta-band--dark" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/polvere-nip.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -284,7 +284,7 @@
               <a class="btn btn--solid" href="nip.html">Discover NIP<sup class="reg">®</sup></a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -294,10 +294,10 @@
     <section class="ab-approach section theme-light grain" aria-labelledby="ab-approach-title">
       <div class="container">
         <div class="ab-approach-head">
-          <h2 class="ab-section-title" id="ab-approach-title">
+          <div class="ab-section-title eyebrow-head">
             <span class="eyebrow" data-reveal>Science first</span>
-            <span data-reveal data-reveal-delay="0.1">Our Approach</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="ab-approach-title"><span data-reveal data-reveal-delay="0.1">Our Approach</span>
+          </h2></div>
           <div class="ab-approach-text" data-reveal>
             <p>We have a specific goal in mind: to develop innovative technologies to optimise the use of natural resources and reduce energy waste for the benefit of society. The protection of biodiversity and the <strong>responsible use of natural and renewable resources</strong> form an important part of this commitment.</p>
             <p>Through responsible innovation and ongoing research and development, we formulate and manufacture ingredients whilst paying particular attention to <strong>both people and the environment</strong>.</p>
@@ -319,10 +319,10 @@
         <!-- Force Field dentro la parte ferma (sticky): resta con la linea del tempo -->
         <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
         <div class="container ab-tl-head">
-          <h2 class="ab-section-title" id="ab-tl-title">
+          <div class="ab-section-title eyebrow-head">
             <span class="eyebrow">Since 2000</span>
-            <span>Our evolution in the years</span>
-          </h2>
+            <h2 class="eyebrow-head-title" id="ab-tl-title"><span>Our evolution in the years</span>
+          </h2></div>
           <!-- A destra del titolo: Stop animation (gli anni scorrono di lato
                con lo scroll) sopra la barra di avanzamento -->
           <div class="ab-tl-tools">
@@ -396,10 +396,10 @@
     <section class="ab-partners section theme-light grain" aria-labelledby="ab-partners-title" data-force-field-host>
       <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
       <div class="container">
-        <h2 class="ab-section-title" id="ab-partners-title">
+        <div class="ab-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>Membership &amp; Partnership</span>
-          <span data-reveal data-reveal-delay="0.1">Together for a better world</span>
-        </h2>
+          <h2 class="eyebrow-head-title" id="ab-partners-title"><span data-reveal data-reveal-delay="0.1">Together for a better world</span>
+        </h2></div>
         <h3 class="ab-logos-title" data-reveal>Membership</h3>
       </div>
       <div class="ab-partners-band" data-reveal>
@@ -509,7 +509,7 @@
          ================================================================== -->
     <section class="ab-close section theme-light grain" aria-labelledby="ab-close-title">
       <div class="container">
-        <aside class="cta-band" aria-labelledby="ab-close-title" data-reveal>
+        <div class="cta-band" data-reveal>
           <div class="cta-band-bg" aria-hidden="true">
             <img src="images/texture/texture-13.jpg" alt="" loading="lazy" decoding="async">
           </div>
@@ -522,7 +522,7 @@
               <a class="btn btn--solid" href="ingredient-finder.html">Open Ingredient Finder</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -631,6 +631,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/scroll-buttons.js" defer></script>
   <script src="js/force-field.js" defer></script>
   <script src="js/scroll-words.js" defer></script>
   <script src="js/about.js" defer></script>
