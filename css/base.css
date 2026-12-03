@@ -1516,3 +1516,25 @@ a.btn:not(:has(svg)):hover::after,
   opacity: 0.35;
   cursor: default;
 }
+
+/* Telefono: strumenti della riga del titolo (Stop animation, link "All …")
+   sotto il titolo, allineati a sinistra e vicini al titolo, invece che
+   soli a destra a metà tra titolo e contenuto (03/12/2026, Chiara, pagina
+   NIP "Sustainability in action"; vale per tutte le .head-tools: Related,
+   Our ingredients, Portfolio, Finder). L icona si allinea al bordo sinistro
+   del testo, l area di tocco resta 44px */
+@media (max-width: 599.98px) {
+  .section-head {
+    row-gap: 0.5rem;
+  }
+
+  .section-head .head-tools {
+    align-items: flex-start;
+    margin-left: 0;
+  }
+
+  .section-head .head-tools .motion-toggle {
+    margin-right: 0;
+    margin-left: -0.5rem;
+  }
+}
