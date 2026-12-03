@@ -28,8 +28,10 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/iwona-medium-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/chironheihk-latin.woff2" crossorigin>
 
-  <link rel="preload" as="image" href="video/hero-home-poster.jpg?v=4" media="(min-width: 768px) and (orientation: landscape), (min-width: 1366.02px)">
-  <link rel="preload" as="image" href="video/hero-home-poster-mobile.jpg?v=5" media="(max-width: 767.98px), (orientation: portrait) and (max-width: 1366px)">
+  <!-- Hero: solo il primo fotogramma della serie giusta (stesse condizioni di js/hero.js) -->
+  <link rel="preload" as="image" href="frames4k/d/0001.webp" media="(min-width: 768px) and (orientation: landscape) and (min-height: 600px), (min-width: 1366.02px)">
+  <link rel="preload" as="image" href="frames4k/l/0001.webp" media="(min-width: 768px) and (orientation: landscape) and (max-height: 599.98px) and (max-width: 1366px)">
+  <link rel="preload" as="image" href="frames4k/m/0001.webp" media="(max-width: 767.98px), (orientation: portrait) and (max-width: 1366px)">
 
   <!-- CSS -->
   <link rel="stylesheet" href="css/fonts.css">
@@ -212,7 +214,7 @@
     <span id="top"></span>
 
     <!-- ==================================================================
-         1 · HERO — video finale che avanza con lo scroll, SENZA frasi
+         1 · HERO — video finale (sequenza di immagini) che avanza con lo scroll, SENZA frasi
          (03/12/2026: la cliente non le vuole). Titolo della pagina solo per
          lo screen reader; data-scroll-steps = lunghezza dello scroll
          (4 → 460vh, come con le 4 frasi di prima)
@@ -221,14 +223,13 @@
       <div class="hero-stage">
 
         <div class="hero-media" aria-hidden="true">
-          <video class="hero-video"
-                 muted playsinline preload="auto"
-                 poster="video/hero-home-poster.jpg?v=4"
-                 data-src="video/hero-home.mp4?v=5"
-                 data-src-mobile="video/hero-home-mobile.mp4?v=6"
-                 data-src-light="video/hero-home-light.mp4?v=2"
-                 data-poster="video/hero-home-poster.jpg?v=4"
-                 data-poster-mobile="video/hero-home-poster-mobile.jpg?v=5"></video>
+          <!-- Sequenza di immagini su canvas al posto del video (03/12/2026,
+               prompt del capo di Chiara): 121 fotogrammi WebP per serie,
+               scelti da js/hero.js (d desktop, x schermi grandi, l telefono
+               girato, m verticale) -->
+          <canvas class="hero-video hero-canvas"
+                  data-frames="121"
+                  data-dir="frames4k/d" data-dir-xl="frames4k/x" data-dir-mobile="frames4k/m" data-dir-light="frames4k/l"></canvas>
           <div class="hero-scrim"></div>
         </div>
 

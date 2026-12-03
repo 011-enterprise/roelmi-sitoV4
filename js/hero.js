@@ -1,7 +1,8 @@
 /* ==========================================================================
    Hero — racconto a scroll in stile Until
    - Avanzamento p (0→1) calcolato dalla posizione della sezione
-   - Video: avanza con lo scroll (scrub) e si ingrandisce (data-zoom)
+   - Video: sequenza di immagini su canvas che avanza con lo scroll
+     (sezione 2) e si ingrandisce (data-zoom)
    - Frasi: una alla volta, parola per parola (opacità + sfocatura)
    - Stop animation / reduced-motion: niente zoom, scrub, sfocature;
      le frasi cambiano comunque con lo scroll (sono contenuto)
@@ -23,10 +24,10 @@
   var ZOOM = parseFloat(hero.getAttribute('data-zoom')) || 2.4;
   // Quale video (03/12/2026): verticale su tutti gli schermi in verticale
   // (telefoni e tablet) e sotto 768px; orizzontale leggero (1280×720) sui
-  // telefoni girati in orizzontale (schermo basso); orizzontale pieno
-  // (1920×1080) sul resto. Le stesse condizioni sono nei preload di index.html
+  // telefoni girati in orizzontale (schermo basso, fino a 1366px di
+  // larghezza); orizzontale pieno (1920×1080 o 2560×1440) sul resto. Le stesse condizioni sono nei preload di index.html
   var verticalMq = window.matchMedia('(max-width: 767.98px), (orientation: portrait) and (max-width: 1366px)');
-  var lightMq = window.matchMedia('(orientation: landscape) and (max-height: 599.98px)');
+  var lightMq = window.matchMedia('(orientation: landscape) and (max-height: 599.98px) and (max-width: 1366px)');
 
   hero.style.setProperty('--hero-steps', N);
 
@@ -78,160 +79,143 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Video: file giusto per lo schermo, scrub con lo scroll
+     2. Sequenza di immagini al posto del video (03/12/2026, prompt del capo
+        di Chiara, dalla prova roelmi-v4-sequenza). Niente decoder video: il
+        telefono non può "addormentarlo" dopo una pausa e lo scroll avanti e
+        indietro disegna subito il fotogramma sul canvas.
+        121 fotogrammi WebP (uno sì e uno no dei video finali da 10 s, 24 fps)
+        per tipo di schermo: frames4k/x 2560×1440 (schermi che chiedono più
+        di 2000 px), frames4k/d 1920×1080 (desktop), frames4k/l 1280×720
+        (telefono girato), frames4k/m 1080×1920 (verticale, dal video
+        verticale). Subito solo il fotogramma 1 (LCP), gli altri dopo il load,
+        "a maglie larghe" (1 ogni 32, poi 16, 8, 4, 2, 1, al massimo 6 alla
+        volta): lo scroll funziona da subito con il fotogramma caricato più
+        vicino e poi si fa sempre più fluido
      ------------------------------------------------------------------------ */
 
-  var pendingSeek = null;
+  var canvas = video && video.tagName === 'CANVAS' ? video : null;   // lo zoom (data-zoom) agisce sul canvas
+  var ctx = canvas ? canvas.getContext('2d') : null;
+  var FRAMES = canvas ? (parseInt(canvas.dataset.frames, 10) || 121) : 0;
+  var dir = null, imgs = [], loaded = null, queue = [], active = 0, gen = 0;
+  var want = 0, drawn = -1, cw = 0, ch = 0;
+  var MAX_PARALLEL = 6;
 
-  function pickSource() {
-    if (!video) return;
-    var vertical = verticalMq.matches;
-    var src = vertical ? video.dataset.srcMobile
-      : (lightMq.matches && video.dataset.srcLight) || video.dataset.src;
-    var poster = vertical ? video.dataset.posterMobile : video.dataset.poster;
-    if (poster) video.poster = poster;
-    if (src && currentSrc !== src) {
-      currentSrc = src;
-      fullyLoaded = !!blobUrls[src];
-      video.src = blobUrls[src] || src;
-      video.load();
-      fetchWhole(src);
+  function pad(n) { return ('000' + n).slice(-4); }
+
+  function pickSet() {
+    var d = canvas.dataset;
+    if (verticalMq.matches) return d.dirMobile;
+    if (lightMq.matches) return d.dirLight;
+    // serie 2560 solo se lo schermo ha davvero bisogno di più di 1920 pixel
+    var need = (canvas.offsetWidth || window.innerWidth) * Math.min(window.devicePixelRatio || 1, 2);
+    if (d.dirXl && need > 2000) return d.dirXl;
+    return d.dir;
+  }
+
+  // I fotogrammi partono dopo il caricamento della pagina: prima testi,
+  // immagini e font; subito solo il primo fotogramma (è quello che vede Google)
+  var pageReady = document.readyState === 'complete';
+  if (!pageReady) window.addEventListener('load', function () {
+    var go = function () { pageReady = true; pump(); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
+  });
+
+  function loadOrder(n) {
+    var seen = new Uint8Array(n), out = [];
+    [32, 16, 8, 4, 2, 1].forEach(function (step) {
+      for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; out.push(i); }
+    });
+    if (!seen[n - 1]) out.push(n - 1);
+    return out;
+  }
+
+  function loadSet() {
+    if (!canvas) return;
+    var next = pickSet();
+    if (!next || next === dir) return;
+    dir = next;
+    // fondo del canvas = primo fotogramma della serie (già in preload)
+    canvas.style.backgroundImage = 'url("' + dir + '/0001.webp")';
+    gen++;
+    imgs = new Array(FRAMES);
+    loaded = new Uint8Array(FRAMES);
+    queue = loadOrder(FRAMES);
+    active = 0;
+    drawn = -1;
+    pump();
+  }
+
+  function pump() {
+    var g = gen;
+    while (active < (pageReady ? MAX_PARALLEL : 1) && queue.length &&
+           (pageReady || queue[0] === 0)) {
+      (function (i) {
+        active++;
+        var img = new Image();
+        img.decoding = 'async';
+        img.onload = function () {
+          if (g !== gen) return;
+          active--;
+          imgs[i] = img;
+          loaded[i] = 1;
+          // disegna se è più vicino al punto voluto di quello mostrato
+          if (drawn < 0 || Math.abs(i - want) < Math.abs(drawn - want)) draw();
+          pump();
+        };
+        img.onerror = function () { if (g !== gen) return; active--; pump(); };
+        img.src = dir + '/' + pad(i + 1) + '.webp';
+      })(queue.shift());
     }
   }
 
-  /* Video intero in memoria (03/12/2026, Chiara: "carico la pagina, scrollo
-     subito e nei primi secondi si blocca"). Dalla rete il browser scarica
-     solo i pezzi che servono e ogni salto lontano aspetta il suo pezzo.
-     Qui il file si scarica tutto in sottofondo (fetch) e, appena arrivato,
-     il video passa alla copia in memoria (blob) allo stesso fotogramma: da
-     lì ogni fotogramma è subito disponibile. Intanto si usa la rete con
-     preload "metadata", per non scaricare il file due volte. Niente copia
-     in memoria aprendo il file in locale (file://) o con il risparmio dati */
-  var currentSrc = null;
-  var blobUrls = {};
-  var fullyLoaded = false;
-  var conn = navigator.connection;
-  var CAN_FETCH = !!(window.fetch && window.URL && URL.createObjectURL) &&
-    location.protocol !== 'file:' && !(conn && conn.saveData);
-
-  if (CAN_FETCH && video) video.preload = 'metadata';
-
-  function fetchWhole(src) {
-    if (!CAN_FETCH || blobUrls[src]) return;
-    blobUrls[src] = null;
-    fetch(src).then(function (res) {
-      if (!res.ok) throw new Error(res.status);
-      return res.blob();
-    }).then(function (blob) {
-      blobUrls[src] = URL.createObjectURL(blob);
-      if (currentSrc !== src) return;
-      var t = video.currentTime;
-      video.addEventListener('loadeddata', function swapped() {
-        video.removeEventListener('loadeddata', swapped);
-        fullyLoaded = true;
-        try { video.currentTime = t; } catch (e) { /* niente */ }
-        render();
-      });
-      video.src = blobUrls[src];
-      video.load();
-    }).catch(function () {
-      // Rete o server senza fetch: si resta con il video dalla rete
-      delete blobUrls[src];
-      if (video && video.preload !== 'auto') video.preload = 'auto';
-    });
+  function nearest(i) {
+    if (!loaded) return -1;
+    if (loaded[i]) return i;
+    for (var k = 1; k < FRAMES; k++) {
+      if (i - k >= 0 && loaded[i - k]) return i - k;
+      if (i + k < FRAMES && loaded[i + k]) return i + k;
+    }
+    return -1;
   }
 
-  // Sblocco (03/12/2026, Chiara: "da mobile, se resto fermo un po', il video
-  // non parte più"): dopo una pausa il telefono può sospendere il video e lo
-  // spostamento in corso non finisce mai (niente evento 'seeked'), così ogni
-  // scroll restava in attesa. Se uno spostamento dura più di 600 ms lo si
-  // rilancia; se il video ha perso i dati lo si ricarica (revive)
-  var seekStart = 0;
-  var SEEK_STUCK = 600;
-
-  function seek(t) {
-    if (!video || !isFinite(video.duration)) return;
-    var now = Date.now();
-    // Dalla rete un salto lontano può durare: si aspetta di più prima di
-    // considerarlo bloccato (rilanciarlo troppo presto lo farebbe ripartire)
-    var limit = fullyLoaded ? SEEK_STUCK : 2500;
-    if (video.seeking && now - seekStart < limit) { pendingSeek = t; return; }
-    if (Math.abs(video.currentTime - t) > 0.03 || video.seeking) {
-      pendingSeek = null;
-      seekStart = now;
-      try { video.currentTime = t; } catch (e) { /* non ancora pronto */ }
+  function fitCanvas() {
+    // offsetWidth/Height: misure senza lo zoom (transform)
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(canvas.offsetWidth * dpr);
+    var h = Math.round(canvas.offsetHeight * dpr);
+    if (w && h && (w !== cw || h !== ch)) {
+      cw = canvas.width = w;
+      ch = canvas.height = h;
+      drawn = -1;
     }
   }
 
-  var reviving = false;
-  function revive() {
-    if (!video || reviving) return;
-    // HAVE_CURRENT_DATA (2): sotto, il fotogramma non si può più mostrare
-    // (dalla rete con preload "metadata" readyState 1 è normale: non è perso)
-    var lost = video.error || (fullyLoaded && video.readyState < 2) ||
-      (video.seeking && Date.now() - seekStart > (fullyLoaded ? SEEK_STUCK : 2500));
-    if (!lost) return;
-    reviving = true;
-    pendingSeek = null;
-    shownT = null;
-    video.load();
-    video.addEventListener('loadeddata', function done() {
-      video.removeEventListener('loadeddata', done);
-      reviving = false;
-      render();
-    });
-    // Rete di sicurezza: se i dati non arrivano, si potrà riprovare
-    setTimeout(function () { reviving = false; }, 4000);
+  function draw() {
+    if (!ctx) return;
+    var i = nearest(want);
+    if (i < 0) return;
+    fitCanvas();
+    if (i === drawn) return;
+    var img = imgs[i];
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var sc = Math.max(cw / iw, ch / ih);          // come object-fit: cover
+    var w = iw * sc, h = ih * sc;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    drawn = i;
   }
 
-  /* Inseguimento morbido (facoltativo, data-video-smooth sulla hero):
-     lo scroll decide il punto d'arrivo, il video lo raggiunge con un po'
-     d'inerzia (~0.5s) invece di saltare a ogni scatto della rotellina.
-     Con Stop animation / reduced-motion il video non si muove comunque */
-  var SMOOTH = hero.hasAttribute('data-video-smooth');
-  var TAU = parseFloat(hero.getAttribute('data-video-smooth')) || 0.14;
-  var shownT = null, targetT = 0, smoothRaf = 0, lastTs = 0;
-
-  function smoothStep(ts) {
-    var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0.016;
-    lastTs = ts;
-    shownT += (targetT - shownT) * (1 - Math.exp(-dt / TAU));
-    if (Math.abs(targetT - shownT) < 1 / 48) shownT = targetT;
-    seek(shownT);
-    if (shownT !== targetT) {
-      smoothRaf = requestAnimationFrame(smoothStep);
-    } else {
-      smoothRaf = 0;
-      lastTs = 0;
-    }
-  }
-
-  function seekTo(t) {
-    if (!SMOOTH || shownT === null) { shownT = t; targetT = t; seek(t); return; }
-    targetT = t;
-    if (!smoothRaf) smoothRaf = requestAnimationFrame(smoothStep);
-  }
-
-  if (video) {
-    video.muted = true;
-    video.pause();
-    pickSource();
-    verticalMq.addEventListener('change', pickSource);
-    lightMq.addEventListener('change', pickSource);
-    video.addEventListener('seeked', function () {
-      if (pendingSeek === null) return;
-      var t = pendingSeek;
-      pendingSeek = null;
-      seek(t);
-    });
-    video.addEventListener('loadedmetadata', render);
-    // Tornando sulla pagina o toccandola dopo una pausa: video ancora vivo?
-    window.addEventListener('pageshow', revive);
-    window.addEventListener('focus', revive);
+  if (canvas) {
+    loadSet();
+    verticalMq.addEventListener('change', function () { loadSet(); draw(); });
+    lightMq.addEventListener('change', function () { loadSet(); draw(); });
+    window.addEventListener('resize', function () { loadSet(); draw(); });
+    // Tornando sulla pagina: ridisegna (il canvas non si "addormenta",
+    // ma il browser può averne liberato il contenuto)
+    var redraw = function () { drawn = -1; draw(); };
+    window.addEventListener('pageshow', redraw);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') revive();
+      if (document.visibilityState === 'visible') redraw();
     });
-    window.addEventListener('touchstart', revive, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -321,7 +305,8 @@
       var z = animated ? 1 + (ZOOM - 1) * easeInOut(p) : 1;
       video.style.transform = z > 1.0001 ? 'scale(' + z.toFixed(4) + ')' : '';
       var vp = videoAt[s] + (videoAt[s + 1] - videoAt[s]) * clamp(pos - s);
-      if (animated && isFinite(video.duration)) seekTo(vp * Math.max(0, video.duration - 0.05));
+      if (animated) want = Math.round(clamp(vp) * (FRAMES - 1));
+      draw();
     }
   }
 

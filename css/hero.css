@@ -279,3 +279,11 @@
   height: 100vh;
   height: 100lvh;
 }
+
+/* Sequenza di immagini (03/12/2026): il canvas prende il posto del video.
+   Fondo = primo fotogramma della serie (lo mette js/hero.js), Hard Grey
+   finché non arriva */
+.hero-canvas {
+  display: block;
+  background: var(--hard-grey) center / cover no-repeat;
+}
