@@ -1377,3 +1377,52 @@
 @keyframes ab-partners-scroll-x4 {
   to { transform: translate3d(-25%, 0, 0); }
 }
+
+/* Apertura su telefono con meno testo (03/12/2026, mail di Costanza, scelta
+   di Chiara): sotto 600px la frase "We are a family-owned company…" esce dal
+   vetro (restano titolo e dati) e apre la storia, nello stile del paragrafo
+   grande. Le due copie non sono mai visibili insieme (display: none),
+   quindi lo screen reader ne legge sempre una sola */
+.ab-story-intro {
+  display: none;
+}
+
+@media (max-width: 599.98px) {
+  .ab-hero-lead {
+    display: none;
+  }
+
+  .ab-story-intro {
+    display: block;
+  }
+}
+
+/* Da 600px la frase è nascosta: il primo paragrafo non prende lo spazio di
+   ".ab-lead + .ab-lead" (il fratello nascosto conta comunque) */
+@media (min-width: 600px) {
+  .ab-story .ab-story-intro + .ab-lead {
+    margin-top: 0;
+  }
+}
+
+/* Timeline su telefono e tablet legata allo scroll della pagina (03/12/2026,
+   Chiara; js/about.js, classe .is-linked messa solo sotto 900px con le
+   animazioni attive). Niente aggancio delle schede mentre scorre da sola
+   (si scontrerebbe con lo spostamento a pixel); torna la barra di
+   avanzamento, a tutta larghezza sotto il titolo, con Stop animation sopra.
+   Con Stop animation / reduced-motion la classe sparisce: aggancio e
+   scorrimento col dito come prima, barra nascosta */
+@media (max-width: 899.98px) {
+  .ab-timeline.is-linked .ab-tl-viewport {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+
+  .ab-timeline.is-linked .ab-tl-tools {
+    width: 100%;
+  }
+
+  .ab-timeline.is-linked .ab-tl-progress {
+    display: block;
+  }
+}

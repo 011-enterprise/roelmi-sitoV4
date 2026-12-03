@@ -124,6 +124,10 @@
     // 24/11/2026 (Chiara, spazi su telefono): la timeline si blocca e scorre
     // con lo scroll solo da 900px. Su tablet e telefono le schede scorrono di
     // lato con il dito (overflow-x + aggancio), senza schermata ferma vuota
+    // 03/12/2026 (Chiara): sotto 900px le schede scorrono di lato insieme
+    // alla pagina (senza bloccare la sezione): vedi linkTimeline()
+    tl.classList.toggle('is-linked', motionOn() && !window.matchMedia('(min-width: 900px)').matches);
+    lastY = window.scrollY;
     if (!motionOn() || !window.matchMedia('(min-width: 900px)').matches) {
       tl.classList.remove('is-pinned');
       tl.style.height = '';
@@ -143,6 +147,41 @@
     tl.style.setProperty('--tl-x', (-p * distance).toFixed(1) + 'px');
     tl.style.setProperty('--tl-p', p.toFixed(3));
   }
+
+  /* Telefono e tablet (03/12/2026, Chiara: "scorra con la pagina"):
+     mentre la timeline attraversa lo schermo, ogni pixel di scroll verticale
+     sposta la riga di lato (scrollLeft relativo, non assoluto: dito e frecce
+     continuano a funzionare e la posizione scelta non salta). La riga fa
+     tutto il percorso mentre la sezione passa da sotto lo schermo a sopra.
+     La barra di avanzamento segue la posizione della riga. Con Stop
+     animation / reduced-motion niente collegamento (resta il dito) */
+  var viewport = tl && tl.querySelector('.ab-tl-viewport');
+  var lastY = window.scrollY;
+  var linkX = 0;
+
+  function linkTimeline() {
+    var y = window.scrollY, dy = y - lastY;
+    lastY = y;
+    if (!viewport || !tl.classList.contains('is-linked') || !dy) return;
+    var r = tl.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var max = viewport.scrollWidth - viewport.clientWidth;
+    if (max <= 0) return;
+    var run = 0.8 * (r.height + window.innerHeight);
+    // posizione con i decimali (scrollLeft si arrotonda): se dito o frecce
+    // hanno spostato la riga si riparte da lì
+    if (Math.abs(viewport.scrollLeft - linkX) > 2) linkX = viewport.scrollLeft;
+    linkX = Math.min(max, Math.max(0, linkX + dy * max / run));
+    viewport.scrollLeft = linkX;
+  }
+
+  function renderTimelineBar() {
+    if (!viewport || distance) return;
+    var max = viewport.scrollWidth - viewport.clientWidth;
+    tl.style.setProperty('--tl-p', (max > 0 ? clamp(viewport.scrollLeft / max) : 0).toFixed(3));
+  }
+
+  if (viewport) viewport.addEventListener('scroll', renderTimelineBar, { passive: true });
 
   // Tab su un link di un anno fuori schermo: la pagina scorre fino a lui
   if (track) {
@@ -164,6 +203,7 @@
     renderWords();
     renderSteps();
     renderTimeline();
+    linkTimeline();
   }
 
   function onChange() {
