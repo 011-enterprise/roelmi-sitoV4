@@ -237,11 +237,41 @@
     if (window.scrollY <= 1) render();
   });
 
-  window.addEventListener('scroll', render, { passive: true });
-  window.addEventListener('resize', render);
+  /* ------------------------------------------------------------------------
+     5. Stop animation: la hero senza frasi diventa alta uno schermo (hero.css)
+        e torna lunga con Play. Si tiene ferma la posizione: chi è dentro la
+        hero resta sulla hero (in cima), chi è più giù resta sulla stessa
+        sezione. Si usano altezza e scroll di PRIMA del cambio (lastH,
+        lastY), così non conta l'eventuale ancoraggio automatico del browser
+     ------------------------------------------------------------------------ */
+
+  var videoOnly = hero.classList.contains('hero--video-only');
+  var lastH = hero.offsetHeight;
+  var lastY = window.scrollY;
+
+  function remember() {
+    lastH = hero.offsetHeight;
+    lastY = window.scrollY;
+  }
+
+  function keepPlace() {
+    var newH = hero.offsetHeight;
+    if (newH === lastH) return;
+    var top = hero.getBoundingClientRect().top + window.scrollY;
+    var end = top + lastH - window.innerHeight;   // fine dello scroll della hero, prima
+    var y = lastY;
+    if (lastY > end) y = lastY + (newH - lastH);  // più giù: stessa sezione
+    else if (lastY > top) y = top;                // dentro la hero: in cima alla hero
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    remember();
+  }
+
+  window.addEventListener('scroll', function () { render(); remember(); }, { passive: true });
+  window.addEventListener('resize', function () { render(); remember(); });
   if (window.RoelmiMotion) {
     window.RoelmiMotion.onChange(function (paused) {
       if (paused) intro = 1;
+      if (videoOnly) keepPlace();
       render();
     });
   }

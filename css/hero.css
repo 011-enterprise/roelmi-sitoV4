@@ -231,3 +231,12 @@
 .js .hero--video-only {
   height: calc((var(--hero-steps) * 120 + 100) * 1vh);
 }
+
+/* Con Stop animation o reduced-motion (03/12/2026, Chiara: "non deve esserci
+   la necessità di scrollare lo spazio, deve andare giù e basta"): il video è
+   fermo, quindi la hero è alta UNO schermo e lo scroll passa subito alla
+   sezione dopo. js/hero.js tiene ferma la posizione al cambio */
+.js.motion-paused .hero--video-only {
+  height: 100vh;
+  height: 100svh;
+}
