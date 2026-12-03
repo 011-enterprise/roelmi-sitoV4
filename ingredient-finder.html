@@ -260,7 +260,15 @@
           <feColorMatrix type="matrix" values="0 0 0 0 0.259  0 0 0 0 0.439  0 0 0 0 0.62  0 0 0 1 0"/>
         </filter>
       </svg>
-      <div class="container fx-layout">
+
+      <!-- Cataloghi in schede (03/12/2026, come Amitahc): cambiano filtri e prodotti (js/finder.js) -->
+      <div class="container fx-catalogs-wrap">
+        <div class="fx-catalogs" role="tablist" aria-label="Catalogue">
+          <button class="fx-catalog" type="button" role="tab" id="fxTab-care" data-catalog="care" data-market="Personal Care" aria-controls="fxPanel" aria-selected="true">Personal Care</button>
+          <button class="fx-catalog" type="button" role="tab" id="fxTab-nutra" data-catalog="nutra" data-market="Nutraceutical" aria-controls="fxPanel" aria-selected="false" tabindex="-1">Nutraceutical</button>
+        </div>
+      </div>
+      <div class="container fx-layout" id="fxPanel" role="tabpanel" aria-labelledby="fxTab-care">
 
         <!-- Filtri: colonna ferma su desktop, pannello a tutto schermo su mobile -->
         <aside class="fx-filters" id="fxFilters" aria-labelledby="fx-filters-title">
@@ -272,28 +280,18 @@
           </div>
 
           <form class="fx-form" id="fxForm">
-            <details class="fx-group">
+            <details class="fx-group" data-catalog="care">
               <summary><h3 class="fx-group-title">Product Line<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options">
                 <legend class="sr-only">Product Line</legend>
                   <label class="fx-pill"><input type="checkbox" name="line" value="CytoFruit"><span>CytoFruit</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="line" value="SelectSIEVE"><span>SelectSIEVE</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="line" value="ExceptionHYAL"><span>ExceptionHYAL</span></label>
                   <label class="fx-pill"><input type="checkbox" name="line" value="PrincipHYAL"><span>PrincipHYAL</span></label>
                   <label class="fx-pill"><input type="checkbox" name="line" value="EquiBiotics"><span>EquiBiotics</span></label>
                   <label class="fx-pill"><input type="checkbox" name="line" value="TechnoHYAL"><span>TechnoHYAL</span></label>
                   <label class="fx-pill"><input type="checkbox" name="line" value="ColorGLAM"><span>ColorGLAM</span></label>
               </fieldset>
             </details>
-            <details class="fx-group" open>
-              <summary><h3 class="fx-group-title">Market<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
-              <fieldset class="fx-options">
-                <legend class="sr-only">Market</legend>
-                  <label class="fx-pill"><input type="checkbox" name="market" value="Personal Care"><span>Personal Care</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="market" value="Nutraceutical"><span>Nutraceutical</span></label>
-              </fieldset>
-            </details>
-            <details class="fx-group" open>
+            <details class="fx-group" data-catalog="care" open>
               <summary><h3 class="fx-group-title">Technology<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options">
                 <legend class="sr-only">Technology</legend>
@@ -301,7 +299,7 @@
                   <label class="fx-pill"><input type="checkbox" name="tech" value="Biotech"><span>Biotech</span></label>
               </fieldset>
             </details>
-            <details class="fx-group" open>
+            <details class="fx-group" data-catalog="care" open>
               <summary><h3 class="fx-group-title">Active / Functionals<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options">
                 <legend class="sr-only">Active / Functionals</legend>
@@ -309,7 +307,7 @@
                   <label class="fx-pill"><input type="checkbox" name="type" value="Functional"><span>Functional</span></label>
               </fieldset>
             </details>
-            <details class="fx-group">
+            <details class="fx-group" data-catalog="care">
               <summary><h3 class="fx-group-title">Categories<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options">
                 <legend class="sr-only">Categories</legend>
@@ -317,12 +315,10 @@
                   <label class="fx-pill"><input type="checkbox" name="category" value="Waxes"><span>Waxes</span></label>
                   <label class="fx-pill"><input type="checkbox" name="category" value="Texturizing powders"><span>Texturizing powders</span></label>
                   <label class="fx-pill"><input type="checkbox" name="category" value="Emulsifying agents"><span>Emulsifying agents</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="category" value="Oils, Butters and Fats"><span>Oils, Butters and Fats</span></label>
                   <label class="fx-pill"><input type="checkbox" name="category" value="Pigments"><span>Pigments</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="category" value="Surfactants and foaming agents"><span>Surfactants and foaming agents</span></label>
               </fieldset>
             </details>
-            <details class="fx-group">
+            <details class="fx-group" data-catalog="care">
               <summary><h3 class="fx-group-title">Application<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options fx-options--scroll">
                 <legend class="sr-only">Application</legend>
@@ -345,49 +341,28 @@
                   <label class="fx-pill"><input type="checkbox" name="application" value="Intimate care"><span>Intimate care</span></label>
               </fieldset>
             </details>
-            <details class="fx-group">
+            <details class="fx-group" data-catalog="care">
               <summary><h3 class="fx-group-title">Benefits<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options fx-options--scroll">
                 <legend class="sr-only">Benefits</legend>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Protection"><span>Protection</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Structuring agent"><span>Structuring agent</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Hydration (Short term)"><span>Hydration (Short term)</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin brightening"><span>Skin brightening</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin Cohesion"><span>Skin Cohesion</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin Inflammation"><span>Skin Inflammation</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-aging / firming"><span>Anti-aging / firming</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-wrinkles / Preage"><span>Anti-wrinkles / Preage</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Beauty from within"><span>Beauty from within</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Cardiovascular health"><span>Cardiovascular health</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Film forming"><span>Film forming</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Hydration (Long Term)"><span>Hydration (Long Term)</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Sensitive skin"><span>Sensitive skin</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin Redness"><span>Skin Redness</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin Regeneration"><span>Skin Regeneration</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Weight management"><span>Weight management</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Active make up"><span>Active make up</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-oxidation"><span>Anti-oxidation</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Hair care"><span>Hair care</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Matrix degradation"><span>Matrix degradation</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-aging"><span>Anti-aging</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Booster of skin penetration"><span>Booster of skin penetration</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Dry touch"><span>Dry touch</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Eye care"><span>Eye care</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Hypercholesterolemia control"><span>Hypercholesterolemia control</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Pigments dispersant"><span>Pigments dispersant</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="UV filters solubilizer"><span>UV filters solubilizer</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Velvet touch"><span>Velvet touch</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Digestion and gut health"><span>Digestion and gut health</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Elderly"><span>Elderly</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Energy and sport"><span>Energy and sport</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Joint care"><span>Joint care</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Mental well-being"><span>Mental well-being</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Oral Care"><span>Oral Care</span></label>
-                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin slimming"><span>Skin slimming</span></label>
                   <label class="fx-pill"><input type="checkbox" name="benefit" value="Woman health"><span>Woman health</span></label>
               </fieldset>
             </details>
-            <details class="fx-group">
+            <details class="fx-group" data-catalog="care">
               <summary><h3 class="fx-group-title">Certifications<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
               <fieldset class="fx-options">
                 <legend class="sr-only">Certifications</legend>
@@ -397,6 +372,41 @@
                   <label class="fx-pill"><input type="checkbox" name="cert" value="RSPO"><span>RSPO</span></label>
                   <label class="fx-pill"><input type="checkbox" name="cert" value="Palm oil free"><span>Palm oil free</span></label>
                   <label class="fx-pill"><input type="checkbox" name="cert" value="China"><span>China approved</span></label>
+              </fieldset>
+            </details>
+            <details class="fx-group" data-catalog="nutra" hidden>
+              <summary><h3 class="fx-group-title">Product Line<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
+              <fieldset class="fx-options">
+                <legend class="sr-only">Product Line</legend>
+                  <label class="fx-pill"><input type="checkbox" name="line" value="SelectSIEVE"><span>SelectSIEVE</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="line" value="ExceptionHYAL"><span>ExceptionHYAL</span></label>
+              </fieldset>
+            </details>
+            <details class="fx-group" data-catalog="nutra" hidden>
+              <summary><h3 class="fx-group-title">Benefits<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
+              <fieldset class="fx-options fx-options--scroll">
+                <legend class="sr-only">Benefits</legend>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-aging / firming"><span>Anti-aging / firming</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Anti-wrinkles / Preage"><span>Anti-wrinkles / Preage</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Beauty from within"><span>Beauty from within</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Cardiovascular health"><span>Cardiovascular health</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Hydration (Long Term)"><span>Hydration (Long Term)</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Weight management"><span>Weight management</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Eye care"><span>Eye care</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Hypercholesterolemia control"><span>Hypercholesterolemia control</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Digestion and gut health"><span>Digestion and gut health</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Joint care"><span>Joint care</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Mental well-being"><span>Mental well-being</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Skin slimming"><span>Skin slimming</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="benefit" value="Woman health"><span>Woman health</span></label>
+              </fieldset>
+            </details>
+            <details class="fx-group" data-catalog="nutra" hidden>
+              <summary><h3 class="fx-group-title">Certifications<span class="fx-group-count" aria-hidden="true"></span></h3></summary>
+              <fieldset class="fx-options">
+                <legend class="sr-only">Certifications</legend>
+                  <label class="fx-pill"><input type="checkbox" name="cert" value="RSPO"><span>RSPO</span></label>
+                  <label class="fx-pill"><input type="checkbox" name="cert" value="Palm oil free"><span>Palm oil free</span></label>
               </fieldset>
             </details>
           </form>

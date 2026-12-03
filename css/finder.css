@@ -1348,3 +1348,69 @@
     position: static;
   }
 }
+
+/* ==========================================================================
+   Cataloghi in schede (03/12/2026, Chiara: "come Amitahc"): due grandi
+   schede affiancate sopra filtri e risultati, larghe metà ciascuna.
+   Scelta: Ocean pieno con testo Ricepaper (4.69:1). Non scelta: Ricepaper
+   pieno con testo Hard Grey e bordo sottile (il fondo della sezione è il
+   gradiente Cerulean: niente testo Ocean su colore), al passaggio un velo
+   Hard Grey 6% come le pillole. Focus Hard Grey, altezza 56px (52px
+   telefono), nome in Iwona
+   ========================================================================== */
+.fx-catalogs-wrap {
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
+.fx-catalogs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 0.25rem + 1vw, 1.25rem);
+}
+
+.fx-catalog {
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(25, 25, 25, 0.28);
+  border-radius: var(--r-inner);
+  background-color: var(--ricepaper);
+  color: var(--hard-grey);
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+  letter-spacing: var(--ls-tight);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+.fx-catalog:hover {
+  background-color: color-mix(in srgb, var(--hard-grey) 6%, var(--ricepaper));
+}
+
+.fx-catalog[aria-selected="true"] {
+  border-color: var(--ocean);
+  background-color: var(--ocean);
+  color: var(--ricepaper);
+  cursor: default;
+}
+
+.fx-catalog:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 3px;
+}
+
+@media (max-width: 599.98px) {
+  .fx-catalog {
+    min-height: 52px;
+    padding: 0.6rem 0.5rem;
+    font-size: var(--fs-body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-catalog {
+    transition: none;
+  }
+}

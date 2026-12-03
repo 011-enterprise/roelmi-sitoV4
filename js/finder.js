@@ -7,6 +7,9 @@
    - Numero di risultati annunciato (role="status")
    - Mobile: pannello filtri a tutto schermo (focus intrappolato, Esc)
    - Video dell'apertura: gira in loop, si ferma con Stop animation
+   - Cataloghi in schede (03/12/2026, come Amitahc): Personal Care /
+     Nutraceutical cambiano filtri e prodotti; ?catalog=nutra nell'indirizzo;
+     i vecchi link ?market=… aprono la scheda giusta
    ========================================================================== */
 
 (function () {
@@ -104,8 +107,52 @@
 
   var query = '';
 
+  /* Cataloghi (03/12/2026): schede .fx-catalog (role="tab") sopra filtri e
+     risultati. Ogni scheda ha il suo mercato (data-market) e i suoi gruppi
+     di filtri (.fx-group[data-catalog]); quelli dell'altra scheda sono
+     hidden e i loro filtri si azzerano al cambio. Senza schede (Formulation
+     Area) tutto come prima */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.fx-catalog'));
+  var tabPanel = document.getElementById('fxPanel');
+  var catalog = tabs.length ? tabs[0].getAttribute('data-catalog') : null;
+
+  function tabOf(id) {
+    return tabs.filter(function (t) { return t.getAttribute('data-catalog') === id; })[0];
+  }
+
+  function catalogMarket() {
+    var t = tabOf(catalog);
+    return t ? t.getAttribute('data-market') : null;
+  }
+
+  function inCatalog(item) {
+    var m = catalogMarket();
+    return !m || asList(item.market).indexOf(m) !== -1;
+  }
+
+  function catalogData() {
+    return DATA.filter(inCatalog);
+  }
+
+  // Mostra la scheda e i suoi filtri (non disegna: lo fa render)
+  function showCatalog(id) {
+    if (!tabOf(id)) return;
+    catalog = id;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-catalog') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (tabPanel) tabPanel.setAttribute('aria-labelledby', tabOf(id).id);
+    form.querySelectorAll('.fx-group[data-catalog]').forEach(function (g) {
+      var on = g.getAttribute('data-catalog') === id;
+      g.hidden = !on;
+      if (!on) g.querySelectorAll('input').forEach(function (b) { b.checked = false; });
+    });
+  }
+
   function boxes() {
-    return Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+    return Array.prototype.slice.call(form.querySelectorAll('.fx-group:not([hidden]) input[type="checkbox"]'));
   }
 
   function selected() {
@@ -120,7 +167,7 @@
   }
 
   function groupTitleOf(key) {
-    var box = form.querySelector('input[name="' + key + '"]');
+    var box = form.querySelector('.fx-group:not([hidden]) input[name="' + key + '"]');
     var legend = box && box.closest('fieldset').querySelector('legend');
     return legend ? legend.textContent : key;
   }
@@ -332,7 +379,8 @@
 
   function render(fromUser) {
     var sel = selected();
-    var list = DATA.filter(function (it) { return matches(it, sel, query); });
+    var all = catalogData();
+    var list = all.filter(function (it) { return matches(it, sel, query); });
     var filtering = query || KEYS.some(function (k) { return sel[k].length; });
 
     grid.textContent = '';
@@ -340,7 +388,9 @@
     shown = pageSize();
     paginate();
 
-    countEl.textContent = filtering ? list.length + ' of ' + plural(DATA.length) : plural(DATA.length);
+    countEl.textContent = filtering ? list.length + ' of ' + plural(all.length) : plural(all.length);
+    // Con le schede lo screen reader sente anche il catalogo ("… in Nutraceutical")
+    if (catalog) countEl.appendChild(el('span', 'sr-only', ' in ' + tabOf(catalog).textContent));
     empty.hidden = list.length > 0;
     grid.hidden = list.length === 0;
     if (applyBtn) applyBtn.textContent = 'Show ' + plural(list.length);
@@ -349,7 +399,7 @@
     var total = 0;
     KEYS.forEach(function (k) {
       total += sel[k].length;
-      var box = form.querySelector('input[name="' + k + '"]');
+      var box = form.querySelector('.fx-group:not([hidden]) input[name="' + k + '"]');
       var c = box && box.closest('details').querySelector('.fx-group-count');
       if (c) c.textContent = sel[k].length ? String(sel[k].length) : '';
     });
@@ -403,6 +453,7 @@
 
   function writeUrl(sel) {
     var params = new URLSearchParams();
+    if (catalog && tabs[0] && catalog !== tabs[0].getAttribute('data-catalog')) params.set('catalog', catalog);
     if (query) params.set('q', query);
     KEYS.forEach(function (k) { if (sel[k].length) params.set(k, sel[k].join('|')); });
     var s = params.toString();
@@ -413,9 +464,44 @@
     var params = new URLSearchParams(location.search);
     query = (params.get('q') || '').trim();
     searchInput.value = query;
+    if (tabs.length) {
+      // Scheda: ?catalog=…; i vecchi link ?market=Nutraceutical (percorso
+      // dei prodotti, divisioni) aprono la scheda di quel mercato; arrivando
+      // con una ricerca (header) e nessuna scheda: la prima che ha risultati
+      var id = params.get('catalog');
+      var market = (params.get('market') || '').split('|')[0];
+      if (!tabOf(id) && market) {
+        tabs.forEach(function (t) { if (t.getAttribute('data-market') === market) id = t.getAttribute('data-catalog'); });
+      }
+      // Link con un filtro (es. ?line=ExceptionHYAL dalle pagine prodotto):
+      // la scheda che ha quel filtro
+      if (!tabOf(id)) {
+        tabs.some(function (t) {
+          var c = t.getAttribute('data-catalog');
+          var hit = KEYS.some(function (k) {
+            return (params.get(k) || '').split('|').filter(Boolean).some(function (v) {
+              return Array.prototype.some.call(form.querySelectorAll('.fx-group[data-catalog="' + c + '"] input[name="' + k + '"]'), function (b) { return b.value === v; });
+            });
+          });
+          if (hit) id = c;
+          return hit;
+        });
+      }
+      if (!tabOf(id) && query) {
+        var none = { };
+        KEYS.forEach(function (k) { none[k] = []; });
+        tabs.some(function (t) {
+          var m = t.getAttribute('data-market');
+          var hit = DATA.some(function (it) { return asList(it.market).indexOf(m) !== -1 && matches(it, none, query); });
+          if (hit) id = t.getAttribute('data-catalog');
+          return hit;
+        });
+      }
+      showCatalog(tabOf(id) ? id : catalog);
+    }
     KEYS.forEach(function (k) {
       var vals = (params.get(k) || '').split('|').filter(Boolean);
-      form.querySelectorAll('input[name="' + k + '"]').forEach(function (b) {
+      form.querySelectorAll('.fx-group:not([hidden]) input[name="' + k + '"]').forEach(function (b) {
         b.checked = vals.indexOf(b.value) !== -1;
         // Gruppo con filtri scelti: aperto
         if (b.checked) b.closest('details').open = true;
@@ -428,6 +514,25 @@
      ------------------------------------------------------------------------ */
 
   form.addEventListener('change', function () { render(true); });
+
+  // Schede: clic, frecce sinistra/destra, Home/End (pattern ARIA "tabs" con
+  // attivazione automatica: la scheda col focus è quella mostrata)
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      if (t.getAttribute('data-catalog') === catalog) return;
+      showCatalog(t.getAttribute('data-catalog'));
+      render(true);
+    });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1
+        : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      var next = tabs[(j + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
 
   searchForm.addEventListener('submit', function (e) {
     e.preventDefault();
