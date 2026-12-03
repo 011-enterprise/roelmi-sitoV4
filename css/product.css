@@ -3689,3 +3689,15 @@ html:not(.js) .pd-charts-nav {
   order: 2;
   margin-top: auto;
 }
+
+/* Related products, funzione del prodotto sotto il nome (03/12/2026, Chiara:
+   "sempre uguali ma solo con descrizione in più"), come nel Finder e in Our
+   Portfolio: testo piccolo, Ricepaper su Ocean 4.69:1 (--muted-on-dark in
+   .theme-ocean). Dal generatore prodotto (r.fn), solo se c'è */
+.np-card-fn {
+  margin-top: 0.35rem;
+  padding-inline: 0.25rem;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--muted-on-dark);
+}
