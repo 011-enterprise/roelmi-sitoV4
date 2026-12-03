@@ -233,6 +233,10 @@
           <p class="pd-intro">Celus-Bi<sup class="reg">®</sup> Feel is a texturizing powder made in Italy, designed as a biodegradable alternative for cosmetic formulations. It matches or enhances the performance of traditional synthetic ingredients while offering an alternative to conventional microplastic powders such as Nylon and PMMA.</p>
           <div class="pd-phero-actions">
             <a class="btn btn--solid" href="#contact">Request datasheet</a>
+            <!-- 01/12/2026 (cliente): seconda CTA = il video (stessa finestra del
+                 bottone nei Technical details). Senza video la CTA non c è
+                 (prima: Clinical trials / Technical details / Technical data) -->
+            <button class="btn btn--outline" type="button" aria-haspopup="dialog" aria-controls="pdVideo" data-video-open>Watch the video</button>
           </div>
         </div>
 
@@ -364,6 +368,11 @@
             <span class="eyebrow" data-reveal>Technical data</span>
             <h2 class="eyebrow-head-title" id="pd-tech-title"><span data-reveal data-reveal-delay="0.1">Technical details</span>
           </h2></div>
+          <!-- Video (27/11/2026): bottone nella riga del titolo, apre la finestra (js/product-video.js) -->
+          <button class="pd-watch" type="button" aria-haspopup="dialog" aria-controls="pdVideo" data-reveal data-reveal-delay="0.1">
+            <span class="pd-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+            <span class="pd-watch-label">Watch the video</span>
+          </button>
         </div>
 
         <div class="pd-tech-layout">
@@ -596,6 +605,16 @@
     </div>
   </footer>
 
+  <!-- Finestra del video (27/11/2026): il lettore si carica solo all apertura
+       e si ferma alla chiusura (js/product-video.js) -->
+  <dialog class="pd-video-dialog" id="pdVideo" aria-labelledby="pdVideoTitle">
+    <div class="pd-video-dialog-inner">
+      <h2 class="pd-video-dialog-title" id="pdVideoTitle">Video: Celus-Bi<sup class="reg">®</sup> Feel</h2>
+      <button class="pd-video-close" type="button" data-video-close aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="pd-video-frame" data-video-src="https://www.youtube-nocookie.com/embed/iZ7pKryA1Kg" data-video-title="Video: Celus-Bi® Feel"></div>
+    </div>
+  </dialog>
+
   <!-- JS -->
   <script src="js/motion.js"></script>
   <script src="js/reveal.js" defer></script>
@@ -610,5 +629,6 @@
   <script src="js/product-benefits.js" defer></script>
   <script src="js/product-collapse.js" defer></script>   <!-- telefono: studi richiudibili, Technical details chiusi -->
   <script src="js/scroll-words.js" defer></script>
+  <script src="js/product-video.js" defer></script>
 </body>
 </html>
