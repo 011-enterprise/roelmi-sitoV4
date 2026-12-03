@@ -700,9 +700,8 @@
    si vede il testo lungo, sotto 600px solo quello corto (display: none
    sull'altro, così lo screen reader ne legge sempre uno solo). Supera il
    testo nascosto solo a vista della versione compatta (nota 87) */
-.nip-text-short {
-  display: none;
-}
+/* 03/12/2026: il testo lungo è tolto, quello corto si vede su tutti gli
+   schermi (su desktop prende lo stile di .nip-copy p) */
 
 @media (max-width: 599.98px) {
   .nip-copy p.nip-text-long {

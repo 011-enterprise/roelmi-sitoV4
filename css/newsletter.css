@@ -407,3 +407,42 @@
     right: calc(1.25rem + 1px);
   }
 }
+
+/* ==========================================================================
+   Telefono: testo e bottone uscivano dal riquadro (03/12/2026, mail della
+   cliente: "Get in touch" non adattata al mobile).
+   Sotto 900px la griglia era "1fr" = minmax(auto, 1fr): la colonna si
+   allargava fino alla larghezza minima del contenuto più largo (il campo
+   email ha una larghezza propria di ~20 caratteri + il bottone) e spingeva
+   modulo e testi oltre il vetro, tagliati dall overflow del riquadro.
+   Ora la colonna non supera mai il vetro e ogni pezzo può restringersi
+   ========================================================================== */
+@media (max-width: 899.98px) {
+  .nl-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nl-wrap > *,
+.nl-form,
+.nl-fieldset {
+  min-width: 0;
+}
+
+.nl-float .pill-input {
+  width: 100%;
+}
+
+.nl-title,
+.nl-intro,
+.nl-consent,
+.nl-note {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 699.98px) {
+  .nl-pill span {
+    white-space: normal;
+    text-align: center;
+  }
+}

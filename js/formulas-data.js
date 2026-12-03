@@ -241,7 +241,7 @@ window.ROELMI_FINDER = {
    "EMotion® Light",
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "description": "Enriched with Full Spectrum Hyaluronans, this BB formula is designed to hydrate and protect your skin. It combines the flawless coverage of a lightweight foundation.",
   "certifications": [
@@ -251,11 +251,11 @@ window.ROELMI_FINDER = {
    "EMotion® Light",
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-13.jpg",
-  "search": "C.CO.26.27HPC EquiBiotics® LA PrincipHYAL® Signal-10 EMotion® Air EMotion® Light ColorGLAM® VeLLvet Nipseal®"
+  "search": "C.CO.26.27HPC EquiBiotics® LA PrincipHYAL® Signal-10 EMotion® Air EMotion® Light ColorGLAM® VeLLvet NIPSEAL®"
  },
  {
   "name": "Pot Lip Oil 2.0",
@@ -273,7 +273,7 @@ window.ROELMI_FINDER = {
    "CeraFluid®",
    "EMotion® Air",
    "ColorEST",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "description": "A lip oil in a solid form with glossy finish. The balm transforms on contact into a nourishing oil that leaves lips shiny and smooth.",
   "certifications": [
@@ -282,11 +282,11 @@ window.ROELMI_FINDER = {
    "CeraFluid®",
    "EMotion® Air",
    "ColorEST",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-17.jpg",
-  "search": "C.CO.25.38.1HPC Abwax® Rhus Wax EMotion® SKin CeraFluid® EMotion® Air ColorEST Nipseal®"
+  "search": "C.CO.25.38.1HPC Abwax® Rhus Wax EMotion® SKin CeraFluid® EMotion® Air ColorEST NIPSEAL®"
  },
  {
   "name": "Red AquaKiss 2.0",
@@ -482,17 +482,17 @@ window.ROELMI_FINDER = {
   "ingredients": [
    "DefensoWin®",
    "EquiBiotics® LA",
-   "CrystAl®"
+   "CrystAL®"
   ],
   "description": "A refreshing hydrophilic stick that delivers an instant cooling sensation on application, with an ultra-light feel.",
   "certifications": [
    "DefensoWin®",
    "EquiBiotics® LA",
-   "CrystAl®"
+   "CrystAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-17.jpg",
-  "search": "C.SK.26.11HPC DefensoWin® EquiBiotics® LA CrystAl®"
+  "search": "C.SK.26.11HPC DefensoWin® EquiBiotics® LA CrystAL®"
  },
  {
   "name": "Scalp Treat Serum",
@@ -552,7 +552,7 @@ window.ROELMI_FINDER = {
    "EMotion® Light",
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "description": "This foundation is pigmented W/O emulsion that delivers a radiant, natural glow finish with medium-to-high coverage",
   "certifications": [
@@ -561,11 +561,11 @@ window.ROELMI_FINDER = {
    "EMotion® Light",
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-13.jpg",
-  "search": "C.CO.26.12HPC Olifeel® Pearls EMotion® Air EMotion® Light ColorGLAM® VeLLvet Nipseal®"
+  "search": "C.CO.26.12HPC Olifeel® Pearls EMotion® Air EMotion® Light ColorGLAM® VeLLvet NIPSEAL®"
  },
  {
   "name": "Velvet Diva Lipstick 2.0",
@@ -608,22 +608,22 @@ window.ROELMI_FINDER = {
    "EMotion® Air",
    "Abwax® Rice",
    "ColorEST",
-   "CrystAl®",
+   "CrystAL®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "description": "Peachy blush with a unique \"butter to powder\" texture that transforms the moment it touches your skin.",
   "certifications": [
    "EMotion® Air",
    "Abwax® Rice",
    "ColorEST",
-   "CrystAl®",
+   "CrystAL®",
    "VeLLvet",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-13.jpg",
-  "search": "C.CO.25.62.2HPC EMotion® Air Abwax® Rice ColorEST CrystAl® VeLLvet Nipseal®"
+  "search": "C.CO.25.62.2HPC EMotion® Air Abwax® Rice ColorEST CrystAL® VeLLvet NIPSEAL®"
  },
  {
   "name": "Over Glam Eyeshadow",
@@ -638,7 +638,7 @@ window.ROELMI_FINDER = {
   "ingredients": [
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®",
+   "NIPSEAL®",
    "EMotion® Air",
    "EMotion® Light",
    "EMotion® SKin"
@@ -647,14 +647,14 @@ window.ROELMI_FINDER = {
   "certifications": [
    "ColorGLAM®",
    "VeLLvet",
-   "Nipseal®",
+   "NIPSEAL®",
    "EMotion® Air",
    "EMotion® Light",
    "EMotion® SKin"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-13.jpg",
-  "search": "C.CO.26.13HPC ColorGLAM® VeLLvet Nipseal® EMotion® Air EMotion® Light EMotion® SKin"
+  "search": "C.CO.26.13HPC ColorGLAM® VeLLvet NIPSEAL® EMotion® Air EMotion® Light EMotion® SKin"
  },
  {
   "name": "Retro Cat Eyeliner",
@@ -708,20 +708,20 @@ window.ROELMI_FINDER = {
    "EMotion® Air",
    "Abwax® Rice",
    "VeLLvet",
-   "Nipseal®",
-   "CrystAl®"
+   "NIPSEAL®",
+   "CrystAL®"
   ],
   "description": "Peachy blush with a unique \"butter to powder\" texture that transforms the moment it touches you skin.",
   "certifications": [
    "EMotion® Air",
    "Abwax® Rice",
    "VeLLvet",
-   "Nipseal®",
-   "CrystAl®"
+   "NIPSEAL®",
+   "CrystAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/polvere-10.jpg",
-  "search": "C.CO.25.63HPC EMotion® Air Abwax® Rice VeLLvet Nipseal® CrystAl®"
+  "search": "C.CO.25.63HPC EMotion® Air Abwax® Rice VeLLvet NIPSEAL® CrystAL®"
  },
  {
   "name": "Velvet Diva Lipstick",
@@ -886,7 +886,7 @@ window.ROELMI_FINDER = {
    "CeraFluid®",
    "Abwax® Rhus Wax",
    "EMotion® Air",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "description": "A lip oil in a solid form with a glossy finish. The balm transforms on contact into a nourishing oil that leaves lips shiny and smooth.",
   "certifications": [
@@ -894,11 +894,11 @@ window.ROELMI_FINDER = {
    "CeraFluid®",
    "Abwax® Rhus Wax",
    "EMotion® Air",
-   "Nipseal®"
+   "NIPSEAL®"
   ],
   "tagsLabel": "ROELMI HPC ingredients",
   "texture": "images/texture/texture-17.jpg",
-  "search": "C.CO.25.38HPC EMotion® SKin CeraFluid® Abwax® Rhus Wax EMotion® Air Nipseal®"
+  "search": "C.CO.25.38HPC EMotion® SKin CeraFluid® Abwax® Rhus Wax EMotion® Air NIPSEAL®"
  },
  {
   "name": "Blinding Lights Eyeshadow",

@@ -43,7 +43,8 @@
    Stato di base = molecola già formata: è quello che si vede con
    Stop animation, reduced-motion e senza JS
    ========================================================================== */
-.cp-hero .page-stage-glass {
+/* 03/12/2026: la molecola è tolta dalla pagina; la griglia vale solo se c è */
+.cp-hero .page-stage-glass:has(.cp-mol) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
@@ -145,7 +146,7 @@
 
 /* Tablet e telefono: la molecola sopra il titolo, più piccola */
 @media (max-width: 899.98px) {
-  .cp-hero .page-stage-glass {
+  .cp-hero .page-stage-glass:has(.cp-mol) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1rem;
   }

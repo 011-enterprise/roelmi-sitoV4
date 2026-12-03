@@ -341,3 +341,13 @@
 .cr-why-intro + .cr-why-stage {
   margin-top: var(--section-y);
 }
+
+/* 03/12/2026: email per i CV nel testo (richiesta della cliente).
+   Ocean sottolineato su Ricepaper (4.69:1), hover più spesso */
+.cr-text a {
+  color: var(--ocean);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.cr-text a:hover { text-decoration-thickness: 2px; }
