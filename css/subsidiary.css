@@ -569,3 +569,26 @@ html.motion-paused .sb-other-arrow {
 .sb-nip {
   background-image: none;
 }
+
+/* Immagine propria della filiale (USA: mappa nella polvere, 03/12/2026,
+   Chiara: "si vede male"). Il riquadro è molto più largo che alto: con
+   "cover" l'immagine veniva ingrandita e la mappa tagliata sopra e sotto e
+   coperta dal vetro. Da 900px l'immagine è intera (contain), alta quanto il
+   riquadro e agganciata a destra; a sinistra il riquadro continua con il
+   bianco della polvere (Ricepaper, appena più scuro in basso come la foto)
+   e il bordo sinistro dell'immagine sfuma dentro, come l'apertura di About.
+   Telefono e tablet: come prima (cover, 85% 50%) */
+@media (min-width: 900px) {
+  .sb-hero .page-stage-media:has(> .sb-hero-img--whole) {
+    background: linear-gradient(to bottom,
+      var(--ricepaper),
+      color-mix(in srgb, var(--hard-grey) 3%, var(--ricepaper)));
+  }
+
+  .sb-hero-media img.sb-hero-img--whole {
+    object-fit: contain;
+    object-position: 100% 50%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+    mask-image: linear-gradient(to right, transparent 0, #000 18%);
+  }
+}
