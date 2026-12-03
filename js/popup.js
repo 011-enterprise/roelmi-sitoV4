@@ -110,12 +110,22 @@
      is-parked) finché la hero è sullo schermo, poi tornano. Su telefono,
      senza la barra del browser, i comandi della hero salgono (hero.css,
      100lvh − 100svh) e finivano sotto il pop-up o la linguetta.
-     Non si nascondono se hanno il focus (si perderebbe) */
+     Non si nascondono se hanno il focus DA TASTIERA (si perderebbe):
+     chiudendo con la × il focus passa alla linguetta, ma con il dito o il
+     mouse il focus non è "visibile" e la linguetta si nasconde lo stesso
+     (03/12/2026, Chiara: tornando sul video dopo aver chiuso il pop-up,
+     Stop animation finiva sotto la linguetta) */
+  function keyboardFocus(el) {
+    var a = document.activeElement;
+    if (!a || !el.contains(a)) return false;
+    try { return a.matches(':focus-visible'); } catch (e) { return true; }
+  }
+
   function park() {
     var onHero = hero.getBoundingClientRect().bottom > 0;
     [popup, tab].forEach(function (el) {
       if (!el) return;
-      var keep = el.contains(document.activeElement);
+      var keep = keyboardFocus(el);
       el.classList.toggle('is-parked', onHero && !keep);
     });
   }
