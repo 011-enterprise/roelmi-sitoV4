@@ -100,7 +100,24 @@
     if (shown || hero.getBoundingClientRect().bottom > 0) return;
     shown = true;
     window.removeEventListener('scroll', checkHero);
+    window.addEventListener('scroll', park, { passive: true });
     show();
+  }
+
+  /* Tornando sulla hero (03/12/2026, Chiara: "da mobile, quando si torna su
+     la seconda volta al video, lo Stop animation va in contrasto con il
+     popup"): pop-up e linguetta si fanno da parte (dissolvenza, classe
+     is-parked) finché la hero è sullo schermo, poi tornano. Su telefono,
+     senza la barra del browser, i comandi della hero salgono (hero.css,
+     100lvh − 100svh) e finivano sotto il pop-up o la linguetta.
+     Non si nascondono se hanno il focus (si perderebbe) */
+  function park() {
+    var onHero = hero.getBoundingClientRect().bottom > 0;
+    [popup, tab].forEach(function (el) {
+      if (!el) return;
+      var keep = el.contains(document.activeElement);
+      el.classList.toggle('is-parked', onHero && !keep);
+    });
   }
 
   window.addEventListener('scroll', checkHero, { passive: true });

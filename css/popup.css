@@ -254,3 +254,19 @@
     transform: translate3d(0, 0, 0) rotate(180deg);
   }
 }
+
+/* Sulla hero (03/12/2026): pop-up e linguetta si fanno da parte finché la
+   hero è sullo schermo (js/popup.js, classe is-parked), così non coprono
+   [Scroll to discover] e Stop animation. Restano nella pagina (hidden no):
+   tornano appena si esce dalla hero */
+.site-popup.is-parked,
+.site-popup.is-visible.is-parked,
+.site-popup-tab.is-parked,
+.site-popup-tab.is-visible.is-parked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease-out),
+    visibility 0s linear 0.3s;
+}
