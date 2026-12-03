@@ -87,7 +87,8 @@
         per tipo di schermo: frames4k/x 2560×1440 (schermi che chiedono più
         di 2000 px), frames4k/d 1920×1080 (desktop), frames4k/l 1280×720
         (telefono girato), frames4k/m 1080×1920 (verticale, dal video
-        verticale). Subito solo il fotogramma 1 (LCP), gli altri dopo il load,
+        verticale; 118 fotogrammi: tolti i primi 3, Chiara: "deve iniziare
+        così"). Subito solo il fotogramma 1 (LCP), gli altri dopo il load,
         "a maglie larghe" (1 ogni 32, poi 16, 8, 4, 2, 1, al massimo 6 alla
         volta): lo scroll funziona da subito con il fotogramma caricato più
         vicino e poi si fa sempre più fluido
@@ -96,6 +97,10 @@
   var canvas = video && video.tagName === 'CANVAS' ? video : null;   // lo zoom (data-zoom) agisce sul canvas
   var ctx = canvas ? canvas.getContext('2d') : null;
   var FRAMES = canvas ? (parseInt(canvas.dataset.frames, 10) || 121) : 0;
+  // Ogni serie può avere il suo numero di fotogrammi (data-frames-mobile:
+  // la serie verticale parte più avanti, 03/12/2026) e una versione per la
+  // cache (data-v → ?v=, da cambiare quando si sostituiscono i file)
+  var VQ = canvas && canvas.dataset.v ? '?v=' + canvas.dataset.v : '';
   var dir = null, imgs = [], loaded = null, queue = [], active = 0, gen = 0;
   var want = 0, drawn = -1, cw = 0, ch = 0;
   var MAX_PARALLEL = 6;
@@ -104,12 +109,13 @@
 
   function pickSet() {
     var d = canvas.dataset;
-    if (verticalMq.matches) return d.dirMobile;
-    if (lightMq.matches) return d.dirLight;
+    var all = parseInt(d.frames, 10) || 121;
+    if (verticalMq.matches) return { dir: d.dirMobile, frames: parseInt(d.framesMobile, 10) || all };
+    if (lightMq.matches) return { dir: d.dirLight, frames: all };
     // serie 2560 solo se lo schermo ha davvero bisogno di più di 1920 pixel
     var need = (canvas.offsetWidth || window.innerWidth) * Math.min(window.devicePixelRatio || 1, 2);
-    if (d.dirXl && need > 2000) return d.dirXl;
-    return d.dir;
+    if (d.dirXl && need > 2000) return { dir: d.dirXl, frames: all };
+    return { dir: d.dir, frames: all };
   }
 
   // I fotogrammi partono dopo il caricamento della pagina: prima testi,
@@ -131,11 +137,14 @@
 
   function loadSet() {
     if (!canvas) return;
-    var next = pickSet();
-    if (!next || next === dir) return;
-    dir = next;
+    var set = pickSet();
+    if (!set.dir || set.dir === dir) return;
+    dir = set.dir;
+    // punto della sequenza mantenuto in proporzione se cambia il numero
+    if (FRAMES > 1 && set.frames !== FRAMES) want = Math.round(want / (FRAMES - 1) * (set.frames - 1));
+    FRAMES = set.frames;
     // fondo del canvas = primo fotogramma della serie (già in preload)
-    canvas.style.backgroundImage = 'url("' + dir + '/0001.webp")';
+    canvas.style.backgroundImage = 'url("' + dir + '/0001.webp' + VQ + '")';
     gen++;
     imgs = new Array(FRAMES);
     loaded = new Uint8Array(FRAMES);
@@ -163,7 +172,7 @@
           pump();
         };
         img.onerror = function () { if (g !== gen) return; active--; pump(); };
-        img.src = dir + '/' + pad(i + 1) + '.webp';
+        img.src = dir + '/' + pad(i + 1) + '.webp' + VQ;
       })(queue.shift());
     }
   }
