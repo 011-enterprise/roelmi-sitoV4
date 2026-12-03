@@ -90,10 +90,55 @@
       : (lightMq.matches && video.dataset.srcLight) || video.dataset.src;
     var poster = vertical ? video.dataset.posterMobile : video.dataset.poster;
     if (poster) video.poster = poster;
-    if (src && video.getAttribute('src') !== src) {
-      video.src = src;
+    if (src && currentSrc !== src) {
+      currentSrc = src;
+      fullyLoaded = !!blobUrls[src];
+      video.src = blobUrls[src] || src;
       video.load();
+      fetchWhole(src);
     }
+  }
+
+  /* Video intero in memoria (03/12/2026, Chiara: "carico la pagina, scrollo
+     subito e nei primi secondi si blocca"). Dalla rete il browser scarica
+     solo i pezzi che servono e ogni salto lontano aspetta il suo pezzo.
+     Qui il file si scarica tutto in sottofondo (fetch) e, appena arrivato,
+     il video passa alla copia in memoria (blob) allo stesso fotogramma: da
+     lì ogni fotogramma è subito disponibile. Intanto si usa la rete con
+     preload "metadata", per non scaricare il file due volte. Niente copia
+     in memoria aprendo il file in locale (file://) o con il risparmio dati */
+  var currentSrc = null;
+  var blobUrls = {};
+  var fullyLoaded = false;
+  var conn = navigator.connection;
+  var CAN_FETCH = !!(window.fetch && window.URL && URL.createObjectURL) &&
+    location.protocol !== 'file:' && !(conn && conn.saveData);
+
+  if (CAN_FETCH && video) video.preload = 'metadata';
+
+  function fetchWhole(src) {
+    if (!CAN_FETCH || blobUrls[src]) return;
+    blobUrls[src] = null;
+    fetch(src).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.blob();
+    }).then(function (blob) {
+      blobUrls[src] = URL.createObjectURL(blob);
+      if (currentSrc !== src) return;
+      var t = video.currentTime;
+      video.addEventListener('loadeddata', function swapped() {
+        video.removeEventListener('loadeddata', swapped);
+        fullyLoaded = true;
+        try { video.currentTime = t; } catch (e) { /* niente */ }
+        render();
+      });
+      video.src = blobUrls[src];
+      video.load();
+    }).catch(function () {
+      // Rete o server senza fetch: si resta con il video dalla rete
+      delete blobUrls[src];
+      if (video && video.preload !== 'auto') video.preload = 'auto';
+    });
   }
 
   // Sblocco (03/12/2026, Chiara: "da mobile, se resto fermo un po', il video
@@ -107,7 +152,10 @@
   function seek(t) {
     if (!video || !isFinite(video.duration)) return;
     var now = Date.now();
-    if (video.seeking && now - seekStart < SEEK_STUCK) { pendingSeek = t; return; }
+    // Dalla rete un salto lontano può durare: si aspetta di più prima di
+    // considerarlo bloccato (rilanciarlo troppo presto lo farebbe ripartire)
+    var limit = fullyLoaded ? SEEK_STUCK : 2500;
+    if (video.seeking && now - seekStart < limit) { pendingSeek = t; return; }
     if (Math.abs(video.currentTime - t) > 0.03 || video.seeking) {
       pendingSeek = null;
       seekStart = now;
@@ -119,8 +167,9 @@
   function revive() {
     if (!video || reviving) return;
     // HAVE_CURRENT_DATA (2): sotto, il fotogramma non si può più mostrare
-    var lost = video.error || video.readyState < 2 ||
-      (video.seeking && Date.now() - seekStart > SEEK_STUCK);
+    // (dalla rete con preload "metadata" readyState 1 è normale: non è perso)
+    var lost = video.error || (fullyLoaded && video.readyState < 2) ||
+      (video.seeking && Date.now() - seekStart > (fullyLoaded ? SEEK_STUCK : 2500));
     if (!lost) return;
     reviving = true;
     pendingSeek = null;
