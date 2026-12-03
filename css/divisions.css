@@ -285,3 +285,14 @@
     background-color: var(--olive);
   }
 }
+
+/* Telefono, immagini più grandi (03/12/2026, mail di Costanza). Restano due
+   riquadri affiancati (scelta precedente), ma verticali 4:5 invece di 4:3:
+   circa il 67% di immagine in più, senza allungare troppo la pagina.
+   Per averli uno sotto l'altro a tutta larghezza: una colonna e 16:10 */
+@media (max-width: 699.98px) {
+  .division-media img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}

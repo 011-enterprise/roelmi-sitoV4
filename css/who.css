@@ -202,3 +202,30 @@
     line-height: 1.3;
   }
 }
+
+/* Telefono, bottoni sulla stessa riga (03/12/2026, mail di Costanza).
+   Prima andavano a capo (15px, padding 1.6rem e freccia: ~344px su ~335
+   disponibili a 375px). Ora come i bottoni del NIP su telefono: 14px,
+   padding 1rem, senza freccia, due colonne uguali che non vanno mai a capo;
+   su schermi molto stretti è la scritta a dividersi su due righe dentro il
+   bottone (altezza minima 44px) */
+@media (max-width: 599.98px) {
+  .who .who-actions {
+    flex-wrap: nowrap;
+  }
+
+  .who .who-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: var(--fs-small);
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .who .who-actions a.btn::after {
+    display: none;
+  }
+}

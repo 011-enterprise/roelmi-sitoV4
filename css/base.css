@@ -1473,7 +1473,7 @@ a.btn:not(:has(svg)):hover::after,
    ========================================================================== */
 .scroller-nav {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center; /* 03/12/2026, Chiara: al centro ovunque (prima a destra) */
   gap: 0.5rem;
   margin-top: 0.75rem;
 }

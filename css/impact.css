@@ -229,3 +229,16 @@
     display: none;
   }
 }
+
+/* Separatore tra le certificazioni: pallino invece della goccia
+   (03/12/2026, mail di Costanza: "un pallino o una |"). Pallino pieno
+   Ocean, decorativo, centrato sull'altezza delle maiuscole.
+   Per la linea verticale: width 1.5px; height 1em; border-radius 0 */
+.certs-list li::after {
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background-color: var(--ocean);
+  -webkit-mask: none;
+  mask: none;
+}

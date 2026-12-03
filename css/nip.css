@@ -719,3 +719,38 @@
     white-space: normal;
   }
 }
+
+/* ==========================================================================
+   Box chiari (03/12/2026, mail di Costanza: "tenere l'immagine e fare i box
+   chiari"). In home torna .nip-stage--light: titolo, testo, numeri e
+   bottoni su vetro chiaro, testo Hard Grey. Misurato sull'immagine
+   polvere-nip sotto il vetro chiaro 0.50: Hard Grey ≥ 7.9:1.
+   Telefono: anche il bottone a contorno prende il vetro chiaro (prima il
+   vetro scuro), i tre numeri sono già in vetro chiaro
+   ========================================================================== */
+@media (max-width: 599.98px) {
+  .nip-stage--light .nip-actions .btn--outline {
+    background-color: var(--glass-light-bg);
+    background-image: var(--glass-light-sheen);
+  }
+}
+
+/* Telefono, bottoni del NIP sempre sulla stessa riga (03/12/2026, mail di
+   Costanza: "da lei non stanno in riga"; supera "sotto i 340px il secondo
+   va a capo"). Due colonne uguali che non vanno a capo; se lo spazio non
+   basta (box stretto, "Sustainability Report" lungo) la scritta si divide
+   su due righe dentro il bottone, altezza minima 44px */
+@media (max-width: 599.98px) {
+  .nip-stage .nip-actions.glass {
+    flex-wrap: nowrap;
+  }
+
+  .nip-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-block: 0.5rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+}

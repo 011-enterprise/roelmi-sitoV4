@@ -1248,3 +1248,16 @@
     padding-block: 0.75rem;
   }
 }
+
+/* Sustainability in action, schede della stessa misura di Our Portfolio in
+   home (03/12/2026, mail di Costanza; desktop e telefono). Riquadro
+   quadrato (prima 4:3) e stesso spazio tra le schede della home. Solo nella
+   pagina NIP: Related products e divisioni (stesso componente
+   action-cards.css) restano 4:3 */
+.np-action .np-cards {
+  gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+}
+
+.np-action .np-card-media {
+  aspect-ratio: 1 / 1;
+}
