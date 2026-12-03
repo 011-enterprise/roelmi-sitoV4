@@ -224,3 +224,10 @@
     rgba(25, 25, 25, 0.8) 100%
   );
 }
+
+/* Video più lento (03/12/2026, Chiara: il video è di 15 s, deve sembrare di
+   20): 120vh di scroll per passo invece di 90 → 480vh invece di 360
+   (× 4/3 = 20/15). Per rallentare ancora: alzare il 120 */
+.js .hero--video-only {
+  height: calc((var(--hero-steps) * 120 + 100) * 1vh);
+}
