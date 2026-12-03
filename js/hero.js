@@ -96,12 +96,43 @@
     }
   }
 
+  // Sblocco (03/12/2026, Chiara: "da mobile, se resto fermo un po', il video
+  // non parte più"): dopo una pausa il telefono può sospendere il video e lo
+  // spostamento in corso non finisce mai (niente evento 'seeked'), così ogni
+  // scroll restava in attesa. Se uno spostamento dura più di 600 ms lo si
+  // rilancia; se il video ha perso i dati lo si ricarica (revive)
+  var seekStart = 0;
+  var SEEK_STUCK = 600;
+
   function seek(t) {
     if (!video || !isFinite(video.duration)) return;
-    if (video.seeking) { pendingSeek = t; return; }
-    if (Math.abs(video.currentTime - t) > 0.03) {
+    var now = Date.now();
+    if (video.seeking && now - seekStart < SEEK_STUCK) { pendingSeek = t; return; }
+    if (Math.abs(video.currentTime - t) > 0.03 || video.seeking) {
+      pendingSeek = null;
+      seekStart = now;
       try { video.currentTime = t; } catch (e) { /* non ancora pronto */ }
     }
+  }
+
+  var reviving = false;
+  function revive() {
+    if (!video || reviving) return;
+    // HAVE_CURRENT_DATA (2): sotto, il fotogramma non si può più mostrare
+    var lost = video.error || video.readyState < 2 ||
+      (video.seeking && Date.now() - seekStart > SEEK_STUCK);
+    if (!lost) return;
+    reviving = true;
+    pendingSeek = null;
+    shownT = null;
+    video.load();
+    video.addEventListener('loadeddata', function done() {
+      video.removeEventListener('loadeddata', done);
+      reviving = false;
+      render();
+    });
+    // Rete di sicurezza: se i dati non arrivano, si potrà riprovare
+    setTimeout(function () { reviving = false; }, 4000);
   }
 
   /* Inseguimento morbido (facoltativo, data-video-smooth sulla hero):
@@ -145,6 +176,13 @@
       seek(t);
     });
     video.addEventListener('loadedmetadata', render);
+    // Tornando sulla pagina o toccandola dopo una pausa: video ancora vivo?
+    window.addEventListener('pageshow', revive);
+    window.addEventListener('focus', revive);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') revive();
+    });
+    window.addEventListener('touchstart', revive, { passive: true });
   }
 
   /* ------------------------------------------------------------------------

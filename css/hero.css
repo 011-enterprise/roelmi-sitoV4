@@ -240,3 +240,42 @@
   height: 100vh;
   height: 100svh;
 }
+
+/* --------------------------------------------------------------------------
+   Telefono, niente banda nera (03/12/2026, Chiara: "quando scrollo il video
+   mi alza la viewport e sotto si vede una banda nera"). La scena era alta
+   100svh (schermo con la barra del browser): quando la barra sparisce lo
+   schermo si allunga e sotto restava il fondo Hard Grey della sezione.
+   Ora la scena è alta 100lvh (schermo senza barra): il video copre sempre
+   tutto. I comandi in basso salgono della misura della barra
+   (100lvh − 100svh, 0 su desktop), così con la barra visibile restano a
+   vista. La sfumatura parte un po' prima (50%) perché i comandi stanno più
+   in alto: dietro di loro il velo è ≥ 0.8 → Ricepaper ≥ 5.7:1.
+   Con Stop animation la hero è alta 100lvh (non più svh), altrimenti la
+   scena, più alta della sezione, coprirebbe l'inizio di Who We Are.
+   Browser senza lvh: 100vh (su iPhone è già lo schermo senza barra)
+   -------------------------------------------------------------------------- */
+.js .hero--video-only .hero-stage {
+  height: 100vh;
+  height: 100lvh;
+}
+
+.js .hero--video-only .hero-bottom {
+  bottom: 0;
+  bottom: calc(100lvh - 100svh);
+}
+
+.hero--video-only .hero-scrim {
+  background-image: linear-gradient(
+    180deg,
+    rgba(25, 25, 25, 0) 50%,
+    rgba(25, 25, 25, 0.6) 70%,
+    rgba(25, 25, 25, 0.82) 85%,
+    rgba(25, 25, 25, 0.85) 100%
+  );
+}
+
+.js.motion-paused .hero--video-only {
+  height: 100vh;
+  height: 100lvh;
+}
