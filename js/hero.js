@@ -21,7 +21,12 @@
   // data-scroll-steps sulla sezione: il video la percorre tutta
   var N = steps.length || parseFloat(hero.getAttribute('data-scroll-steps')) || 4;
   var ZOOM = parseFloat(hero.getAttribute('data-zoom')) || 2.4;
-  var mobileMq = window.matchMedia('(max-width: 767.98px)');
+  // Quale video (03/12/2026): verticale su tutti gli schermi in verticale
+  // (telefoni e tablet) e sotto 768px; orizzontale leggero (1280×720) sui
+  // telefoni girati in orizzontale (schermo basso); orizzontale pieno
+  // (1920×1080) sul resto. Le stesse condizioni sono nei preload di index.html
+  var verticalMq = window.matchMedia('(max-width: 767.98px), (orientation: portrait) and (max-width: 1366px)');
+  var lightMq = window.matchMedia('(orientation: landscape) and (max-height: 599.98px)');
 
   hero.style.setProperty('--hero-steps', N);
 
@@ -80,8 +85,10 @@
 
   function pickSource() {
     if (!video) return;
-    var src = mobileMq.matches ? video.dataset.srcMobile : video.dataset.src;
-    var poster = mobileMq.matches ? video.dataset.posterMobile : video.dataset.poster;
+    var vertical = verticalMq.matches;
+    var src = vertical ? video.dataset.srcMobile
+      : (lightMq.matches && video.dataset.srcLight) || video.dataset.src;
+    var poster = vertical ? video.dataset.posterMobile : video.dataset.poster;
     if (poster) video.poster = poster;
     if (src && video.getAttribute('src') !== src) {
       video.src = src;
@@ -129,7 +136,8 @@
     video.muted = true;
     video.pause();
     pickSource();
-    mobileMq.addEventListener('change', pickSource);
+    verticalMq.addEventListener('change', pickSource);
+    lightMq.addEventListener('change', pickSource);
     video.addEventListener('seeked', function () {
       if (pendingSeek === null) return;
       var t = pendingSeek;
