@@ -2361,11 +2361,8 @@ html:not(.js) .pd-charts-nav {
    mercato (testo Hard Grey sul suo colore, come in home e nel Finder), e
    il link al Finder accanto al titolo
    ========================================================================== */
-@media (min-width: 1024px) {
-  .pd-related-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* 03/12/2026 (mail di Costanza): niente più tre colonne, valgono le quattro
+   del componente comune, come le schede della home (action-cards.css) */
 
 .pd-related .np-card-pills {
   margin-top: 0.75rem;

@@ -299,3 +299,25 @@
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+
+/* ==========================================================================
+   Schede della stessa misura e forma di Our Portfolio in home (03/12/2026,
+   mail di Costanza: "prendere come misura di riferimento la dimensione dei
+   box della homepage"; Chiara: "anche con la forma"). Vale per Related
+   products (pagine prodotto e formule), Our ingredients (Personal Care e
+   Nutraceutical) e Sustainability in action (NIP): quattro colonne su
+   desktop (con 2 prodotti restano due schede a sinistra, non due mezze
+   pagine), stesso spazio tra le schede della home, riquadro verticale 4:5.
+   Tablet (2 colonne) e telefono (riga che scorre) come prima, con il
+   riquadro 4:5
+   ========================================================================== */
+@media (min-width: 700px) {
+  .np-cards {
+    gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+  }
+}
+
+.np-card-media {
+  aspect-ratio: 4 / 5;
+}

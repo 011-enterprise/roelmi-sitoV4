@@ -1254,10 +1254,7 @@
    quadrato (prima 4:3) e stesso spazio tra le schede della home. Solo nella
    pagina NIP: Related products e divisioni (stesso componente
    action-cards.css) restano 4:3 */
-.np-action .np-cards {
-  gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
-}
+/* spazio tra le schede: ora comune, in fondo ad action-cards.css */
 
-.np-action .np-card-media {
-  aspect-ratio: 1 / 1;
-}
+/* 03/12/2026, sera: riquadro 4:5 come in home per tutte le schede
+   (in fondo ad action-cards.css); qui non serve più il quadrato */
