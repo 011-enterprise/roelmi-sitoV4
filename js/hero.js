@@ -17,7 +17,9 @@
   var cue = hero.querySelector('.hero-cue');
   var steps = Array.prototype.slice.call(hero.querySelectorAll('[data-step]'))
     .sort(function (a, b) { return a.getAttribute('data-step') - b.getAttribute('data-step'); });
-  var N = steps.length;
+  // Senza frasi (03/12/2026) la lunghezza dello scroll viene da
+  // data-scroll-steps sulla sezione: il video la percorre tutta
+  var N = steps.length || parseFloat(hero.getAttribute('data-scroll-steps')) || 4;
   var ZOOM = parseFloat(hero.getAttribute('data-zoom')) || 2.4;
   var mobileMq = window.matchMedia('(max-width: 767.98px)');
 
@@ -26,10 +28,11 @@
   // Punto del video in cui parte ogni frase (0–1). Facoltativo: con
   // data-video-at su una frase il video resta più a lungo su quel momento;
   // senza, ogni frase prende la stessa parte di video (i / N), come prima
-  var videoAt = steps.map(function (step, i) {
-    var v = parseFloat(step.getAttribute('data-video-at'));
-    return isFinite(v) ? v : i / N;
-  });
+  var videoAt = [];
+  for (var vi = 0; vi < N; vi++) {
+    var v = steps[vi] ? parseFloat(steps[vi].getAttribute('data-video-at')) : NaN;
+    videoAt.push(isFinite(v) ? v : vi / N);
+  }
   videoAt.push(1);
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }

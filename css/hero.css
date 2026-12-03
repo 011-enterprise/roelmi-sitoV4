@@ -207,3 +207,20 @@
     padding-right: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Hero senza frasi (03/12/2026: la cliente non le vuole, video finale).
+   Il velo serviva a leggere le frasi: ora il video si vede pulito e resta
+   solo una sfumatura in basso per "Scroll to discover" e Stop animation
+   (Ricepaper, 14–15px). Sul fotogramma più chiaro (laboratorio bianco) il
+   fondo dietro i testi è Hard Grey ≥ 72% → Ricepaper ≥ 6:1
+   -------------------------------------------------------------------------- */
+.hero--video-only .hero-scrim {
+  background-color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    rgba(25, 25, 25, 0) 60%,
+    rgba(25, 25, 25, 0.55) 82%,
+    rgba(25, 25, 25, 0.8) 100%
+  );
+}
