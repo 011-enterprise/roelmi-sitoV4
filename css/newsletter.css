@@ -446,3 +446,71 @@
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Consensi e nota sul pixel piccoli ed equilibrati (04/12/2026, call con la
+   cliente; Chiara: "i 3 disclaimer molto più piccoli", poi "rendilo
+   equilibrato"). 12px (--fs-label, la misura più piccola del sito), casella
+   18px allineata alla prima riga, Hard Grey sul vetro chiaro (≥ 9:1).
+   Spazi regolari: 1.25rem dopo le pillole (cambio di gruppo), 0.75rem tra i
+   due consensi e prima della nota. Prima l'etichetta era alta almeno 44px:
+   con una riga sola restava un buco sotto il primo consenso. Ora l'altezza è
+   quella del testo e l'area cliccabile si allarga di 6px sopra e sotto con
+   ::after (≥ 29px, oltre i 24px di WCAG 2.5.8; le aree di due consensi
+   vicini si toccano ma non si sovrappongono)
+   ========================================================================== */
+.nl-consent,
+.nl-note {
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+
+.nl-consent,
+.nl-error + .nl-consent {
+  min-height: 0;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.nl-fieldset + .nl-consent {
+  margin-top: 1.25rem;
+}
+
+.nl-consent::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.nl-consent .nl-box {
+  width: 18px;
+  height: 18px;
+  margin-top: 0;
+  border-radius: 5px;
+}
+
+.nl-consent .nl-box::after {
+  width: 4px;
+  height: 8px;
+}
+
+.nl-note {
+  margin-top: 0.75rem;
+}
+
+/* il messaggio d'errore sotto il primo consenso non cambia gli spazi */
+.nl-consent + .nl-error:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 899.98px) {
+  .nl-consent,
+  .nl-error + .nl-consent {
+    font-size: var(--fs-label);
+    margin-top: 0.75rem;
+  }
+
+  .nl-fieldset + .nl-consent {
+    margin-top: 1.25rem;
+  }
+}
