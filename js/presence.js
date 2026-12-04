@@ -36,6 +36,8 @@
   var cardClose = card.querySelector('.site-card-close');
   var opener = null;
   var filter = 'all';
+  // 04/12/2026 (call con la cliente): con un filtro i punti del gruppo
+  // mostrano il nome; sul telefono compare anche l elenco (tendine chiuse)
 
   function typeOf(btn) {
     return btn.closest('.presence-group').getAttribute('data-type');
@@ -79,6 +81,8 @@
     });
 
     closeCard(false);
+    section.classList.toggle('is-filtered', type !== 'all');
+    clearHighlight();
 
     if (status) {
       var label = type === 'all' ? 'All locations' : typeLabel(type);
@@ -139,6 +143,17 @@
     buttons.forEach(function (b) { b.classList.remove('is-linked'); });
     // La sede scelta resta accesa anche quando il mouse o il focus vanno altrove
     if (selectedPin) markPin(selectedPin, selectedLabel);
+    else markFiltered();
+  }
+
+  // Filtro attivo e nessuna scheda aperta: i punti del gruppo restano accesi
+  // con il loro nome (es. "Italy"), come al passaggio del mouse. Telefono e,
+  // dal 04/12/2026 (Chiara), anche desktop
+  function markFiltered() {
+    if (filter === 'all') return;
+    pins.forEach(function (pin) {
+      if (!pin.classList.contains('is-off')) pin.classList.add('is-active');
+    });
   }
 
   function highlightSite(btn) {
@@ -305,7 +320,9 @@
   section.querySelectorAll('.filter-pill').forEach(function (p) {
     p.addEventListener('click', function () {
       var type = p.getAttribute('data-filter');
-      groups.forEach(function (g) { g.open = type !== 'all' && g.getAttribute('data-type') === type; });
+      // Telefono (04/12/2026): l elenco compare con le tendine CHIUSE
+      var phone = window.matchMedia('(max-width: 699.98px)').matches;
+      groups.forEach(function (g) { g.open = !phone && type !== 'all' && g.getAttribute('data-type') === type; });
     });
   });
 })();

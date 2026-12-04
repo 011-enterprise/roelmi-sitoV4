@@ -706,7 +706,7 @@
    (:focus-within), così il focus non finisce mai su qualcosa di invisibile
    -------------------------------------------------------------------------- */
 @media (max-width: 699.98px) {
-  .presence-list:not(:focus-within) {
+  .presence:not(.is-filtered) .presence-list:not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -718,4 +718,22 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Telefono, filtro attivo (04/12/2026, call con la cliente; Chiara): sotto
+   la mappa compare l elenco del gruppo scelto, con le tendine CHIUSE
+   (js/presence.js: .is-filtered sulla sezione, nessun details aperto), e i
+   punti del gruppo restano accesi con il loro nome ("Italy", "Paris"…).
+   Toccando un punto si apre la scheda. Con "All" l elenco torna nascosto
+   a vista (regola qui sopra).
+   Cina e Corea sono vicinissime: con Subsidiaries le etichette si
+   sovrapponevano, quindi quella della Cina va SOTTO il punto
+   -------------------------------------------------------------------------- */
+/* Desktop (04/12/2026): anche qui con un filtro i punti mostrano il nome,
+   quindi l etichetta della Cina va sotto su tutti gli schermi */
+.presence.is-filtered .map-pin[data-group="cn"] .map-pin-label {
+  top: 18px;
+  bottom: auto;
+  transform: translate(-50%, 0);
 }
