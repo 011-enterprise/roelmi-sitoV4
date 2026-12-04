@@ -1414,3 +1414,75 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Schede del Finder della stessa misura della home (04/12/2026, call con la
+   cliente). Da 1100px la zona filtri + risultati è la stessa griglia a 4
+   colonne di Our Portfolio (stesso spazio): i filtri occupano la prima
+   colonna, i risultati le altre tre e dentro tre schede per riga, quindi
+   ogni scheda è larga esattamente come una colonna della home (riquadro
+   colorato 0.8 W × W, come in home). Prima: filtri 240–300px e schede di
+   almeno 260px "quante ne stanno", di misura diversa a ogni larghezza.
+   Solo l Ingredient Finder (#fxPanel), non la Formulation Area.
+   Sotto 1100px come prima (i filtri sarebbero troppo stretti)
+   ========================================================================== */
+@media (min-width: 1100px) {
+  #fxPanel.fx-layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+  }
+
+  #fxPanel > .fx-filters {
+    grid-column: 1;
+  }
+
+  #fxPanel > .fx-results {
+    grid-column: 2 / -1;
+  }
+
+  #fxPanel .fx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+  }
+}
+
+/* ==========================================================================
+   Schede del Finder allineate ai margini come Our Portfolio e le schede su
+   Ocean (04/12/2026, Chiara). Da 1100px: colonne dei risultati larghe
+   quanto il riquadro colorato (0.8 W, con W = colonna della home = (100% −
+   2 spazi) / 3 della zona risultati) e spazio che avanza diviso in parti
+   uguali: prima scheda all inizio della zona risultati, ultima sul margine
+   destro. Il riquadro riempie la scheda (contenitore 4:5 al posto del
+   quadrato con 0.2 W vuoti a destra), stessa misura 0.8 W × W, pittogramma
+   al centro; il vetro in hover occupa tutto il riquadro. Sotto 1100px e
+   Formulation Area invariati
+   ========================================================================== */
+@media (min-width: 1100px) {
+  #fxPanel .fx-grid {
+    --fx-g: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+    grid-template-columns: repeat(3, calc((100% - 2 * var(--fx-g)) / 3 * 0.8));
+    justify-content: space-between;
+  }
+
+  #fxPanel .fx-card-media--picto {
+    --picto-ratio: 4 / 5;
+  }
+
+  #fxPanel .fx-card-media--picto .picto .picto-frame {
+    inset: 0;
+  }
+
+  #fxPanel .fx-card-media--picto .picto .picto-img {
+    left: 50%;
+  }
+}
+
+@media (min-width: 1100px) and (hover: hover) {
+  #fxPanel .fx-card-media--picto {
+    aspect-ratio: 4 / 5;
+  }
+
+  #fxPanel .fx-card-media--picto .fx-card-glass {
+    right: 0.75rem;
+  }
+}

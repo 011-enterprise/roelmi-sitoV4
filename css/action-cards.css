@@ -321,3 +321,77 @@
 .np-card-media {
   aspect-ratio: 4 / 5;
 }
+
+/* ==========================================================================
+   TUTTE le schede prodotto della stessa misura (04/12/2026, call con la
+   cliente: "le vede di dimensioni diverse"; Chiara: prima la misura, poi si
+   vede il resto). Riferimento: Our Portfolio in home, colonna W (4 colonne
+   del contenitore, spazio clamp(1rem, 0.5rem + 1.2vw, 1.75rem)) e riquadro
+   colorato largo 0.8 W e alto W (4:5). Qui (Related products, Our
+   ingredients di Personal Care e Nutraceutical, Sustainability in action
+   della NIP) la scheda con il bordo è larga 0.8 W + margine interno e bordo,
+   agganciata a destra della colonna: il riquadro 4:5 è esattamente 0.8 W × W.
+   Le colonne sono già quelle della home (4 da 1024px, 2 tra 700 e 1023).
+   Struttura delle schede invariata. Telefono (riga che scorre) invariato
+   ========================================================================== */
+/* Allineamento (04/12/2026, screenshot di Chiara: agganciate a destra della
+   colonna la fila partiva più a destra del titolo). Ora le colonne della
+   griglia sono larghe quanto la scheda (0.8 W + margine interno e bordo) e
+   lo spazio che avanza si divide in parti uguali tra le schede
+   (space-between): la prima parte dal margine sinistro del titolo, l ultima
+   finisce sul margine destro, spazi tutti uguali. Stessa misura di prima */
+@media (min-width: 700px) {
+  .np-cards {
+    --np-g: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+    grid-template-columns: repeat(4, calc((100% - 3 * var(--np-g)) / 4 * 0.8 + 1.5rem + 2px));
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .np-cards {
+    grid-template-columns: repeat(2, calc((100% - var(--np-g)) / 2 * 0.8 + 1.5rem + 2px));
+  }
+}
+
+/* ==========================================================================
+   TUTTE le schede su Ocean con la stessa struttura (04/12/2026, Chiara:
+   quelle della home restano come sono; quelle su Ocean tengono il bordo
+   bianco ma diventano tutte uguali, "con i titoli e l'etichetta e la
+   descrizione sopra l'immagine"). Prima valeva solo per i Related products
+   (product.css, prova 2): ora anche Our ingredients (Personal Care e
+   Nutraceutical) e Sustainability in action (NIP). Ordine: nome, descrizione,
+   etichetta, riquadro in fondo (margin-top auto: se un testo va su più righe
+   i riquadri restano allineati). Solo ordine visivo: il riquadro è
+   aria-hidden, per lo screen reader non cambia niente. Descrizione piccola
+   come nei Related (Ricepaper su Ocean 4.69:1). Tutte le larghezze
+   ========================================================================== */
+.np-cards .np-card {
+  padding: 1.25rem 0.75rem 0.75rem;
+}
+
+.np-cards .np-card-name {
+  margin-top: 0;
+}
+
+.np-cards .np-card-text,
+.np-cards .np-card-fn {
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.np-cards .np-card-pills {
+  margin-top: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+/* Aria tra l'ultimo testo (etichetta, o descrizione dove non c'è) e il riquadro */
+.np-cards .np-card > :last-child {
+  margin-bottom: 1rem;
+}
+
+.np-cards .np-card-media {
+  order: 2;
+  margin-top: auto;
+}

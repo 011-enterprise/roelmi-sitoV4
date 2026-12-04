@@ -3643,26 +3643,9 @@ html:not(.js) .pd-charts-nav {
   }
 }
 
-/* ==========================================================================
-   PROVA Related products (03/12/2026, Chiara: "la stessa dimensione delle
-   card come in Our Portfolio in home", stile lasciato com'è, per vedere la
-   misura). In home il riquadro colorato è largo l'80% della colonna e alto
-   quanto la colonna (4:5), a destra. Qui il riquadro della scheda diventa
-   identico: la scheda (bordo e margine interno di 0.75rem inclusi) è larga
-   l'80% della colonna + margine e bordo, agganciata a destra della colonna.
-   Da 700px (colonne della griglia); telefono invariato
-   ========================================================================== */
-@media (min-width: 700px) {
-  .pd-related-cards > li {
-    container-type: inline-size;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .pd-related-cards .np-card {
-    width: calc(80cqi + 1.5rem + 2px);
-  }
-}
+/* Related products: misura della scheda come Our Portfolio (03/12/2026,
+   nota 317) — dal 04/12/2026 la regola vale per tutte le schede .np-cards,
+   in fondo ad action-cards.css */
 
 /* PROVA Related products, 2 (03/12/2026, Chiara: "la descrizione sopra
    l'immagine", come nell'Ingredient Finder): nome ed etichetta della linea
@@ -3670,25 +3653,8 @@ html:not(.js) .pd-charts-nav {
    lo screen reader non cambia niente). Il riquadro va in fondo alla scheda
    (margin-top auto): se un nome va su due righe i riquadri restano allineati.
    Margine interno capovolto: più aria sopra il testo, 0.75rem attorno al
-   riquadro come ai lati */
-.pd-related-cards .np-card {
-  padding: 1.25rem 0.75rem 0.75rem;
-}
-
-.pd-related-cards .np-card-name {
-  order: 0;
-  margin-top: 0;
-}
-
-.pd-related-cards .np-card-pills {
-  order: 1;
-  margin-bottom: 1rem;
-}
-
-.pd-related-cards .np-card-media {
-  order: 2;
-  margin-top: auto;
-}
+   riquadro come ai lati. Dal 04/12/2026 vale per tutte le schede .np-cards
+   su Ocean: le regole sono in fondo ad action-cards.css */
 
 /* Related products, funzione del prodotto sotto il nome (03/12/2026, Chiara:
    "sempre uguali ma solo con descrizione in più"), come nel Finder e in Our

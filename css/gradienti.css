@@ -254,3 +254,53 @@
     --pf-liquid: 52%;
   }
 }
+
+/* ==========================================================================
+   Our Portfolio allineato ai margini come le schede su Ocean (04/12/2026,
+   Chiara: "fallo anche per le altre sezioni"). Prima la scheda era larga
+   una colonna W con il riquadro colorato (0.8 W × W) a sinistra e 0.2 W
+   vuoti a destra: l ultimo riquadro finiva prima del margine destro. Ora
+   la scheda è larga quanto il riquadro (0.8 W), le colonne della griglia
+   anche, e lo spazio che avanza si divide in parti uguali (space-between):
+   primo riquadro sul margine sinistro, ultimo sul destro. Riquadro della
+   stessa misura (0.8 W × W: il contenitore passa da quadrato a 4:5) e
+   pittogramma della stessa misura, al centro. Nome e funzione sopra, ora
+   larghi quanto il riquadro. Telefono (sotto 768px) invariato
+   ========================================================================== */
+@media (min-width: 768px) {
+  .pf-gradient .portfolio-grid {
+    --pf-g: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+    grid-template-columns: repeat(4, calc((100% - 3 * var(--pf-g)) / 4 * 0.8));
+    justify-content: space-between;
+  }
+
+  .pf-gradient .product-media:has(> .picto--opt-portrait) {
+    --picto-ratio: 4 / 5;
+  }
+
+  .pf-gradient .picto--opt-portrait .picto-frame {
+    inset: 0;
+  }
+
+  .pf-gradient .picto--opt-portrait .picto-img {
+    left: 50%;
+  }
+
+  .pf-gradient .product-media:has(> .picto--opt-portrait) .product-desc {
+    right: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pf-gradient .portfolio-grid {
+    grid-template-columns: repeat(2, calc((100% - var(--pf-g)) / 2 * 0.8));
+  }
+}
+
+/* Con il mouse il contenitore ha la misura del riquadro (su touch cresce
+   con la descrizione sotto, regola di portfolio.css) */
+@media (min-width: 768px) and (hover: hover) {
+  .pf-gradient .product-media:has(> .picto--opt-portrait) {
+    aspect-ratio: 4 / 5;
+  }
+}
