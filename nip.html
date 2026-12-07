@@ -255,27 +255,23 @@
         </div>
 
         <!-- SITO 4: il ciclo dell'economia circolare (dal testo qui sopra).
-             Elenco ordinato leggibile anche senza il disegno; il cerchio è
-             decorativo e si disegna con lo scroll (js/nip-page.js) -->
-        <div class="np-loop" data-np-loop>
-          <svg class="np-loop-ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="npLoopGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#B4C09D"/>
-                <stop offset="0.5" stop-color="#A1BBD8"/>
-                <stop offset="1" stop-color="#E9BEAF"/>
-              </linearGradient>
-            </defs>
-            <circle class="np-loop-track" cx="200" cy="200" r="160"/>
-            <circle class="np-loop-path" cx="200" cy="200" r="160" pathLength="1" transform="rotate(-90 200 200)"/>
-            <g class="np-loop-dot"><circle cx="200" cy="40" r="11"/></g>
-          </svg>
-          <p class="np-loop-center" aria-hidden="true">Circular<br>economy</p>
-          <ol class="np-loop-steps" aria-label="Our circular economy, step by step">
-            <li class="np-loop-step" style="--n:1"><span class="np-loop-n" aria-hidden="true">01</span>Agricultural supply chain waste</li>
-            <li class="np-loop-step" style="--n:2"><span class="np-loop-n" aria-hidden="true">02</span>Cutting-edge technological processes</li>
-            <li class="np-loop-step" style="--n:3"><span class="np-loop-n" aria-hidden="true">03</span>Premium raw materials</li>
-            <li class="np-loop-step" style="--n:4"><span class="np-loop-n" aria-hidden="true">04</span>Cosmetics and nutraceuticals markets</li>
+             PROVA 07/12/2026 (Chiara: "pensarla in orizzontale"): le quattro
+             tappe in riga, ognuna con il suo campione di polvere sulla linea
+             (scarto Olive, celle Cerulean, materia prima bianca, mercati
+             Antique). Con lo scroll la linea si disegna da sinistra a destra
+             con il pallino di vetro, le tappe si accendono e alla fine la
+             linea tratteggiata torna sotto alla prima: il cerchio si chiude
+             (js/nip-page.js). Disegno decorativo, l elenco resta -->
+        <div class="np-flow" data-np-flow>
+          <span class="np-flow-track" aria-hidden="true"><span class="np-flow-fill"></span></span>
+          <span class="np-flow-dot" aria-hidden="true"></span>
+          <span class="np-flow-return" aria-hidden="true"></span>
+          <p class="np-flow-center" aria-hidden="true">Circular economy</p>
+          <ol class="np-flow-steps" aria-label="Our circular economy, step by step">
+            <li class="np-flow-step"><span class="np-flow-label"><span class="np-flow-n" aria-hidden="true">01</span>Agricultural supply chain waste</span><span class="np-flow-sample" aria-hidden="true"></span></li>
+            <li class="np-flow-step"><span class="np-flow-label"><span class="np-flow-n" aria-hidden="true">02</span>Cutting-edge technological processes</span><span class="np-flow-sample" aria-hidden="true"></span></li>
+            <li class="np-flow-step"><span class="np-flow-label"><span class="np-flow-n" aria-hidden="true">03</span>Premium raw materials</span><span class="np-flow-sample" aria-hidden="true"></span></li>
+            <li class="np-flow-step"><span class="np-flow-label"><span class="np-flow-n" aria-hidden="true">04</span>Cosmetics and nutraceuticals markets</span><span class="np-flow-sample" aria-hidden="true"></span></li>
           </ol>
         </div>
 

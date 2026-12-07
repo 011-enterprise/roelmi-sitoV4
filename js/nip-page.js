@@ -124,6 +124,7 @@
 
   var loop = document.querySelector('[data-np-loop]');
   var steps = loop ? Array.prototype.slice.call(loop.querySelectorAll('.np-loop-step')) : [];
+  var loopRing = loop ? loop.querySelector('.np-loop-ring') : null;
   var pillarsSec = document.querySelector('.np-pillars');
   var pillars = pillarsSec ? Array.prototype.slice.call(pillarsSec.querySelectorAll('.np-pillar')) : [];
   var wideMq = window.matchMedia('(min-width: 900px)');
@@ -153,8 +154,12 @@
       // ancora (con il tratto doppio finiva fuori dallo schermo)
       // (03/11/2026, Chiara: "parte troppo presto"; prima partiva appena il
       // cerchio entrava dal basso)
-      var r = loop.getBoundingClientRect();
-      var p = clamp((vh * 0.7 - r.top) / (vh * 0.45 + r.height * 0.5));
+      // 07/12/2026 (Chiara: "finisce quando non si vede già più"): si
+      // misura il solo cerchio (non anche le tappe sotto, su telefono) e il
+      // giro si chiude quando il fondo del cerchio è al 75% dello schermo,
+      // cioè con tutto il cerchio in vista; parte quando la cima entra (90%)
+      var r = (loopRing || loop).getBoundingClientRect();
+      var p = clamp((vh * 0.9 - r.top) / (vh * 0.15 + r.height));
       loop.style.setProperty('--loop-p', p.toFixed(3));
       steps.forEach(function (s, i) { s.classList.toggle('is-on', p >= i * 0.25 + 0.04); });
     }
@@ -194,6 +199,93 @@
 
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
+  if (window.RoelmiMotion) window.RoelmiMotion.onChange(setup);
+  setup();
+})();
+
+
+
+/* ==========================================================================
+   PROVA 07/12/2026 (Chiara: "pensarla in orizzontale", poi "automatica, non
+   con lo scroll"): ciclo dell economia circolare in riga. Quando il blocco
+   entra bene nello schermo (metà visibile) parte UNA volta da solo:
+   --flow-m 0→1 in 3.4s (linea da sinistra a destra con il pallino; le tappe
+   si accendono quando la linea le raggiunge), poi --flow-r 0→1 in 1.1s
+   (ritorno tratteggiato e "Circular economy"). Poi resta fermo e completo.
+   Stop animation / reduced-motion (anche a metà): tutto disegnato e acceso
+   (regole in nip-page.css). Senza IntersectionObserver: parte subito
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var flow = document.querySelector('[data-np-flow]');
+  if (!flow) return;
+  var steps = Array.prototype.slice.call(flow.querySelectorAll('.np-flow-step'));
+  var LINE = 3400, PAUSE = 150, BACK = 1100;
+  var t0 = null, done = false;
+
+  function motionOn() {
+    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused() : true;
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(x) { return 0.5 - Math.cos(Math.PI * x) / 2; }   // dolce all inizio e alla fine
+
+  function paint(m, back) {
+    flow.style.setProperty('--flow-m', m.toFixed(3));
+    flow.style.setProperty('--flow-r', back.toFixed(3));
+    steps.forEach(function (s, i) {
+      s.classList.toggle('is-on', t0 !== null && m >= i / (steps.length - 1) - 0.02);
+    });
+  }
+
+  function frame(now) {
+    if (!motionOn() || done) return;
+    var t = now - t0;
+    var m = ease(clamp(t / LINE));
+    var back = ease(clamp((t - LINE - PAUSE) / BACK));
+    paint(m, back);
+    if (back < 1) window.requestAnimationFrame(frame);
+    else done = true;
+  }
+
+  function start() {
+    if (t0 !== null || !motionOn()) return;
+    t0 = performance.now();
+    window.requestAnimationFrame(frame);
+  }
+
+  function setup() {
+    var on = motionOn();
+    if (!on || done) {
+      // fermo: tutto completo (e non riparte più)
+      if (t0 !== null) done = true;
+      flow.classList.remove('is-animated');
+      flow.style.removeProperty('--flow-m');
+      flow.style.removeProperty('--flow-r');
+      steps.forEach(function (s) { s.classList.add('is-on'); });
+      return;
+    }
+    flow.classList.add('is-animated');
+    if (t0 === null) {
+      paint(0, 0);
+      // riattivato con il blocco già in vista: parte subito
+      var r = flow.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.75 && r.bottom > 0) start();
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) start();
+        if (t0 !== null) io.disconnect();
+      });
+    }, { threshold: 0.5 });
+    io.observe(flow);
+  } else {
+    window.addEventListener('load', start);
+  }
+
   if (window.RoelmiMotion) window.RoelmiMotion.onChange(setup);
   setup();
 })();
