@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Pagine legali (privacy-policy.html, cookie-policy.html; 07/12/2026,
+   generatore genera-legal.js). Modello: verifyselftest.it/policies/
+   privacy-policy (scelta di Chiara), con i token del sito.
+   1 testata: percorso · etichetta "Legal" · titolo · aggiornamento ·
+     linguette tra i documenti
+   2 documento: indice numerato (fermo a sinistra da 1024px, tendina sotto)
+     + colonna di lettura (~68ch) · riquadro domande · Back to top
+   Niente animazioni. Tutto su Ricepaper liscio: Hard Grey 16:1, grigio
+   secondario 6.2:1, Ocean (link, numeri, linguetta scelta) 4.69:1
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · Testata
+   -------------------------------------------------------------------------- */
+.lg-head {
+  padding-top: calc(var(--header-h) + 0.5rem);
+}
+
+/* due sezioni chiare di fila = un solo spazio (regola fissa di base.css),
+   qui ancora più stretto: la testata e il testo sono un blocco unico */
+.lg-head + .lg-doc {
+  padding-top: 0;
+}
+
+.lg-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-title);
+}
+
+.lg-updated {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Linguette: link veri tra le pagine (come le pillole di scelta del sito:
+   contorno Hard Grey, hover velo, documento aperto Ocean pieno) */
+.lg-docs {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  padding-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lg-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--hard-grey);
+  border-radius: 999px;
+  font-size: var(--fs-cta);
+  font-weight: 600;
+  color: var(--hard-grey);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lg-tab:hover {
+  background-color: rgba(25, 25, 25, 0.06);
+}
+
+.lg-tab[aria-current="page"] {
+  border-color: var(--ocean);
+  background-color: var(--ocean);
+  color: var(--ricepaper);
+}
+
+.lg-tab:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2 · Documento
+   -------------------------------------------------------------------------- */
+.lg-grid {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  padding-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
+@media (min-width: 1024px) {
+  .lg-grid--toc {
+    grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+    gap: clamp(3rem, 1rem + 4vw, 6rem);
+    align-items: start;
+  }
+}
+
+/* Indice */
+.lg-toc {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 0.25rem 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .lg-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    max-height: calc(100vh - var(--header-h) - 2rem);
+    overflow-y: auto;
+    border: 0;
+    padding: 0;
+  }
+}
+
+.lg-toc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lg-toc-title::-webkit-details-marker {
+  display: none;
+}
+
+/* freccia come le tendine del sito (gira quando è aperta) */
+.lg-toc-title::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.25rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.lg-toc[open] > .lg-toc-title::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.lg-toc-title:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* da 1024px l indice è sempre aperto: niente freccia né clic */
+@media (min-width: 1024px) {
+  .lg-toc-title {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .lg-toc-title::after {
+    display: none;
+  }
+}
+
+.lg-toc-list {
+  padding-bottom: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.lg-toc-list a {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--hard-grey);
+  text-decoration: none;
+}
+
+.lg-toc-list a:hover > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lg-toc-list a:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* sezione che si sta leggendo (js/legal.js): numero e testo in evidenza */
+.lg-toc-list a[aria-current="location"] {
+  font-weight: 600;
+}
+
+.lg-toc-list a[aria-current="location"] .lg-n {
+  color: var(--ricepaper);
+  background-color: var(--ocean);
+}
+
+/* Numeri delle sezioni (decorativi: il titolo si legge da solo) */
+.lg-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--ocean);
+  border: 1px solid currentColor;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lg-toc-list a[aria-current="location"] .lg-n {
+  border-color: var(--ocean);
+}
+
+/* Colonna di lettura */
+.lg-col {
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.lg-body {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--hard-grey);
+}
+
+.lg-body p + p,
+.lg-body p + ul,
+.lg-body ul + p {
+  margin-top: 1em;
+}
+
+.lg-intro {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.lg-section {
+  margin-top: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.lg-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.lg-h .lg-n {
+  transform: translateY(-0.15em);
+}
+
+.lg-body a {
+  color: var(--ocean);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.lg-body a:hover {
+  color: var(--hard-grey);
+}
+
+.lg-body a:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.lg-body strong {
+  font-weight: 600;
+}
+
+/* elenchi con la goccia del sito come punto (come Technical details) */
+.lg-body ul > li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.lg-body ul > li + li {
+  margin-top: 0.4em;
+}
+
+.lg-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.38em;
+  width: 0.62rem;
+  height: 0.9rem;
+  background-color: var(--logo-blue);
+  -webkit-mask: var(--drop-full) center / contain no-repeat;
+  mask: var(--drop-full) center / contain no-repeat;
+}
+
+/* Tabelle dei cookie (Cookie Policy) */
+.lg-table-wrap {
+  margin-top: 1.25rem;
+}
+
+.lg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.lg-table th,
+.lg-table td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lg-table thead th {
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom-color: var(--hard-grey);
+}
+
+.lg-table tbody th {
+  font-weight: 600;
+}
+
+.lg-table code {
+  font-family: var(--font-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lg-table td:last-child {
+  min-width: 12rem;
+}
+
+.lg-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* sotto 700px ogni riga è una scheda: etichetta della colonna sopra il valore
+   (i ruoli espliciti nell HTML tengono la lettura da tabella) */
+@media (max-width: 699px) {
+  .lg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .lg-table,
+  .lg-table tbody,
+  .lg-table tr,
+  .lg-table th,
+  .lg-table td {
+    display: block;
+  }
+
+  .lg-table tr {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lg-table tbody th,
+  .lg-table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .lg-table tbody th::before,
+  .lg-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .lg-table td:last-child {
+    min-width: 0;
+  }
+
+  .lg-table td:nth-child(4) {
+    white-space: normal;
+  }
+}
+
+/* segnaposto (testo da fornire) */
+.lg-todo {
+  padding: 1.5rem;
+  border: 1px dashed var(--muted);
+  border-radius: var(--r-card);
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Domande sul documento */
+.lg-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: var(--r-card);
+  background-color: var(--cerulean);   /* Hard Grey sopra 8.9:1 */
+  color: var(--hard-grey);
+}
+
+.lg-help-text {
+  flex: 1 1 18rem;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.lg-help-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+}
+
+/* sul Cerulean il bottone Ocean si staccherebbe poco dal fondo (2.6:1):
+   bottone pieno Hard Grey (8.9:1 sul Cerulean), hover Ocean */
+.lg-help .btn--solid {
+  --btn-bg: var(--hard-grey);
+  --btn-fg: var(--ricepaper);
+  --btn-hover-bg: var(--ocean);
+  --btn-hover-fg: var(--ricepaper);
+}
+
+/* Back to top */
+.lg-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--hard-grey);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lg-top::before {
+  content: "↑";
+  content: "↑" / "";
+}
+
+.lg-top:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-tab,
+  .lg-n,
+  .lg-toc-title::after {
+    transition: none;
+  }
+}
+
+/* Stampa: solo il documento */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .bp-breadcrumb,
+  .lg-docs,
+  .lg-toc,
+  .lg-help,
+  .lg-top {
+    display: none !important;
+  }
+
+  .lg-head {
+    padding-top: 0;
+  }
+
+  .lg-col {
+    max-width: none;
+  }
+}
