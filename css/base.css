@@ -1538,3 +1538,30 @@ a.btn:not(:has(svg)):hover::after,
     margin-left: -0.5rem;
   }
 }
+
+/* Telefono, Related products (pagine prodotto) e "Our ingredients" (pagine
+   Personal Care / Nutraceutical): la regola qui sopra valeva solo per
+   .section-head, quindi qui Stop animation e "All ingredients" restavano
+   uno sotto l altro a destra, su tre righe con il titolo (07/12/2026,
+   screenshot di Chiara). Ora sotto il titolo, su UNA riga: Stop a
+   sinistra (icona allineata al testo), link a destra. Ordine visivo =
+   ordine del codice; aree di tocco 44px invariate */
+@media (max-width: 599.98px) {
+  :is(.pd-related-head, .dv-ingr-head) {
+    row-gap: 0.5rem;
+  }
+
+  :is(.pd-related-head, .dv-ingr-head) .head-tools {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  :is(.pd-related-head, .dv-ingr-head) .head-tools .motion-toggle {
+    margin-right: 0;
+    margin-left: -0.5rem;
+  }
+}
