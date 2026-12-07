@@ -644,3 +644,56 @@ html.motion-paused .sb-other-arrow {
     mask-image: linear-gradient(to bottom, #000 78%, transparent);
   }
 }
+
+/* Telefono, apertura più corta (07/12/2026, Chiara: "ancora troppo lunga").
+   (1) La seconda frase ("Sustainable innovations…") esce dal vetro e va
+   sotto, dopo il paragrafo grande di "About the subsidiary" (.sb-desc-sub,
+   da genera-filiali.js), come la frase di About (nota 298): le due copie non
+   sono mai visibili insieme (display: none), lo screen reader ne legge una.
+   (2) I dati (City, Since, Local time) in una riga di tre colonne con le
+   linee sottili, come da 600px, invece che uno sotto l altro */
+.sb-desc-sub {
+  display: none;
+}
+
+@media (max-width: 599.98px) {
+  .sb-hero .sb-hero-sub {
+    display: none;
+  }
+
+  .sb-desc-sub {
+    display: block;
+    margin-top: 1rem;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--hard-grey);
+  }
+
+  .sb-hero .page-stage-facts {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 1rem;
+  }
+
+  .sb-hero .page-stage-facts li {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.6rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .sb-hero .page-stage-facts li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .sb-hero .page-stage-facts li[hidden] {
+    display: none;
+  }
+
+  .sb-hero .page-fact-v {
+    font-size: var(--fs-small);
+    overflow-wrap: anywhere;
+  }
+}
