@@ -1486,3 +1486,12 @@
     right: 0.75rem;
   }
 }
+
+/* Nome delle schede come tutte le altre schede prodotto (07/12/2026, Chiara:
+   stesse dimensioni ovunque): --fs-h4 (~20–24px). Sotto 600px, dove le
+   schede sono due per riga e molto strette, resta a 16px */
+@media (min-width: 600px) {
+  .fx-card-name {
+    font-size: var(--fs-h4);
+  }
+}

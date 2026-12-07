@@ -304,3 +304,10 @@
     aspect-ratio: 4 / 5;
   }
 }
+
+/* Nome delle schede di Our Portfolio come tutte le altre schede prodotto
+   (07/12/2026, Chiara: "devono sempre essere delle stesse dimensioni tutte
+   le card"): --fs-h4 (~20–24px) come le schede su Ocean e il Finder */
+.pf-gradient .product-name {
+  font-size: var(--fs-h4);
+}

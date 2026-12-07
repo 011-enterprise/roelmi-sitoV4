@@ -395,3 +395,55 @@
   order: 2;
   margin-top: auto;
 }
+
+/* ==========================================================================
+   Nome delle schede su Ocean un po' più grande (07/12/2026, Chiara): da
+   --fs-h5 (~17–21px) a --fs-h4 (~20–24px), per tutte le .np-cards (Related
+   products, Our ingredients delle divisioni, Sustainability in action della
+   NIP). Le schede di Our Portfolio in home non cambiano
+   ========================================================================== */
+.np-cards .np-card-name {
+  font-size: var(--fs-h4);
+}
+
+/* ==========================================================================
+   Schede su Ocean EQUILIBRATE (07/12/2026, screenshot di Chiara della NIP:
+   nomi e funzioni di lunghezza diversa mandavano le etichette ad altezze
+   diverse e lasciavano buchi diversi sopra il riquadro). Da 700px (dove le
+   schede sono in griglia) ogni scheda usa le RIGHE CONDIVISE della griglia
+   (subgrid): nome, testo, etichetta e riquadro stanno sulla stessa linea in
+   tutte le schede di una fila; la riga si alza quanto il testo più lungo.
+   Righe fisse per classe: se una scheda non ha il testo, la sua riga resta
+   vuota e l etichetta non sale. Telefono (riga che scorre) invariato.
+   Senza supporto per subgrid restano come prima
+   ========================================================================== */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 700px) {
+    .np-cards > li {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .np-cards .np-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      height: auto;
+    }
+
+    .np-cards .np-card-name { grid-row: 1; }
+    .np-cards .np-card-text,
+    .np-cards .np-card-fn { grid-row: 2; }
+    .np-cards .np-card-pills { grid-row: 3; align-self: start; }
+    .np-cards .np-card-media { grid-row: 4; margin-top: 1rem; }
+
+    /* l etichetta è sempre l ultimo testo: niente margine sotto (lo spazio
+       verso il riquadro è il margin-top del riquadro) */
+    .np-cards .np-card > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
