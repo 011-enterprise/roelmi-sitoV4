@@ -284,9 +284,8 @@
     <!-- ==================================================================
          3 · I TRE PILASTRI (chiaro) — schede a fondo d'accento
          ================================================================== -->
-    <section class="np-pillars section theme-soft grain" aria-labelledby="np-pillars-title" data-force-field-host>
-      <!-- Force Field "lattice" dietro i tre box (03/11/2026, Chiara) -->
-      <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
+    <section class="np-pillars section theme-soft grain" aria-labelledby="np-pillars-title">
+      <!-- 07/12/2026 (Chiara): tolto il Force Field dietro i tre box e il suo Stop animation -->
       <div class="container">
         <div class="np-pillars-title eyebrow-head">
           <span class="eyebrow" data-reveal>Our three pillars</span>
@@ -325,23 +324,13 @@
             </div>
           </li>
         </ul>
-        <!-- Stop animation per il reticolo sul fondo (stesso interruttore di tutto il sito) -->
-        <div class="motion-controls">
-          <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-            <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
-            <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
-            <span data-motion-label>Stop animation</span>
-          </button>
-        </div>
       </div>
     </section>
 
     <!-- ==================================================================
          4 · SUSTAINABILITY IN ACTION (scuro, reticolo molecolare)
          ================================================================== -->
-    <section class="np-action section theme-ocean grain" id="in-action" aria-labelledby="np-action-title" data-force-field-host>
-      <!-- PROVA: reticolo acceso solo qui (data-force-field-on), da mostrare al cliente -->
-      <canvas data-force-field-on class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
+    <section class="np-action section theme-ocean grain" id="in-action" aria-labelledby="np-action-title">
       <div class="container">
         <div class="section-head">
           <div class="np-section-title eyebrow-head">
@@ -521,6 +510,7 @@
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="cookie-policy.html">Cookie Policy</a>
           <a href="#">Terms &amp; Conditions</a>
+          <a href="#" class="ft-pdf">AI Disclaimer (PDF)</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
         <button class="motion-toggle ft-motion" type="button" aria-pressed="false" data-motion-toggle>
           <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
@@ -538,7 +528,6 @@
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
   <script src="js/scroll-buttons.js" defer></script>
-  <script src="js/force-field.js" defer></script>
   <script src="js/nip-page.js" defer></script>
 </body>
 </html>
