@@ -44,6 +44,12 @@
   var shortScreen = window.matchMedia('(max-height: 479.98px)');
 
   function show() {
+    // Banner dei cookie ancora aperto (js/consent.js): il pop-up aspetta la
+    // scelta, così non si sovrappongono
+    if (document.documentElement.classList.contains('consent-pending')) {
+      document.addEventListener('roelmi:consent', show, { once: true });
+      return;
+    }
     if (shortScreen.matches && tab) {
       tab.setAttribute('aria-expanded', 'false');
       reveal(tab);

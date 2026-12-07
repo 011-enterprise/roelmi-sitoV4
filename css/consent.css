@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Banner dei cookie e finestra delle preferenze (07/12/2026, js/consent.js)
+   Fondo Ricepaper pieno (non vetro: sta sopra qualsiasi sezione, anche il
+   video della hero, e il testo deve restare ≥ 4.5:1 ovunque): testo Hard
+   Grey 17:1, link Ocean 4.69:1. Bottoni del sistema comune (buttons.css,
+   caricato dopo): "Reject all" e "Accept all" pieni Ocean, stesso peso.
+   Interruttori: binario con contorno Hard Grey, acceso Ocean pieno (≥ 3:1
+   sul Ricepaper), pallino che si sposta: lo stato non è affidato solo al
+   colore. Aree di tocco ≥ 44px
+   ========================================================================== */
+
+/* ---------- Banner ---------- */
+.cs-banner {
+  position: fixed;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 95;   /* sopra il pop-up evento (90), sotto l header (100) */
+  width: min(100% - 2 * var(--gutter), 34rem);
+  max-height: calc(100dvh - 2 * var(--gutter));
+  overflow: auto;
+  padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background-color: var(--ricepaper);
+  color: var(--hard-grey);
+  box-shadow: 0 24px 60px -24px rgba(25, 25, 25, 0.45);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+
+.cs-banner[hidden] {
+  display: none;
+}
+
+.cs-banner.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-paused .cs-banner {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-banner {
+    transition: none;
+  }
+}
+
+.cs-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.cs-text {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.cs-text a {
+  color: var(--ocean);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-text a:hover {
+  color: var(--hard-grey);
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cs-banner :focus-visible,
+.cs-dialog :focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 3px;
+}
+
+/* ---------- Finestra delle preferenze ---------- */
+.cs-dialog {
+  width: min(100% - 2rem, 40rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-stage);
+  background-color: var(--ricepaper);
+  color: var(--hard-grey);
+  box-shadow: 0 30px 80px -30px rgba(25, 25, 25, 0.6);
+  overflow: auto;
+}
+
+.cs-dialog::backdrop {
+  background-color: rgba(25, 25, 25, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.cs-dialog-inner {
+  position: relative;
+  padding: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+}
+
+.cs-dialog .cs-title {
+  padding-right: 3.5rem;
+  font-size: var(--fs-h4);
+}
+
+.cs-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--hard-grey);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+}
+
+.cs-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cs-close:hover {
+  background-color: var(--hard-grey);
+  color: var(--ricepaper);
+}
+
+.cs-cats {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.cs-cat {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+}
+
+.cs-cat-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.cs-cat-text {
+  margin: 0.25rem 0 0;
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.cs-always {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* Interruttore: area di tocco 44px attorno al binario 52 × 30 */
+.cs-switch {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.cs-switch input {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border: 1.5px solid var(--hard-grey);
+  border-radius: 999px;
+  background-color: var(--ricepaper);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+
+.cs-switch input::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: var(--hard-grey);
+  transform: translateY(-50%);
+  transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+}
+
+.cs-switch input:checked {
+  border-color: var(--ocean);
+  background-color: var(--ocean);
+}
+
+.cs-switch input:checked::before {
+  background-color: var(--ricepaper);
+  transform: translate(22px, -50%);
+}
+
+.motion-paused :is(.cs-switch input, .cs-switch input::before, .cs-close) {
+  transition: none;
+}
+
+/* ---------- Telefono ---------- */
+@media (max-width: 599.98px) {
+  .cs-banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .cs-actions .btn {
+    flex: 1 1 0;
+    padding: 0 1rem;
+  }
+
+  .cs-actions .cs-customize {
+    flex-basis: 100%;
+  }
+
+  .cs-dialog .cs-actions .btn {
+    flex-basis: 100%;
+  }
+
+  .cs-dialog {
+    border-radius: var(--r-card);
+  }
+}
+
+/* ---------- Video YouTube senza consenso (js/product-video.js) ---------- */
+.pd-video-gate {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.pd-video-gate p {
+  margin: 0;
+  color: var(--ricepaper);
+}
+
+.pd-video-gate .cs-actions {
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* ---------- Footer: "Cookie settings" è un bottone, come i link vicini ---------- */
+.ft-legal .ft-cookie-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ft-legal .ft-cookie-btn:hover {
+  text-decoration: underline;
+}
+
+.ft-gradient .ft-legal .ft-cookie-btn {
+  color: var(--hard-grey);
+}
+
+/* Con il messaggio sul consenso la cornice 16:9 non basta (telefono):
+   altezza libera, il testo non viene tagliato */
+.pd-video-frame:has(.pd-video-gate) {
+  aspect-ratio: auto;
+  min-height: 12rem;
+}

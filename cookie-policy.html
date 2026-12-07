@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/blog-page.css">       <!-- percorso (.bp-breadcrumb) -->
   <link rel="stylesheet" href="css/legal.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/consent.css">   <!-- banner dei cookie -->
   <link rel="stylesheet" href="css/buttons.css">   <!-- sistema dei bottoni: per ultimo -->
 </head>
 <body>
@@ -236,6 +237,7 @@
           <div class="lg-body">
           <div class="lg-intro">
             <p>We use cookies to collect and analyse information on site performance and usage, to provide social media features and to enhance and customise content and advertisements.</p>
+            <p>When you first visit the website, a banner asks for your consent to the cookies that are not necessary. You can give, change or withdraw your consent at any time with the “Cookie settings” button at the bottom of every page.</p>
           </div>
           <section class="lg-section" id="section-1" aria-labelledby="section-1-title">
             <h2 class="lg-h" id="section-1-title"><span class="lg-n" aria-hidden="true">01</span><span>Necessary cookies</span></h2>
@@ -245,7 +247,6 @@
                 <caption class="sr-only">Necessary cookies</caption>
                 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Hostname</th><th scope="col" role="columnheader">Expiry</th><th scope="col" role="columnheader">Description</th></tr></thead>
                 <tbody role="rowgroup">
-                  <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>cookiehub</code></th><td role="cell" data-label="Service">CookieHub</td><td role="cell" data-label="Hostname">roelmihpc.com</td><td role="cell" data-label="Expiry">365 days</td><td role="cell" data-label="Description">Used by CookieHub to store information about whether visitors have given or declined the use of cookie categories used on the site.</td></tr>
                   <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>_GRECAPTCHA</code></th><td role="cell" data-label="Service">Google reCaptcha</td><td role="cell" data-label="Hostname">www.google.com</td><td role="cell" data-label="Expiry">180 days</td><td role="cell" data-label="Description">Used by Google reCaptcha for risk analysis</td></tr>
                 </tbody>
               </table>
@@ -302,6 +303,7 @@
                 <caption class="sr-only">Browser storage used by this website</caption>
                 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Expiry</th><th scope="col" role="columnheader">Description</th></tr></thead>
                 <tbody role="rowgroup">
+                  <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>roelmi-consent</code></th><td role="cell" data-label="Service">ROELMI HPC</td><td role="cell" data-label="Type">Local storage</td><td role="cell" data-label="Expiry">6 months</td><td role="cell" data-label="Description">Necessary. Stores your choices about cookies (the categories you accepted or rejected), so the banner does not appear at every visit. After 6 months we ask you again.</td></tr>
                   <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>roelmi-motion-paused</code></th><td role="cell" data-label="Service">ROELMI HPC</td><td role="cell" data-label="Type">Local storage</td><td role="cell" data-label="Expiry">Persistent</td><td role="cell" data-label="Description">Remembers if you have stopped the animations of the website with the “Stop animation” button.</td></tr>
                   <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>roelmi-formula-user</code></th><td role="cell" data-label="Service">ROELMI HPC</td><td role="cell" data-label="Type">Local storage</td><td role="cell" data-label="Expiry">Persistent</td><td role="cell" data-label="Description">After you fill in the download form of a formula, it stores the name you entered, so the next downloads do not ask for your details again.</td></tr>
                   <tr role="row"><th scope="row" role="rowheader" data-label="Name"><code>roelmi-finder-seed</code></th><td role="cell" data-label="Service">ROELMI HPC</td><td role="cell" data-label="Type">Session storage</td><td role="cell" data-label="Expiry">Session</td><td role="cell" data-label="Description">Keeps the same order of the ingredients in the Ingredient Finder during your visit.</td></tr>
@@ -316,12 +318,10 @@
               <li><strong>Google Analytics</strong> (Google LLC): Google Analytics is a web analytics service offered by Google that tracks and reports website traffic.</li>
               <li><strong>Google reCaptcha</strong> (Google LLC): Google reCaptcha enables web hosts to distinguish between human and automated access to websites.</li>
               <li><strong>YouTube</strong> (Google LLC): YouTube is a free video sharing website that makes it easy to watch online videos.</li>
-              <li><strong>CookieHub</strong> (CookieHub): CookieHub is a Consent Management Platform (CMP) which allows users to control storage and processing of personal information.</li>
             </ul>
             <p>Our vendors are listed below.</p>
             <ul>
               <li>Google LLC: <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">Privacy Policy<span class="sr-only"> of Google (opens in a new tab)</span></a></li>
-              <li>CookieHub: <a href="https://www.cookiehub.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy<span class="sr-only"> of CookieHub (opens in a new tab)</span></a></li>
             </ul>
           </section>
           </div>
@@ -425,8 +425,9 @@
       <div class="ft-bottom">
         <p class="ft-copy">&copy; 2026 ROELMI HPC S.r.l. &mdash; P.IVA &laquo;&hellip;&raquo;</p>
         <nav class="ft-legal" aria-label="Legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="cookie-policy.html" aria-current="page">Cookie Policy</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <button class="ft-cookie-btn" type="button" data-consent-open>Cookie settings</button>
           <a href="#">Terms &amp; Conditions</a>
           <a href="#" class="ft-pdf">AI Disclaimer (PDF)</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
@@ -443,6 +444,7 @@
   <script src="js/motion.js"></script>
   <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/consent.js" defer></script>   <!-- banner dei cookie -->
   <script src="js/legal.js" defer></script>
 </body>
 </html>

@@ -25,8 +25,44 @@
   var title = frame.getAttribute('data-video-title') || 'Video';
   var placeholder = frame.innerHTML;
 
+  // Banner dei cookie (js/consent.js, 07/12/2026): i video di YouTube
+  // scrivono cookie di Preferences e Marketing, quindi senza quel consenso
+  // al posto del lettore c è un messaggio con "Accept and watch"
+  var YT = /youtube/i.test(src || '');
+  function allowed() {
+    var c = window.RoelmiConsent;
+    return !YT || !c || (c.has('preferences') && c.has('marketing'));
+  }
+
+  function gate() {
+    frame.innerHTML =
+      '<div class="pd-video-gate theme-dark">' +
+        '<p>This video is hosted on YouTube, which uses Preferences and Marketing cookies. To watch it here, please accept them.</p>' +
+        '<div class="cs-actions">' +
+          '<button class="btn btn--solid" type="button" data-video-consent>Accept and watch</button>' +
+          '<button class="btn btn--outline" type="button" data-consent-open>Cookie settings</button>' +
+        '</div>' +
+      '</div>';
+    frame.querySelector('[data-video-consent]').addEventListener('click', function () {
+      window.RoelmiConsent.grant(['preferences', 'marketing']);
+    });
+  }
+
+  // Consenso dato (dal messaggio o dalle preferenze) con la finestra aperta
+  document.addEventListener('roelmi:consent', function () {
+    if (dialog.open && frame.querySelector('.pd-video-gate') && allowed()) {
+      load();
+      // dopo che la finestra delle preferenze (se aperta) si è chiusa
+      setTimeout(function () {
+        var player = frame.querySelector('iframe, video');
+        if (player) player.focus();
+      }, 0);
+    }
+  });
+
   function load() {
     if (!src) return;
+    if (!allowed()) { gate(); return; }
     frame.innerHTML = '';
     var el;
     if (/\.(mp4|webm)(\?|$)/i.test(src)) {

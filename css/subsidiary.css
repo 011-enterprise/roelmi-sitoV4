@@ -610,3 +610,37 @@ html.motion-paused .sb-other-arrow {
    (alta 100%, larghezza automatica, a destra) e la sfumatura è sulla foto.
    Su schermi poco più larghi di 900px, se la foto non ci sta, si taglia
    appena a sinistra (cover, agganciata a destra) */
+
+/* Telefono, immagine propria della filiale (USA, 07/12/2026, Chiara: "da
+   mobile l immagine sotto, che è quella bella, non si vede proprio"). Con la
+   regola comune (.page-stage in base.css: cover + vetro dopo 2.5rem) il
+   riquadro stretto e alto mostrava solo una fetta della foto larga, quasi
+   tutta coperta dal vetro: della mappa non restava niente. Qui la foto è
+   INTERA in alto (larga quanto il riquadro, alta in proporzione: 1116/2000
+   = 55.8% della larghezza) e il vetro parte poco prima del suo bordo basso
+   (padding in % = percentuale della larghezza del riquadro). Sotto, il
+   riquadro continua con il bianco della polvere (Ricepaper, come da
+   900px) e il bordo basso della foto sfuma dentro. Il vetro chiaro resta
+   uguale alle altre aperture (testo Hard Grey sul Ricepaper) */
+@media (max-width: 599.98px) {
+  .sb-hero .page-stage:has(.sb-hero-img--whole) {
+    padding-top: calc(55.8% - 1.25rem);
+  }
+
+  .sb-hero .page-stage-media:has(> .sb-hero-img--whole) {
+    background: linear-gradient(to bottom,
+      var(--ricepaper),
+      color-mix(in srgb, var(--hard-grey) 3%, var(--ricepaper)));
+  }
+
+  .sb-hero-media img.sb-hero-img--whole {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+}
