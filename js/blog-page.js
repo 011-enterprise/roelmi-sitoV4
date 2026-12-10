@@ -47,9 +47,31 @@
     });
   }
 
+  /* 10/12/2026 (PROVA ingrediente nella stampa): le pagine che raccolgono
+     le uscite di un ingrediente non sono notizie. Il collegamento sopra
+     l elenco (#bpIngr) compare solo se la ricerca corrisponde al nome
+     dell ingrediente (almeno 3 lettere, in qualunque categoria); la riga
+     di stato lo dice anche allo screen reader */
+  var ingrBox = document.getElementById('bpIngr');
+  var ingrItems = ingrBox ? Array.prototype.slice.call(ingrBox.querySelectorAll('.bp-ingr-item')) : [];
+
+  function showIngredients(q) {
+    var found = [];
+    q = q.toLowerCase();
+    ingrItems.forEach(function (li) {
+      var name = li.getAttribute('data-name');
+      var ok = q.length >= 3 && (name.indexOf(q) !== -1 || q.indexOf(name) !== -1);
+      li.hidden = !ok;
+      if (ok) found.push(li.querySelector('.bp-ingr-title').textContent);
+    });
+    if (ingrBox) ingrBox.hidden = !found.length;
+    return found;
+  }
+
   function render(focusFrom) {
     var list = matching();
     var q = input.value.trim();
+    var ingr = showIngredients(q);
 
     posts.forEach(function (p) { p.hidden = true; });
     list.forEach(function (p, i) { p.hidden = i >= shown; });
@@ -68,6 +90,7 @@
     } else {
       status.textContent = list.length + (list.length === 1 ? ' news' : ' news') + where + what + '.';
     }
+    if (ingr.length) status.textContent += ' See also: ' + ingr.join(', ') + '.';
 
     // "Load more": il focus va sulla prima scheda appena comparsa
     if (typeof focusFrom === 'number' && list[focusFrom]) {

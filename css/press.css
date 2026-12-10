@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Ingrediente nella stampa (10/12/2026, PROVA; genera-press.js)
+   "Tech and Press": una tendina per anno con le uscite. Tendina come i
+   gruppi di Technical details delle pagine prodotto (.pd-group): riga alta
+   64px, titolo Iwona, freccia che gira, linea sottile sotto, hover Ocean.
+   Dentro, ogni uscita: etichetta Cerulean della testata + data, titolo,
+   link con la freccia del sito. Sul Ricepaper liscio: Ocean 4.69:1, grigio
+   secondario 6.2:1, Hard Grey su Cerulean 8.9:1
+   ========================================================================== */
+
+.pr-years {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  border-top: 1px solid var(--hard-grey);
+}
+
+.pr-year {
+  border-bottom: 1px solid var(--line);
+}
+
+.pr-year > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.pr-year > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pr-year-title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  min-height: 64px;
+  padding: 1rem 2rem 1rem 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+  color: var(--hard-grey);
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+.pr-year-count {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.pr-year > summary:hover .pr-year-title {
+  color: var(--ocean);
+}
+
+/* Freccia */
+.pr-year-title::after {
+  content: "";
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.pr-year[open] .pr-year-title::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.pr-year > summary:focus-visible {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: -2px;
+}
+
+/* Elenco delle uscite: senza la goccia degli elenchi dell'articolo */
+.ar-col .pr-list {
+  display: block;
+  margin: 0;
+  padding: 0 0 1rem;
+}
+
+.ar-col .pr-list > li {
+  padding: 1.1rem 0;
+  padding-left: 0;
+}
+
+.ar-col .pr-list > li::before {
+  content: none;
+}
+
+.ar-col .pr-list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Link come le CTA testuali del sito: 15px semibold, freccia, 44px */
+.ar-col .pr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  font-size: var(--fs-cta);
+  font-weight: 600;
+  color: var(--ocean);
+  text-decoration: none;
+}
+
+.ar-col .pr-link::after {
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  background-color: currentColor;
+  -webkit-mask: var(--arrow-right) center / contain no-repeat;
+  mask: var(--arrow-right) center / contain no-repeat;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.ar-col .pr-link:hover {
+  color: var(--hard-grey);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ar-col .pr-link:hover::after {
+  transform: translateX(3px);
+}
+
+.motion-paused .ar-col .pr-link:hover::after {
+  transform: none;
+}
+
+/* Segnaposto (testi da fornire, in italiano): corsivo nel grigio secondario */
+.pr-todo {
+  font-style: italic;
+  color: var(--muted);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-year-title,
+  .pr-year-title::after,
+  .ar-col .pr-link::after {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Versione 2 (10/12/2026, Chiara: striscia chiara tra foto e testo e "non
+   si capisce")
+   1 Striscia: il primo titolo della colonna aveva il margine sopra, che
+     usciva dalla sezione (.ar-body ha padding-top 0 dopo l'apertura) e
+     lasciava vedere il fondo della pagina senza grana. Ora la sezione è un
+     blocco a sé (flow-root) e lo spazio sopra è un padding
+   2 Allineamento: il titolo era largo 68ch nella SUA misura (più grande del
+     testo) e partiva più a sinistra. Ora tutto sta in .pr-sec, larga 68ch
+     del testo e centrata come la colonna dell'articolo
+   3 Uscite: riga a tre colonne — data corta (grigio secondario, cifre
+     tabulari) | titolo in Iwona + testata sotto | link a destra con il
+     formato scritto ("Read the PDF" / "Go to the publication"). Tolta
+     l'etichetta Cerulean della testata, che sembrava un bottone o un filtro.
+     Sotto 700px: data, titolo, testata, link uno sotto l'altro
+   -------------------------------------------------------------------------- */
+.pr .ar-body {
+  display: flow-root;
+}
+
+.ar-col > .pr-sec {
+  width: 100%;
+  max-width: 68ch;
+}
+
+.pr-sec-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-large);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-title);
+  color: var(--hard-grey);
+}
+
+.ar-col .pr-sec-title {
+  margin-top: 0;
+}
+
+.pr-sec-text {
+  color: var(--muted);
+}
+
+.ar-col .pr-list > li.pr-item {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  padding: 1.25rem 0;
+}
+
+.pr-date {
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-main {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ar-col .pr-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--ls-tight);
+  color: var(--hard-grey);
+}
+
+.pr-source {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--hard-grey);
+}
+
+.ar-col .pr-link {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 699px) {
+  .ar-col .pr-list > li.pr-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .ar-col .pr-link {
+    justify-self: start;
+    margin-top: 0.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Spazi controllati (10/12/2026, skill design-critique, regole del sito)
+   - Foto → "Tech and Press": UN solo --section-y (fondo dell'apertura),
+     come tra due sezioni chiare; .ar-body resta senza padding sopra (il
+     padding messo nella v2 lo raddoppiava)
+   - Titolo e frase → tendine: --title-gap, come titolo → contenuto ovunque
+   - Anno → prima uscita più vicino (≈1.25rem) che tra due uscite (2.5rem
+     con la linea): l'uscita "appartiene" al suo anno
+   - Dopo l'ultima uscita ≈1.75rem prima della linea dell'anno seguente
+   - "Back to all news" senza la sua linea sopra: veniva subito dopo la
+     linea dell'ultima tendina (due righe di fila); spazio --title-gap
+   -------------------------------------------------------------------------- */
+.pr-years {
+  margin-top: var(--title-gap);
+}
+
+.ar-col .pr-list {
+  padding-bottom: 0.5rem;
+}
+
+.ar-col .pr-list > li.pr-item:first-child {
+  padding-top: 0.25rem;
+}
+
+.pr .ar-back {
+  margin-top: var(--title-gap);
+  padding-top: 0;
+  border-top: 0;
+}

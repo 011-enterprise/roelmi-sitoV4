@@ -567,3 +567,106 @@
     overflow-x: visible;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Ingrediente nella stampa (10/12/2026, PROVA; Chiara: "non come un
+   articolo"): non è una scheda dell elenco. Compare SOLO quando la ricerca
+   corrisponde al nome dell ingrediente (js/blog-page.js), sopra le
+   notizie: riga con il riquadro nel colore della linea e il pittogramma
+   (come le schede prodotto, decorativo), nome + "N publications", cerchio
+   con la freccia del Blog. Su Ocean tutto Ricepaper (4.69:1); bordo
+   chiaro, in hover pieno come i cerchi delle schede
+   -------------------------------------------------------------------------- */
+.bp-ingr {
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.bp-ingr[hidden],
+.bp-ingr-item[hidden] {
+  display: none;
+}
+
+.bp-ingr-label {
+  margin-bottom: 0.75rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ricepaper);
+}
+
+.bp-ingr-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-ingr-card {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border: 1px solid rgba(247, 243, 235, 0.45);
+  border-radius: var(--r-card);
+  color: var(--ricepaper);
+  text-decoration: none;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.bp-ingr-card:hover {
+  border-color: var(--ricepaper);
+}
+
+.bp-ingr-card:focus-visible {
+  outline: 2px solid var(--ricepaper);
+  outline-offset: 3px;
+}
+
+.bp-ingr-media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(247, 243, 235, 0.35);
+  border-radius: var(--r-inner);
+  background-color: color-mix(in srgb, var(--line-color, var(--ocean)) 88%, transparent);
+}
+
+.bp-ingr-media img {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  height: 80%;
+  width: auto;
+  transform: translateX(-50%);
+}
+
+.bp-ingr-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.bp-ingr-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.bp-ingr-count {
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.bp-ingr-card:hover .post-arrow,
+.bp-ingr-card:focus-visible .post-arrow {
+  border-color: var(--hard-grey);
+  background-color: var(--hard-grey);
+  color: var(--ricepaper);
+  transform: translateX(3px);
+}
+
+.motion-paused .bp-ingr-card .post-arrow {
+  transform: none !important;
+}
