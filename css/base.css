@@ -668,8 +668,8 @@ a.btn:not(:has(svg)):hover::after,
 }
 
 .motion-toggle .ic-play { display: none; }
-.motion-toggle[aria-pressed="true"] .ic-play { display: block; }
-.motion-toggle[aria-pressed="true"] .ic-stop { display: none; }
+.motion-paused .motion-toggle .ic-play { display: block; }   /* 10/12/2026: senza aria-pressed, lo stato è la classe su <html> */
+.motion-paused .motion-toggle .ic-stop { display: none; }
 
 /* --------------------------------------------------------------------------
    Accessibilità

@@ -737,3 +737,14 @@
   bottom: auto;
   transform: translate(-50%, 0);
 }
+
+/* 10/12/2026 (AccessiWay 04/12, 2.5.1, stessa segnalazione del Blog): i
+   filtri della mappa vanno a capo invece di scorrere di lato */
+@media (max-width: 699.98px) {
+  .presence-filters {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+}

@@ -514,3 +514,13 @@
     margin-top: 1.25rem;
   }
 }
+
+/* 10/12/2026 (AccessiWay 04/12, 3.3.2): campi obbligatori. Nota sopra il
+   campo email e asterischi nel colore del testo (Hard Grey sul vetro chiaro) */
+.nl-note--req {
+  margin: 0 0 0.75rem;
+}
+
+.nl-req {
+  font-weight: 600;
+}

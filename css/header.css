@@ -972,3 +972,11 @@
 .site-header:not(.is-panel-mode) .subnav a {
   white-space: nowrap;
 }
+
+/* 10/12/2026 (AccessiWay, Contatti 4.1.2): ricerca chiusa = etichetta fuori
+   dall'albero accessibile anche senza JS e per ogni screen reader
+   (display none; il campo è già visibility hidden). Il nome del campo
+   resta calcolato dall'etichetta anche se nascosta */
+.header-search:not(.is-open) > label {
+  display: none;
+}

@@ -176,7 +176,7 @@
         <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
-          <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
+          <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           </button>
         </form>
@@ -384,19 +384,22 @@
           </div>
 
             <form class="nl-form" id="nlForm" novalidate data-reveal data-reveal-delay="0.1">
+              <!-- 10/12/2026 (AccessiWay 04/12, 3.3.2): campi obbligatori segnati
+                   con * e spiegati prima del modulo, come nei Contatti -->
+              <p class="nl-note nl-note--req">Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are mandatory.</p>
               <div class="pill-field">
                 <!-- Etichetta DENTRO il campo (26/11/2026, Chiara): al centro
                      a campo vuoto, piccola in alto quando si scrive -->
                 <span class="nl-float">
                   <input class="pill-input" id="nlEmail" name="email" type="email" autocomplete="email" required aria-describedby="nlEmailErr" placeholder=" ">
-                  <label class="nl-label nl-label--in" for="nlEmail">Email address</label>
+                  <label class="nl-label nl-label--in" for="nlEmail">Email address <span class="nl-req" aria-hidden="true">*</span></label>
                 </span>
                 <button class="pill-submit" type="submit">Subscribe</button>
               </div>
               <p class="nl-error" id="nlEmailErr"></p>
 
               <fieldset class="nl-fieldset" aria-describedby="nlTopicErr">
-                <legend class="nl-legend">I'm interested in</legend>
+                <legend class="nl-legend">I'm interested in <span class="nl-req" aria-hidden="true">*</span><span class="sr-only"> (mandatory, choose at least one)</span></legend>
                 <div class="nl-options">
                   <label class="nl-pill"><input type="checkbox" name="topics" value="personal-care" aria-describedby="nlTopicErr"><span>Personal Care / Cosmetic</span></label>
                   <label class="nl-pill"><input type="checkbox" name="topics" value="nutraceutical" aria-describedby="nlTopicErr"><span>Nutraceutical</span></label>
@@ -407,7 +410,7 @@
               <!-- 26/11/2026 (cliente): stessi consensi del modulo Contatti
                    (privacy obbligatoria, marketing facoltativo) e stessa nota
                    sul pixel di tracciamento -->
-              <label class="nl-consent"><input type="checkbox" name="consent" id="nlConsent" required aria-describedby="nlConsentErr"><span class="nl-box" aria-hidden="true"></span><span>I hereby consent to the processing of my personal data in accordance with the <a href="#">Privacy</a> and <a href="#">Cookie</a> Policy</span></label>
+              <label class="nl-consent"><input type="checkbox" name="consent" id="nlConsent" required aria-describedby="nlConsentErr"><span class="nl-box" aria-hidden="true"></span><span>I hereby consent to the processing of my personal data in accordance with the <a href="#">Privacy</a> and <a href="#">Cookie</a> Policy <span class="nl-req" aria-hidden="true">*</span></span></label>
               <p class="nl-error" id="nlConsentErr"></p>
               <label class="nl-consent"><input type="checkbox" name="marketing" id="nlMarketing"><span class="nl-box" aria-hidden="true"></span><span>I authorize the processing of my personal data to be updated on new arrivals and for direct marketing purposes related to the services offered.</span></label>
               <p class="nl-note">Our emails use a tracking pixel to measure open rates: you can disable this at any time via ‘Manage preferences’ at the bottom of each email.</p>

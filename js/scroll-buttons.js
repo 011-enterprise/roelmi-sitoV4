@@ -13,6 +13,21 @@
    - A inizio / fine riga la freccia è "spenta" (aria-disabled) ma resta
      raggiungibile con il Tab, così il focus non si perde
    - Con reduced-motion lo spostamento è immediato
+   - 10/12/2026 (AccessiWay 04/12, Personal Care 4.1.2 "Our lines"): quando
+     la riga scorre (cioè è un carosello) prende lo schema carousel del W3C
+     (APG): il contenitore di riga e frecce diventa region con
+     aria-roledescription "carousel" e il nome del titolo della sezione,
+     ogni scheda è role group + aria-roledescription "slide" + "N of M",
+     la lista diventa role none (un li con role group la romperebbe), le
+     frecce si chiamano "Previous / Next slide". Quando torna griglia
+     (desktop) tutto torna com era: lista normale, niente carosello.
+     La timeline di About ha lo schema già scritto nell HTML: non si tocca
+   - 10/12/2026 (Excel AccessiWay 04/12, soluzione dei punti 1, 3, 4): in
+     modalità carosello le slide fuori dalla vista (visibili per meno di
+     metà) sono nascoste alle tecnologie assistive (aria-hidden + inert: né
+     lette né raggiungibili col Tab; si arriva alle altre con le frecce).
+     Si aggiorna a ogni scorrimento. Vale anche per la timeline quando
+     scorre di lato (non quando è ferma e la guida lo scroll della pagina)
    ========================================================================== */
 
 (function () {
@@ -57,16 +72,72 @@
     var nav = document.createElement('div');
     nav.className = 'scroller-nav';
     nav.hidden = true;
+    // 10/12/2026 (AccessiWay, timeline di About): un carosello può dare
+    // nomi e bersaglio propri alle frecce (data-prev-label, data-next-label,
+    // data-controls = id del contenitore delle slide)
+    var d = scroller.dataset;
+    var ctrl = d.controls || scroller.id;
+    var fixed = !!d.controls;   // schema carosello già nell HTML (timeline)
     nav.innerHTML =
-      '<button class="scroller-btn scroller-btn--prev" type="button" aria-label="Show previous items" aria-controls="' + scroller.id + '">' + ARROW + '</button>' +
-      '<button class="scroller-btn scroller-btn--next" type="button" aria-label="Show next items" aria-controls="' + scroller.id + '">' + ARROW + '</button>';
+      '<button class="scroller-btn scroller-btn--prev" type="button" aria-label="' + (d.prevLabel || 'Previous slide') + '" aria-controls="' + ctrl + '">' + ARROW + '</button>' +
+      '<button class="scroller-btn scroller-btn--next" type="button" aria-label="' + (d.nextLabel || 'Next slide') + '" aria-controls="' + ctrl + '">' + ARROW + '</button>';
     scroller.insertAdjacentElement('afterend', nav);
 
     var prev = nav.querySelector('.scroller-btn--prev');
     var next = nav.querySelector('.scroller-btn--next');
 
+    // Contenitore del carosello: il genitore della riga (contiene anche le
+    // frecce). Nome = titolo della sezione
+    var box = scroller.parentElement;
+    var section = scroller.closest('section');
+    var titleId = section && section.getAttribute('aria-labelledby');
+    var isCarousel = false;
+
+    function setCarousel(on) {
+      if (on === isCarousel || fixed) return;
+      isCarousel = on;
+      var list = items(scroller);
+      var boxIsSection = box === section;
+      if (on) {
+        if (!boxIsSection) box.setAttribute('role', 'region');
+        box.setAttribute('aria-roledescription', 'carousel');
+        if (titleId && !boxIsSection) box.setAttribute('aria-labelledby', titleId);
+        if (/^(UL|OL)$/.test(scroller.tagName)) scroller.setAttribute('role', 'none');
+        Array.prototype.forEach.call(list, function (el, i) {
+          el.setAttribute('role', 'group');
+          el.setAttribute('aria-roledescription', 'slide');
+          el.setAttribute('aria-label', (i + 1) + ' of ' + list.length);
+        });
+      } else {
+        if (!boxIsSection) { box.removeAttribute('role'); box.removeAttribute('aria-labelledby'); }
+        box.removeAttribute('aria-roledescription');
+        if (scroller.getAttribute('role') === 'none') scroller.removeAttribute('role');
+        Array.prototype.forEach.call(list, function (el) {
+          el.removeAttribute('role');
+          el.removeAttribute('aria-roledescription');
+          el.removeAttribute('aria-label');
+        });
+      }
+    }
+
+    function hideOffscreen(on) {
+      var box = scroller.getBoundingClientRect();
+      Array.prototype.forEach.call(items(scroller), function (el) {
+        var hide = false;
+        if (on) {
+          var r = el.getBoundingClientRect();
+          var seen = Math.min(r.right, box.right) - Math.max(r.left, box.left);
+          hide = r.width > 0 && seen < r.width / 2;
+        }
+        if (hide) { el.setAttribute('aria-hidden', 'true'); el.inert = true; }
+        else if (el.inert || el.hasAttribute('aria-hidden')) { el.removeAttribute('aria-hidden'); el.inert = false; }
+      });
+    }
+
     function update() {
       nav.hidden = !scrolls(scroller);
+      setCarousel(!nav.hidden);
+      hideOffscreen(!nav.hidden);
       if (nav.hidden) return;
       var max = scroller.scrollWidth - scroller.clientWidth;
       prev.setAttribute('aria-disabled', scroller.scrollLeft <= 2 ? 'true' : 'false');

@@ -1202,3 +1202,44 @@
     margin-top: 1.75rem;
   }
 }
+
+/* 10/12/2026 (AccessiWay 04/12, 2.5.1, stessa segnalazione del Blog):
+   filtri rapidi dei Markets a capo invece che in una riga che scorre di
+   lato (supera le due regole "riga che scorre" sopra). Sotto 600px ogni
+   gruppo torna sulla sua riga: etichetta sopra, pillole a capo */
+@media (max-width: 899.98px) {
+  .dv-filter-list {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .dv-filters {
+    display: grid;
+    gap: 1rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+
+  .dv-filter {
+    display: block;
+  }
+
+  .dv-filter + .dv-filter {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .dv-filter-label {
+    margin-bottom: 0.4rem;
+    white-space: normal;
+  }
+
+  .dv-filter-list {
+    flex-wrap: wrap;
+  }
+}

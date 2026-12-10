@@ -174,7 +174,7 @@
         <form class="header-search" role="search" aria-label="Site search" action="ingredient-finder.html" method="get">
           <label class="sr-only" for="headerSearch">Search ingredients</label>
           <input class="header-search-field" id="headerSearch" name="q" type="search" placeholder="Search ingredients…" autocomplete="off" tabindex="-1">
-          <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search ingredients">
+          <button class="header-icon header-search-btn" type="button" aria-expanded="false" aria-controls="headerSearch" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           </button>
         </form>
@@ -337,7 +337,7 @@
          La scena resta ferma e gli anni scorrono di lato (about.js).
          Senza animazione: riga scorrevole a mano.
          ================================================================== -->
-    <section class="ab-timeline theme-ocean grain" aria-labelledby="ab-tl-title" data-force-field-host>
+    <section class="ab-timeline theme-ocean grain" aria-roledescription="carousel" aria-labelledby="ab-tl-title" data-force-field-host>
       <div class="ab-tl-stage">
         <!-- Force Field dentro la parte ferma (sticky): resta con la linea del tempo -->
         <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
@@ -357,54 +357,60 @@
             <div class="ab-tl-progress" aria-hidden="true"><span></span></div>
           </div>
         </div>
-        <div class="ab-tl-viewport">
-          <ol class="ab-tl-track">
-            <li class="ab-tl-item">
+        <!-- 10/12/2026 (AccessiWay, About 4.1.2): schema "carousel" del W3C
+             (APG): sezione con aria-roledescription="carousel", ogni anno è
+             una slide (role group + aria-roledescription slide + "1 of 9"),
+             frecce "Previous / Next slide" con aria-controls sulle slide
+             (js/scroll-buttons.js legge data-prev-label / data-next-label /
+             data-controls). Niente rotazione automatica: niente aria-live -->
+        <div class="ab-tl-viewport" data-prev-label="Previous slide" data-next-label="Next slide" data-controls="ab-tl-slides">
+          <div class="ab-tl-track" id="ab-tl-slides">
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="1 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2000.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2000</h3>
               <p class="ab-tl-text">We have acquired Amedeo Brasca, a family business that has been a leader in functional cosmetic ingredients since 1946. Around the same time, we launched our in-house program called NIP<sup class="reg">®</sup></p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="2 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2008.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2008</h3>
               <p class="ab-tl-text">Full Spectrum Technology for cosmetic (<a href="ingredient-finder.html?line=PrincipHYAL">PrincipHYAL</a>) and nutraceutical markets (<a href="ingredient-finder.html?line=ExceptionHYAL">ExceptionHYAL</a>)</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="3 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2010.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2010</h3>
               <p class="ab-tl-text">Development and pilot of cosmetics formulas</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="4 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2016.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2016</h3>
               <p class="ab-tl-text">Bioscontrol - safe and effective cosmetics preservatives</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="5 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2017.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2017</h3>
               <p class="ab-tl-text">Creation of ROELMI HPC src with the merger of Amedeo Brasca, Principium BSI, Biocontrol and Elementi</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="6 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2018.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2018</h3>
               <p class="ab-tl-text">Creation of ROELMI USA</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="7 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2019.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2019</h3>
               <p class="ab-tl-text"><a href="ingredient-finder.html?q=Celus-Bi">Celus-BI Feel</a> nominated ECHA (European Chemicals Agency)</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="8 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2022.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2022</h3>
               <p class="ab-tl-text"><a href="https://www.synbalance.care/" target="_blank" rel="noopener">SynBalance<span class="sr-only"> (opens in a new tab)</span></a> - spin off of ROELMI HPC specialized in innovative probiotics solution<br>Creation of ROELMI CHINA</p>
-            </li>
-            <li class="ab-tl-item">
+            </div>
+            <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="9 of 9">
               <div class="ab-tl-media" aria-hidden="true"><img src="images/timeline/timeline-2024.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
               <h3 class="ab-tl-year">2024</h3>
               <p class="ab-tl-text">Creation of ROELMI BIOTECH and ROELMI KOREA</p>
-            </li>
-          </ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>

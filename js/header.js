@@ -261,6 +261,7 @@
     [searchField, searchLabel].forEach(function (el) {
       if (!el) return;
       el.inert = hide;
+      if (el === searchLabel) el.hidden = hide;   // 10/12/2026: etichetta proprio tolta
       if (hide) el.setAttribute('aria-hidden', 'true');
       else el.removeAttribute('aria-hidden');
     });

@@ -39,9 +39,20 @@
   function syncButtons() {
     var buttons = document.querySelectorAll('[data-motion-toggle]');
     Array.prototype.forEach.call(buttons, function (btn) {
-      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      // 10/12/2026 (AccessiWay, About 2.4.6): i bottoni sono tutti lo stesso
+      // interruttore e fermano TUTTO il sito: il nome lo dice ("Stop
+      // animation on the whole site", la parte in più solo per lo screen
+      // reader, il testo visibile resta all inizio del nome). Niente
+      // aria-pressed: il nome cambia già con lo stato (Stop / Play) e i due
+      // segnali insieme si contraddicevano ("Play animation, premuto")
+      btn.removeAttribute('aria-pressed');
       var label = btn.querySelector('[data-motion-label]');
-      if (label) label.textContent = paused ? 'Play animation' : 'Stop animation';
+      if (label) {
+        label.textContent = paused ? 'Play animation' : 'Stop animation';
+        if (!btn.querySelector('.motion-scope')) {
+          label.insertAdjacentHTML('afterend', '<span class="sr-only motion-scope"> on the whole site</span>');
+        }
+      }
     });
   }
 
