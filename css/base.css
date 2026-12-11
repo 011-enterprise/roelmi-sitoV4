@@ -1565,3 +1565,57 @@ a.btn:not(:has(svg)):hover::after,
     margin-left: -0.5rem;
   }
 }
+
+/* ==========================================================================
+   Aperture "riquadro + vetro" sul telefono: UN SOLO MODELLO (11/12/2026,
+   Chiara: le hero da mobile su Figma erano quasi tutte diverse e vanno
+   standardizzate; scelta "A" = come la filiale USA, per tutte).
+   Prima ogni pagina aveva la sua fascia d'immagine sopra il vetro (2.5rem,
+   0.75rem nel Finder, 24vh nella NIP, foto intera solo nella USA) e la
+   polvere riempiva tutto il riquadro: stretto e alto, la foto larga veniva
+   ingrandita e tagliata e la parte sotto finiva dietro il vetro. Provata
+   anche la fascia alta il 56% (stessa mattina): immagine grande ma ancora
+   tagliata, scartata.
+   Ora, sotto 600px, per About, Blog, Contatti, Careers, Certifications,
+   Cooperation, divisioni, filiali, Finder, Formulation Area e NIP:
+   - la FOTO è intera in alto, 16:9 (le polveri e le foto sono 16:9 circa),
+     larga quanto il riquadro, angoli delle schede, niente sopra;
+   - il VETRO comincia 1.5rem prima del bordo basso della foto (un solo
+     blocco) ed è rientrato di 0.75rem ai lati; sotto la foto sta sul
+     fondo della sezione (vetro chiaro Ricepaper 0.72: Hard Grey ≥ 8:1)
+   - Stop animation sotto, a destra, dove c'è (Finder, Formulation Area)
+   Specificità alta apposta: batte le regole del telefono di finder.css,
+   nip-page.css e subsidiary.css (la regola speciale della USA è tolta)
+   ========================================================================== */
+@media (max-width: 599.98px) {
+  .page-hero.section .page-stage,
+  .fx-hero.section .fx-stage,
+  .np-hero.section .np-stage {
+    overflow: visible;
+    min-height: 0;
+    padding: calc(56.25% - 1.5rem) 0.75rem 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .page-hero.section .page-stage-media,
+  .fx-hero.section .fx-bg,
+  .np-hero.section .np-stage-bg {
+    inset: 0 0 auto 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--r-card);
+  }
+
+  .page-hero.section .page-stage-media > img,
+  .page-hero.section .page-stage-media > video,
+  .np-hero.section .np-stage-bg > img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

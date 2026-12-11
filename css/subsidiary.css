@@ -622,28 +622,9 @@ html.motion-paused .sb-other-arrow {
    riquadro continua con il bianco della polvere (Ricepaper, come da
    900px) e il bordo basso della foto sfuma dentro. Il vetro chiaro resta
    uguale alle altre aperture (testo Hard Grey sul Ricepaper) */
-@media (max-width: 599.98px) {
-  .sb-hero .page-stage:has(.sb-hero-img--whole) {
-    padding-top: calc(55.8% - 1.25rem);
-  }
-
-  .sb-hero .page-stage-media:has(> .sb-hero-img--whole) {
-    background: linear-gradient(to bottom,
-      var(--ricepaper),
-      color-mix(in srgb, var(--hard-grey) 3%, var(--ricepaper)));
-  }
-
-  .sb-hero-media img.sb-hero-img--whole {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    object-fit: fill;
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent);
-  }
-}
+/* 11/12/2026: regola tolta. Sul telefono TUTTE le aperture ora fanno
+   così (foto intera in alto, vetro sotto): modello comune in fondo a
+   base.css */
 
 /* Telefono, apertura più corta (07/12/2026, Chiara: "ancora troppo lunga").
    (1) La seconda frase ("Sustainable innovations…") esce dal vetro e va
