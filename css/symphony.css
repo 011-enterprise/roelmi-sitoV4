@@ -410,6 +410,15 @@ html:not(.js) .sy-filters {
   border-radius: var(--r-card);
 }
 
+/* Texture a colori come sono; solo quella bianca prende il rosa del pannello */
+.sy-why-media img {
+  mix-blend-mode: normal;
+}
+
+.sy-why-media img.sy-why-tint {
+  mix-blend-mode: multiply;
+}
+
 /* Animazione leggera, una volta sola: il punto entra col reveal del sito
    e il dettaglio della foto si assesta piano (zoom 1.12 → 1, 1.8 s).
    Niente con reduced-motion e con Stop animation */
@@ -469,10 +478,6 @@ html:not(.js) .sy-filters {
     aspect-ratio: 16 / 9;
   }
 
-  /* Il logo Symphony sta in alto nella foto: non tagliarlo */
-  .sy-why-list li:first-child .sy-why-media img {
-    object-position: 50% 0;
-  }
 }
 
 @media (max-width: 599.98px) {
