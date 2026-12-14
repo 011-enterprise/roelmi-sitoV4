@@ -28,7 +28,7 @@
   var CATS = ['preferences', 'analytics', 'marketing'];
   // Le pagine legali non sono ancora collegate (nota 355): quando lo
   // saranno, mettere 'cookie-policy.html'
-  var POLICY_URL = '#';
+  var POLICY_URL = 'cookie-policy.html';
 
   var html = document.documentElement;
   var state = read();
