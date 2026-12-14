@@ -509,3 +509,45 @@
     max-width: none;
   }
 }
+
+/* ==========================================================================
+   Testata e documento CENTRATI (14/12/2026, Chiara: "troppo spazio bianco").
+   Prima tutto partiva da sinistra e a destra della colonna di lettura
+   restava un vuoto largo (fino a ~480px su schermi grandi). Il percorso
+   (breadcrumb) resta a sinistra. Da 700px:
+   - etichetta, titolo, data e linguette al centro;
+   - tablet (700–1023px): colonna di lettura (68ch) al centro;
+   - da 1024px: indice + colonna di lettura come un unico blocco al centro
+     (colonne indice 15–19rem e testo al massimo 68ch, justify-content
+     center). Indice fermo a sinistra del testo come prima.
+   Telefono invariato (tutto a tutta larghezza)
+   ========================================================================== */
+@media screen and (min-width: 700px) {
+  .lg-title {
+    align-items: center;
+    text-align: center;
+  }
+
+  .lg-updated {
+    text-align: center;
+  }
+
+  .lg-tabs {
+    justify-content: center;
+  }
+
+  .lg-col {
+    margin-inline: auto;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .lg-grid--toc {
+    grid-template-columns: minmax(15rem, 19rem) minmax(0, 68ch);
+    justify-content: center;
+  }
+
+  .lg-grid--toc .lg-col {
+    margin-inline: 0;
+  }
+}

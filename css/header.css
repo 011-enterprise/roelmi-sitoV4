@@ -980,3 +980,24 @@
 .header-search:not(.is-open) > label {
   display: none;
 }
+
+/* ==========================================================================
+   PROVA logo nuovo anche nella barra (14/12/2026, Chiara: da far vedere al
+   capo). Il logo nuovo ha il payoff sotto ed è meno allungato (5.9:1 invece
+   di 7.9:1): alla stessa larghezza di prima la scritta ROELMI HPC verrebbe
+   più piccola, quindi un po' più largo: 200px su desktop (~34px di altezza,
+   prima 180px ~23px) e 160px sotto i 1200px (~27px, prima 144px).
+   Per tornare indietro: nel markup della barra rimettere #logo-roelmi-nav
+   (viewBox 0 0 597.68 75.18); questo blocco allora non vale più
+   ========================================================================== */
+.logo-full:has(use[href="#logo-roelmi-footer"]),
+.logo-full:has(use[href="#logo-roelmi-footer"]) .logo-svg {
+  width: 200px;
+}
+
+@media (max-width: 1199.98px) {
+  .logo-full:has(use[href="#logo-roelmi-footer"]),
+  .logo-full:has(use[href="#logo-roelmi-footer"]) .logo-svg {
+    width: 160px;
+  }
+}
