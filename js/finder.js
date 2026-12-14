@@ -100,9 +100,9 @@
 
   // Gruppo del filtro → campo del dato
   var FIELDS = CFG && CFG.fields ? CFG.fields : {
-    line: 'line', market: 'market', tech: 'technology', type: 'type',
-    category: 'category', application: 'applications', benefit: 'benefits', cert: 'certifications'
-  };
+    market: 'market', application: 'applications', function: 'functionality', benefit: 'benefits',
+    origin: 'origin', cert: 'certifications', line: 'line', segment: 'segment', source: 'source'
+  };   // 14/12/2026: gruppi dall'Excel dei filtri della cliente (genera-ingredient-finder.js)
   var KEYS = Object.keys(FIELDS);
 
   var query = '';
@@ -190,7 +190,7 @@
     }
     if (q) {
       var text = [item.name, item.line, item.function, item.description, item.search]
-        .concat(asList(item.benefits), asList(item.market)).join(' ').toLowerCase();
+        .concat(asList(item.benefits), asList(item.segment), asList(item.market)).join(' ').toLowerCase();
       if (text.indexOf(q.toLowerCase()) === -1) return false;
     }
     return true;
