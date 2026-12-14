@@ -1547,3 +1547,30 @@
 .np-intro-foot .np-lead {
   max-width: none;
 }
+
+/* ==========================================================================
+   "Sustainability in action": meno vuoto tra la frase e le schede
+   (14/12/2026, Chiara). Prima: frase → Stop animation (--title-gap) +
+   bottone (44px) → schede, ~96px su desktop. Da 700px il bottone sale sulla
+   stessa riga dell ultima riga della frase (a destra; la frase è larga al
+   massimo 48ch, quindi non si toccano) e tra frase e schede resta un solo
+   --title-gap, lo spazio titolo → contenuto del resto del sito. Telefono
+   come prima (la frase è larga quanto lo schermo)
+   ========================================================================== */
+@media (min-width: 700px) {
+  .np-action .np-action-intro + .cards-tools {
+    margin-top: -2.75rem;
+  }
+
+  .np-action .cards-tools + .np-cards {
+    margin-top: var(--title-gap);
+  }
+}
+
+/* Con reduced-motion il bottone non c è: niente margine negativo, se no le
+   schede salirebbero sulla frase */
+@media (min-width: 700px) and (prefers-reduced-motion: reduce) {
+  .np-action .np-action-intro + .cards-tools {
+    margin-top: 0;
+  }
+}
