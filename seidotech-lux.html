@@ -512,15 +512,18 @@
             <span class="eyebrow" data-reveal>More ingredients</span>
             <h2 class="eyebrow-head-title" id="pd-related-title"><span data-reveal data-reveal-delay="0.1">Related products</span>
           </h2></div>
-          <!-- Stop del liquido delle schede nella riga del titolo, a destra (26/11/2026) -->
+          <!-- Riga del titolo: solo il link "All …"; lo Stop è sopra le schede (14/12/2026) -->
           <div class="head-tools" data-reveal data-reveal-delay="0.1">
-            <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-              <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
-              <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
-              <span data-motion-label>Stop animation</span>
-            </button>
             <a class="pd-related-link" href="ingredient-finder.html">All ingredients</a>
           </div>
+        </div>
+        <!-- Stop animation a destra, subito sopra le schede (14/12/2026, regola unica: .cards-tools in base.css) -->
+        <div class="cards-tools" data-reveal data-reveal-delay="0.1">
+          <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
+            <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
+            <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
+            <span data-motion-label>Stop animation</span>
+          </button>
         </div>
         <ul class="np-cards pd-related-cards" data-reveal data-reveal-delay="0.15">
           <li>

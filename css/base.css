@@ -1619,3 +1619,38 @@ a.btn:not(:has(svg)):hover::after,
     mask-image: none;
   }
 }
+
+/* ==========================================================================
+   Stop animation SOPRA LE SCHEDE, regola unica (14/12/2026, Chiara: "sì,
+   ovunque"). Nelle sezioni con titolo e schede lo Stop sta a destra,
+   subito sopra le schede che si muovono (.cards-tools), su tutti gli
+   schermi: si capisce a cosa serve e non dipende dalla lunghezza del
+   titolo (con un titolo lungo andava a capo da solo). Nella riga del
+   titolo resta solo l eventuale link "All …" (.head-tools). Restano come
+   sono: Finder e Formulation Area (riga del conteggio, già sopra le
+   schede) e i riquadri con il titolo dentro (Stop sotto il riquadro).
+   Spazi: titolo/testo → Stop = --title-gap (lo spazio che c era prima
+   davanti alle schede), Stop → schede 0.25rem
+   ========================================================================== */
+.cards-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--title-gap);
+}
+
+.cards-tools .motion-toggle {
+  margin-right: -0.5rem;   /* l icona si allinea al bordo destro delle schede */
+  color: var(--fg, var(--hard-grey));
+}
+
+section .cards-tools + :is(ul, div)[class] {
+  margin-top: 0.25rem;
+}
+
+/* Con reduced-motion il bottone non c è (non si muove niente): il blocco
+   vuoto tiene lo spazio, così le schede restano alla stessa distanza */
+@media (prefers-reduced-motion: reduce) {
+  .cards-tools .motion-toggle {
+    display: none;
+  }
+}

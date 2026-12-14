@@ -1290,26 +1290,11 @@
 
 /* Markets, "The portfolio to explore" (14/12/2026, Chiara): titolo e
    descrizione su una riga (descrizione a tutta larghezza; se non ci sta,
-   due righe pari). Lo Stop animation sta a destra subito SOPRA le schede
-   (.dv-port-tools, sopra l ultima scheda), su tutti gli schermi: prima era
-   nella riga del titolo e andava a capo da solo */
+   due righe pari). Lo Stop animation sopra le schede: regola comune
+   .cards-tools in fondo a base.css */
 @media (min-width: 900px) {
   .dv-port .dv-port-text {
     max-width: none;
     text-wrap: balance;
-  }
-}
-
-.dv-port-tools {
-  margin-top: var(--title-gap);   /* lo spazio che prima c era tra testo e schede */
-}
-
-.dv-port .dv-port-tools + .np-cards {
-  margin-top: 0.25rem;
-}
-
-@media (max-width: 899.98px) {
-  .dv-port-tools {
-    margin-top: 1.25rem;
   }
 }
