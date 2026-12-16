@@ -447,3 +447,54 @@
     }
   }
 }
+
+/* ==========================================================================
+   Schede su Ocean EQUILIBRATE anche sul TELEFONO (16/12/2026, screenshot di
+   Chiara della NIP: CytoFruit con il testo su 2 righe e SeidoTech su 3,
+   etichette e riquadri ad altezze diverse tra una scheda e l altra). La riga
+   che scorre di lato diventa una griglia a colonne (stessa larghezza 72%,
+   stesso aggancio): ogni scheda usa le 4 righe condivise (subgrid) come da
+   700px in su, quindi nome, testo, etichetta e riquadro stanno sulla stessa
+   linea in tutte le schede; la riga del testo è alta quanto il più lungo.
+   Vale per tutte le .np-cards (Related products, Our ingredients, NIP).
+   Senza subgrid resta la riga di prima
+   ========================================================================== */
+@supports (grid-template-rows: subgrid) {
+  @media (max-width: 699.98px) {
+    .np-cards {
+      display: grid;
+      grid-template-columns: none;           /* via le 2 colonne 1fr della regola sotto 1024px: con le colonne
+                                                in più restavano larghe 0 e le prime schede si sovrapponevano */
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      grid-template-rows: repeat(4, auto);
+      column-gap: 0.75rem;
+      row-gap: 0;
+    }
+
+    .np-cards > li {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .np-cards .np-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      height: auto;
+    }
+
+    .np-cards .np-card-name { grid-row: 1; }
+    .np-cards .np-card-text,
+    .np-cards .np-card-fn { grid-row: 2; }
+    .np-cards .np-card-pills { grid-row: 3; align-self: start; }
+    .np-cards .np-card-media { grid-row: 4; margin-top: 1rem; }
+
+    .np-cards .np-card > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
