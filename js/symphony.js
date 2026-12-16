@@ -5,6 +5,7 @@
       prodotto alla volta. Senza JS i 4 prodotti stanno uno sotto l altro.
    3. Main categories: pillole-filtro (aria-pressed) + riga nascosta
       aria-live con il numero dei prodotti visibili.
+   4. Telefono: testo dei prodotti a 3 righe con "Read more" (16/12/2026).
    ========================================================================== */
 (function () {
   'use strict';
@@ -90,5 +91,46 @@
     pills.forEach(function (p) {
       p.addEventListener('click', function () { filter(p.getAttribute('data-cat')); });
     });
+  }
+  /* ---------------------------------------------------------------- 4
+     16/12/2026, telefono (sotto 600px, due schede per riga): il testo di
+     ogni prodotto si ferma a 3 righe con "Read more" (aria-expanded). Senza
+     JS e da tablet in su il testo è intero e il bottone non c è */
+  var texts = Array.prototype.slice.call(document.querySelectorAll('.sy-grid .sy-prod-text'));
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 599.98px)') : null;
+  if (texts.length && phone) {
+    texts.forEach(function (p, i) {
+      var name = p.closest('.sy-prod').querySelector('.sy-prod-name');
+      p.id = p.id || 'sy-prod-text-' + i;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sy-more';
+      b.setAttribute('aria-controls', p.id);
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<span class="sy-more-label">Read more</span><span class="sr-only"> about ' +
+        (name ? name.textContent.trim() : 'this product') + '</span>';
+      p.parentNode.insertBefore(b, p.nextSibling);
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.querySelector('.sy-more-label').textContent = open ? 'Read less' : 'Read more';
+        p.classList.toggle('is-clamped', !open);
+      });
+    });
+    var sync = function () {
+      texts.forEach(function (p) {
+        var b = p.nextSibling;
+        if (phone.matches) {
+          p.classList.toggle('is-clamped', b.getAttribute('aria-expanded') !== 'true');
+          b.hidden = false;
+        } else {
+          p.classList.remove('is-clamped');
+          b.hidden = true;
+        }
+      });
+    };
+    sync();
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    else if (phone.addListener) phone.addListener(sync);
   }
 })();
