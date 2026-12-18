@@ -41,8 +41,7 @@
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: var(--ls-tight);
-  color: var(--ocean);
-  opacity: 0.6;
+  color: var(--hard-grey);                 /* 18/12: prima Ocean al 60% = 2.18:1 sul pannello; ora 13.6:1 */
 }
 
 /* "with <ingrediente>" */
@@ -544,7 +543,7 @@ html:not(.js) .sy-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
     margin-inline: calc(var(--gutter) * -1);
-    padding: 4px var(--gutter);            /* spazio per il contorno del focus */
+    padding: 6px var(--gutter);            /* spazio per il contorno del focus (2px + 3px di distanza) */
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
