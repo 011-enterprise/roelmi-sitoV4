@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Ricerca (search.html) e 404 (404.html) — 22/12/2026, generatore
+   genera-ricerca-404.js. Apertura .page-hero comune (base.css), percorso e
+   pillole dei filtri da blog-page.css (.bp-*). Qui: campo nel vetro, elenco
+   dei risultati, ricerche frequenti.
+   Contrasti: Hard Grey su Ricepaper 16:1, grigio secondario 6.2:1, pillola
+   scelta Ricepaper su Ocean 4.69:1; nel vetro solo Hard Grey (≥ 8:1)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Campo di ricerca nel vetro dell'apertura (come il Finder)
+   -------------------------------------------------------------------------- */
+.se-search {
+  margin-top: 1.5rem;
+}
+
+.se-search .pill-field {
+  padding-left: 1.1rem;
+}
+
+.se-search-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--hard-grey);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.page-stage-glass.glass .se-search .pill-field:focus-within {
+  outline-color: var(--hard-grey);
+}
+
+/* Il contorno di focus è quello della pillola intera */
+.page-stage-glass.glass .se-search .pill-input:focus-visible {
+  outline: none;
+}
+
+.se-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Risultati
+   -------------------------------------------------------------------------- */
+.se-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-title);
+  overflow-wrap: anywhere;   /* parola cercata molto lunga */
+}
+
+/* Prende il focus solo da script, dopo una ricerca */
+.se-title:focus {
+  outline: none;
+}
+
+.se-filters {
+  margin-top: var(--title-gap);
+}
+
+.se-n {
+  margin-left: 0.4em;
+  font-weight: 400;
+}
+
+.se-subtitle {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.se-popular {
+  margin-top: var(--title-gap);
+}
+
+.se-popular[hidden] {
+  display: none;
+}
+
+.se-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.se-none {
+  max-width: 52ch;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+/* Elenco: righe con linea sottile; tutta la riga è cliccabile tramite il
+   link del titolo */
+.se-list {
+  margin-top: var(--title-gap);
+  border-top: 1px solid var(--line);
+}
+
+.bp-status + .se-list {
+  margin-top: 1rem;
+}
+
+.se-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.se-item::after {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--hard-grey);
+  -webkit-mask: var(--arrow-right) center / contain no-repeat;
+  mask: var(--arrow-right) center / contain no-repeat;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.se-type {
+  flex: 0 0 8.5rem;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.se-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
+}
+
+.se-link {
+  color: inherit;
+}
+
+.se-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.se-link:focus-visible {
+  outline: none;
+}
+
+.se-link:focus-visible::after {
+  outline: 2px solid var(--hard-grey);
+  outline-offset: 2px;
+}
+
+.se-text {
+  max-width: 75ch;
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .se-item:hover .se-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .se-item:hover::after {
+    transform: translateX(3px);
+  }
+}
+
+.motion-paused .se-item::after {
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se-item::after {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Telefono: tipo sopra il titolo
+   -------------------------------------------------------------------------- */
+@media (max-width: 699.98px) {
+  .se-item {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding-block: 1rem;
+  }
+
+  .se-type {
+    flex-basis: 100%;
+  }
+}
+
+/* Sotto 480px base.css manda il bottone sotto il campo: qui resta dentro
+   la pillola, come nel Finder */
+@media (max-width: 479.98px) {
+  .se-search .pill-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    border: 1px solid var(--fg);
+  }
+
+  .se-search .pill-field:focus-within {
+    outline: 2px solid var(--hard-grey);
+    outline-offset: 3px;
+  }
+
+  .se-search .pill-input {
+    padding: 0;
+    border: 0;
+  }
+
+  .se-search .pill-submit {
+    width: auto;
+    padding-inline: 1.1rem;
+  }
+
+  .se-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Senza JS la ricerca non può funzionare: restano le pagine principali */
+.no-js .se-popular {
+  display: none;
+}

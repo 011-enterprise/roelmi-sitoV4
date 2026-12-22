@@ -233,7 +233,7 @@
 
   /* ------------------------------------------------------------------------
      Ricerca (come SITO 1): la lente apre il campo dentro la pillola; con un
-     testo, la lente o Invio cercano nell'Ingredient Finder; a campo vuoto la
+     testo, la lente o Invio cercano in tutto il sito (search.html); a campo vuoto la
      lente lo richiude. Esc chiude e riporta il focus sulla lente.
      ------------------------------------------------------------------------ */
 
