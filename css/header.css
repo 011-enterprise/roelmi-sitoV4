@@ -1028,3 +1028,13 @@
     height: calc(1.1rem + 6px);
   }
 }
+
+/* Voci della barra a 15px (22/12/2026, Chiara; prima 14), come i bottoni.
+   Da 1280px: servono circa 762px e ce ne sono circa 815. Tra 1200 e 1279
+   restano 14px: a 1200px ne servirebbero circa 755 e ce ne sono 740.
+   Tendine invariate (14px) */
+@media (min-width: 1280px) {
+  .site-header:not(.is-panel-mode) .nav-link {
+    font-size: var(--fs-cta);
+  }
+}
