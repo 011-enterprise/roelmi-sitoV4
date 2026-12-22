@@ -375,7 +375,7 @@ window.ROELMI_INGREDIENTS = [
     benefits: [],
     certifications: [],
     segment: ['Healthy aging'],
-    source: [],
+    source: ['Biotech'],
     hex: '#CCCCCC',
     pillBg: '#CCCCCC',
     pillFg: '#191919',
