@@ -1001,3 +1001,30 @@
     width: 160px;
   }
 }
+
+/* Barra un po' più alta su desktop (22/12/2026, Chiara: con il logo completo
+   era stretta): 68px (prima 56), così sopra e sotto il logo (~34px) ci sono
+   17px invece di 11. Angoli ancora a pillola piena; lente e Account lontani dal bordo
+   destro quanto da sopra e sotto (12px); tendine alla stessa distanza dalla
+   barra di prima. --header-h si calcola da --pill-h, quindi le aperture e i
+   blocchi fermi scendono da soli di 12px. Sotto i 1200px resta 56px: lì il
+   logo è più piccolo (~27px) e ha già 14px sopra e sotto */
+@media (min-width: 1200px) {
+  :root {
+    --pill-h: 68px;
+  }
+
+  .header-pill {
+    padding-right: 0.75rem;
+    border-radius: 34px;
+  }
+
+  .site-header:not(.is-panel-mode) .subnav {
+    top: calc(100% + 1.1rem + 6px);
+  }
+
+  .site-header:not(.is-panel-mode) .subnav::before {
+    inset: calc(-1.1rem - 6px) 0 auto;
+    height: calc(1.1rem + 6px);
+  }
+}
