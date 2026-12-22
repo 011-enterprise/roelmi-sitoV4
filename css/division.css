@@ -1298,3 +1298,26 @@
     text-wrap: balance;
   }
 }
+
+/* How we work con la FOTO della cliente (21/12/2026, mail di Costanza:
+   "Scelta_Dual" Personal Care e Nutra, l'immagine subito sotto l'apertura).
+   La foto è già due immagini affiancate e già colorata: niente tinta né
+   "moltiplica", e formato 4:3 su tutti gli schermi, così si vedono sempre
+   tutte e due le metà (prima 4:5 su desktop, 2:1 su tablet e telefono). */
+.dv-how-media.dv-how-photo {
+  aspect-ratio: 4 / 3;
+  background-color: var(--line);
+}
+
+.dv-how-media.dv-how-photo img {
+  mix-blend-mode: normal;
+}
+
+/* Tablet: in 4:3 a tutta larghezza la foto diventerebbe alta ~500px;
+   la tengo larga al massimo 36rem (≈ 430px di altezza), allineata a sinistra
+   come il testo sotto. */
+@media (max-width: 899.98px) {
+  .dv-how-media.dv-how-photo {
+    max-width: 36rem;
+  }
+}

@@ -242,3 +242,20 @@
   -webkit-mask: none;
   mask: none;
 }
+
+/* Numbers that matter SENZA immagine (21/12/2026, mail di Costanza: "si può
+   valutare di togliere immagine nella sezione numbers that matter?").
+   Tolta la texture polvere-3 da index.html. Da 900px: titolo sopra e i
+   quattro numeri su una riga sola (prima titolo + texture a sinistra e numeri
+   2×2 a destra); tra titolo e numeri lo spazio standard dei titoli.
+   Sotto i 900px non cambia niente (la texture era già nascosta). */
+@media (min-width: 900px) {
+  .impact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--title-gap);
+  }
+
+  .impact-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
