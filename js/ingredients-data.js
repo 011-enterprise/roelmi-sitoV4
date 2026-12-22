@@ -511,7 +511,7 @@ window.ROELMI_INGREDIENTS = [
     technology: [],
     type: 'Active',
     category: '',
-    description: 'Developed by the synergy between ROELMI HPC and the sister company SynBalance (opens in a new tab), EquiBiotics® LA is a postbiotic ingredient, obtained from a L. acidophilus PBS0066 proprietary strain, with a unique set of enzymes and a safety guarantee QPS status. This tyndallized fermented ingredient is designed to preserve the structural integrity of the cell membrane and some benefits associated with probiotic microorganisms, for a positive impact on baby care treatments.',
+    description: 'Developed by the synergy between ROELMI HPC and the sister company SynBalance, EquiBiotics® LA is a postbiotic ingredient, obtained from a L. acidophilus PBS0066 proprietary strain, with a unique set of enzymes and a safety guarantee QPS status. This tyndallized fermented ingredient is designed to preserve the structural integrity of the cell membrane and some benefits associated with probiotic microorganisms, for a positive impact on baby care treatments.',
     texture: 'images/texture/texture-1.jpg',
     link: 'equibiotics-la.html'
   },
@@ -536,7 +536,7 @@ window.ROELMI_INGREDIENTS = [
     technology: [],
     type: 'Active',
     category: '',
-    description: 'Developed by the synergy between ROELMI HPC and the sister company SynBalance (opens in a new tab), EquiBiotics® LRh is a postbiotic ingredient, obtained from a L. rhamnosus LRH020 proprietary strain, with a unique set of enzymes and a safety guarantee QPS status. This tyndallized fermented ingredient is designed to preserve the structural integrity of the cell membrane and some benefits associated with probiotic microorganisms, for a positive impact on female intimate care treatments.',
+    description: 'Developed by the synergy between ROELMI HPC and the sister company SynBalance, EquiBiotics® LRh is a postbiotic ingredient, obtained from a L. rhamnosus LRH020 proprietary strain, with a unique set of enzymes and a safety guarantee QPS status. This tyndallized fermented ingredient is designed to preserve the structural integrity of the cell membrane and some benefits associated with probiotic microorganisms, for a positive impact on female intimate care treatments.',
     texture: 'images/texture/texture-1.jpg',
     link: 'equibiotics-lrh.html'
   },
