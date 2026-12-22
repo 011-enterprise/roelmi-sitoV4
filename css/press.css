@@ -8,7 +8,7 @@
    | link a destra con il formato scritto. Sul Ricepaper liscio: Ocean 4.69:1,
    grigio secondario 6.2:1
    Spazi: foto → testo = un solo --section-y (fondo dell'apertura) ·
-   descrizione in grande → spiegazione = --title-gap · testo →
+   foto → descrizione in grande = --title-gap, poi 20–28px · testo →
    tendina e tendina → "Back" = --title-gap · titolo → prima uscita ≈1.25rem,
    tra due uscite 2.5rem con la linea in mezzo
    ========================================================================== */
@@ -198,8 +198,11 @@
 }
 
 /* Descrizione in grande subito sotto la foto (22/12/2026, call con la cliente):
-   Iwona come le citazioni degli articoli. Solo nelle schede con il testo */
-.ar-col > .pr-lead {
+   Iwona come le citazioni degli articoli. Solo nelle schede con il testo.
+   Il carattere grande sta sullo <span>: la larghezza (68ch) si calcola così
+   sul testo normale, uguale a foto e spiegazione */
+.pr-lead > span {
+  display: block;
   font-family: var(--font-display);
   font-size: var(--fs-statement);
   font-weight: 500;
@@ -208,8 +211,14 @@
   text-wrap: pretty;
 }
 
+/* Foto → descrizione = --title-gap (senza descrizione resta --section-y) */
+.ar-hero:has(+ .ar-body .pr-lead) {
+  padding-bottom: var(--title-gap);
+}
+
+/* Descrizione → spiegazione: 20–28px, si leggono insieme */
 .ar-col > .pr-lead + p {
-  margin-top: var(--title-gap);
+  margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem);
 }
 
 /* "Back to Tech Press" senza la sua linea: viene subito dopo quella della
