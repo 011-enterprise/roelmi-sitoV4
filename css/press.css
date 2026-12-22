@@ -7,7 +7,8 @@
    freccia che gira, linea sottile, hover Ocean. Ogni uscita: titolo e testata
    | link a destra con il formato scritto. Sul Ricepaper liscio: Ocean 4.69:1,
    grigio secondario 6.2:1
-   Spazi: foto → testo = un solo --section-y (fondo dell'apertura) · testo →
+   Spazi: foto → testo = un solo --section-y (fondo dell'apertura) ·
+   descrizione in grande → spiegazione = --title-gap · testo →
    tendina e tendina → "Back" = --title-gap · titolo → prima uscita ≈1.25rem,
    tra due uscite 2.5rem con la linea in mezzo
    ========================================================================== */
@@ -194,6 +195,21 @@
     justify-self: start;
     margin-top: 0.15rem;
   }
+}
+
+/* Descrizione in grande subito sotto la foto (22/12/2026, call con la cliente):
+   Iwona come le citazioni degli articoli. Solo nelle schede con il testo */
+.ar-col > .pr-lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-statement);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--ls-tight);
+  text-wrap: pretty;
+}
+
+.ar-col > .pr-lead + p {
+  margin-top: var(--title-gap);
 }
 
 /* "Back to Tech Press" senza la sua linea: viene subito dopo quella della
