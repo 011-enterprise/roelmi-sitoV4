@@ -18,7 +18,8 @@
   color: var(--fg);   /* Ricepaper su Ocean 4.70:1, testo grande */
 }
 
-.cp-subtitle + .blog-grid {
+.cp-subtitle + .blog-grid,
+.cp-subtitle + .scroller-box > .blog-grid {
   margin-top: clamp(1rem, 0.75rem + 1vw, 1.75rem);
 }
 

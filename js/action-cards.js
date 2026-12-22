@@ -36,7 +36,7 @@
   }, { threshold: 0.6 });
 
   function setup(card) {
-    if (still) card.classList.add('is-filled');
+    if (still || (window.RoelmiMotion && window.RoelmiMotion.isPaused(card))) card.classList.add('is-filled');
     else io.observe(card);
   }
 
@@ -55,13 +55,12 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  // Stop animation premuto dopo: tutte piene subito
+  // Stop animation premuto dopo: piene subito (tutte, o quelle della sezione)
   if (window.RoelmiMotion) {
     window.RoelmiMotion.onChange(function (paused) {
-      if (!paused) return;
-      still = true;
+      if (paused) still = true;
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (c) {
-        c.classList.add('is-filled');
+        if (window.RoelmiMotion.isPaused(c)) c.classList.add('is-filled');
       });
     });
   }

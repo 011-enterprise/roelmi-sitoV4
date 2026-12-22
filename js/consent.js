@@ -111,7 +111,7 @@
       '<div class="cs-actions">' +
         '<button class="btn btn--solid" type="button" data-cs="reject">Reject all</button>' +
         '<button class="btn btn--solid" type="button" data-cs="accept">Accept all</button>' +
-        '<button class="btn btn--outline cs-customize" type="button" data-cs="customize">Customize</button>' +
+        '<button class="btn btn--outline cs-customize" type="button" aria-haspopup="dialog" data-cs="customize">Customize</button>' +
       '</div>';
 
     var skip = document.querySelector('.skip-link');

@@ -15,8 +15,9 @@
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-  function motionOn() {
-    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused() : true;
+  // el: la sezione da controllare (la timeline ha il suo Stop animation)
+  function motionOn(el) {
+    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused(el) : true;
   }
 
   /* ------------------------------------------------------------------------
@@ -126,9 +127,9 @@
     // lato con il dito (overflow-x + aggancio), senza schermata ferma vuota
     // 03/12/2026 (Chiara): sotto 900px le schede scorrono di lato insieme
     // alla pagina (senza bloccare la sezione): vedi linkTimeline()
-    tl.classList.toggle('is-linked', motionOn() && !window.matchMedia('(min-width: 900px)').matches);
+    tl.classList.toggle('is-linked', motionOn(tl) && !window.matchMedia('(min-width: 900px)').matches);
     lastY = window.scrollY;
-    if (!motionOn() || !window.matchMedia('(min-width: 900px)').matches) {
+    if (!motionOn(tl) || !window.matchMedia('(min-width: 900px)').matches) {
       tl.classList.remove('is-pinned');
       tl.style.height = '';
       tl.style.removeProperty('--tl-x');

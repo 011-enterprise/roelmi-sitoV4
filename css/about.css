@@ -522,6 +522,15 @@
   background-color: var(--ocean-on-dark);
 }
 
+/* Carosello: solo gli anni e le frecce, il titolo resta fuori (AccessiWay
+   22/12/2026, 4.1.2). Stessi spazi di prima (gap dello .ab-tl-stage) */
+.ab-tl-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--title-gap);
+  min-width: 0;
+}
+
 .ab-tl-viewport {
   overflow-x: auto;
   scroll-snap-type: x mandatory;

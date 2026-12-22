@@ -1198,7 +1198,8 @@
    dal margine dei filtri (le schede hanno margin-top 0): ora lo dà il testo.
    Su desktop le schede hanno già --title-gap sopra */
 @media (max-width: 599.98px) {
-  .dv-port .dv-port-text + .np-cards {
+  .dv-port .dv-port-text + .np-cards,
+  .dv-port .dv-port-text + .scroller-box > .np-cards {
     margin-top: 1.75rem;
   }
 }

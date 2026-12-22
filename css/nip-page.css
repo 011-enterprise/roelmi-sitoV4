@@ -1562,7 +1562,8 @@
     margin-top: -2.75rem;
   }
 
-  .np-action .cards-tools + .np-cards {
+  .np-action .cards-tools + .np-cards,
+  .np-action .cards-tools + .scroller-box > .np-cards {
     margin-top: var(--title-gap);
   }
 }

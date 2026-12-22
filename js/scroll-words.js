@@ -49,7 +49,11 @@
     var original = el.cloneNode(true);
     var sr = document.createElement('span');
     sr.className = 'sr-only';
-    sr.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+    // 22/12/2026 (AccessiWay, 3.1.2): se nel paragrafo c'è una parte in
+    // un'altra lingua, la copia per lo screen reader tiene il suo lang
+    // (con textContent si perdeva)
+    if (original.querySelector('[lang]')) sr.innerHTML = original.innerHTML;
+    else sr.textContent = el.textContent.replace(/\s+/g, ' ').trim();
     var vis = document.createElement('span');
     vis.setAttribute('aria-hidden', 'true');
     splitInto(original, vis, words);

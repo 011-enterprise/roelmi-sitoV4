@@ -236,7 +236,8 @@
    la necessità di scrollare lo spazio, deve andare giù e basta"): il video è
    fermo, quindi la hero è alta UNO schermo e lo scroll passa subito alla
    sezione dopo. js/hero.js tiene ferma la posizione al cambio */
-.js.motion-paused .hero--video-only {
+.js.motion-paused .hero--video-only,
+.js .hero--video-only.motion-paused {
   height: 100vh;
   height: 100svh;
 }
@@ -275,7 +276,8 @@
   );
 }
 
-.js.motion-paused .hero--video-only {
+.js.motion-paused .hero--video-only,
+.js .hero--video-only.motion-paused {
   height: 100vh;
   height: 100lvh;
 }

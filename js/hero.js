@@ -46,7 +46,7 @@
   function easeOut(v) { return 1 - Math.pow(1 - v, 3); }
 
   function motionOn() {
-    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused() : true;
+    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused(hero) : true;
   }
 
   /* ------------------------------------------------------------------------
@@ -358,8 +358,8 @@
   window.addEventListener('scroll', function () { render(); remember(); }, { passive: true });
   window.addEventListener('resize', function () { render(); remember(); });
   if (window.RoelmiMotion) {
-    window.RoelmiMotion.onChange(function (paused) {
-      if (paused) intro = 1;
+    window.RoelmiMotion.onChange(function () {
+      if (!motionOn()) intro = 1;
       if (videoOnly) keepPlace();
       render();
     });

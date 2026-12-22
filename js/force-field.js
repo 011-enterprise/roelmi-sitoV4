@@ -685,7 +685,7 @@ void main(){
     // Movimento fermo: reduced-motion o Stop animation (RoelmiMotion)
     var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     function still() {
-      return motionQuery.matches || (window.RoelmiMotion ? window.RoelmiMotion.isPaused() : false);
+      return motionQuery.matches || (window.RoelmiMotion ? window.RoelmiMotion.isPaused(host) : false);
     }
 
     var raf = 0;

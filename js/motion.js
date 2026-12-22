@@ -1,12 +1,23 @@
 /* ==========================================================================
-   Motion — stato globale delle animazioni continue
-   - "Stop animation" ferma tutto: video, texture, trame (classe .motion-paused)
+   Motion — stato delle animazioni continue
+   Due tipi di bottone [data-motion-toggle] (22/12/2026, AccessiWay 2.4.6):
+   - nel FOOTER: "Stop all animations", ferma tutto il sito (classe
+     .motion-paused su <html>). La scelta resta salvata per le altre pagine
+   - in una SEZIONE: "Stop animation", ferma SOLO quella sezione (classe
+     .motion-paused sulla <section>); vale per la pagina aperta. Il nome per
+     lo screen reader dice quale: "Stop animation: Our lines" (titolo della
+     sezione, oppure data-motion-name sul bottone)
+   - Con tutto il sito fermo i bottoni delle sezioni non si vedono (css/
+     base.css): si riparte dal footer, così un bottone fa sempre quello che dice
    - Con prefers-reduced-motion si parte in pausa (l'utente può riattivare)
-   - La scelta resta salvata per la visita successiva (se lo storage c'è)
+
+   CSS: ".motion-paused .cosa" vale già per tutti e due i casi; se la regola
+   riguarda la sezione stessa serve anche ".sezione.motion-paused".
 
    API per gli altri script:
-     RoelmiMotion.isPaused()          → true/false
-     RoelmiMotion.onChange(fn)        → fn(paused) a ogni cambio
+     RoelmiMotion.isPaused(el)        → fermo tutto il sito o la sezione di el
+     RoelmiMotion.onChange(fn)        → fn(paused) a ogni cambio (sito o sezione):
+                                        chi sta in una sezione richiama isPaused(el)
      RoelmiMotion.reducedMotion       → preferenza di sistema
    ========================================================================== */
 
@@ -14,7 +25,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var STORAGE_KEY = 'roelmi-motion-paused';
+  var STORAGE_KEY = 'roelmi-motion-paused-all';
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var listeners = [];
 
@@ -36,30 +47,59 @@
   var stored = readStored();
   var paused = stored !== null ? stored : reduceMq.matches;
 
+  // Sezione che il bottone comanda; null = tutto il sito (footer)
+  function scopeOf(btn) {
+    return btn.closest('footer') ? null : btn.closest('section');
+  }
+
+  function scopeName(btn, scope) {
+    var title = document.getElementById(scope.getAttribute('aria-labelledby') || '');
+    var name = btn.getAttribute('data-motion-name') || scope.getAttribute('aria-label') || (title ? title.textContent : '');
+    return name.replace(/\s+/g, ' ').trim();
+  }
+
   function syncButtons() {
     var buttons = document.querySelectorAll('[data-motion-toggle]');
     Array.prototype.forEach.call(buttons, function (btn) {
-      // 10/12/2026 (AccessiWay, About 2.4.6): i bottoni sono tutti lo stesso
-      // interruttore e fermano TUTTO il sito: il nome lo dice ("Stop
-      // animation on the whole site", la parte in più solo per lo screen
-      // reader, il testo visibile resta all inizio del nome). Niente
-      // aria-pressed: il nome cambia già con lo stato (Stop / Play) e i due
-      // segnali insieme si contraddicevano ("Play animation, premuto")
+      // Niente aria-pressed (10/12/2026): il nome cambia già con lo stato
       btn.removeAttribute('aria-pressed');
       var label = btn.querySelector('[data-motion-label]');
-      if (label) {
-        label.textContent = paused ? 'Play animation' : 'Stop animation';
-        if (!btn.querySelector('.motion-scope')) {
-          label.insertAdjacentHTML('afterend', '<span class="sr-only motion-scope"> on the whole site</span>');
-        }
+      if (!label) return;
+      var scope = scopeOf(btn);
+      if (!scope) {
+        label.textContent = paused ? 'Play all animations' : 'Stop all animations';
+        return;
+      }
+      label.textContent = isPaused(scope) ? 'Play animation' : 'Stop animation';
+      if (!btn.querySelector('.motion-scope')) {
+        var name = scopeName(btn, scope);
+        if (!name) return;
+        var extra = document.createElement('span');
+        extra.className = 'sr-only motion-scope';
+        extra.textContent = ': ' + name;
+        label.insertAdjacentElement('afterend', extra);
       }
     });
   }
 
-  function apply() {
-    root.classList.toggle('motion-paused', paused);
+  function isPaused(el) {
+    return paused || !!(el && el.closest && el.closest('.motion-paused'));
+  }
+
+  function notify() {
     syncButtons();
     listeners.forEach(function (fn) { fn(paused); });
+  }
+
+  function apply() {
+    root.classList.toggle('motion-paused', paused);
+    // "Play all animations": ripartono anche le sezioni fermate da sole
+    if (!paused) {
+      Array.prototype.forEach.call(document.querySelectorAll('section.motion-paused'), function (s) {
+        s.classList.remove('motion-paused');
+      });
+    }
+    notify();
   }
 
   function setPaused(value, persist) {
@@ -71,7 +111,7 @@
 
   window.RoelmiMotion = {
     reducedMotion: reduceMq.matches,
-    isPaused: function () { return paused; },
+    isPaused: isPaused,
     onChange: function (fn) { listeners.push(fn); },
     setPaused: function (v) { setPaused(!!v, true); }
   };
@@ -84,7 +124,11 @@
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-motion-toggle]');
-    if (btn) setPaused(!paused, true);
+    if (!btn) return;
+    var scope = scopeOf(btn);
+    if (!scope) { setPaused(!paused, true); return; }
+    scope.classList.toggle('motion-paused');
+    notify();
   });
 
   root.classList.toggle('motion-paused', paused);

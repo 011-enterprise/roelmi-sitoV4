@@ -53,6 +53,11 @@
     return ok;
   }
 
+  // Prima dell'invio nessun campo è "non valido" (22/12/2026, AccessiWay
+  // 3.3.1): il consenso usa aria-required al posto di required, che alcuni
+  // screen reader leggono subito come errore
+  [email, consent].forEach(function (f) { f.setAttribute('aria-invalid', 'false'); });
+
   // Dopo il primo errore, i messaggi si aggiornano mentre si corregge
   email.addEventListener('blur', function () { if (email.value) checkEmail(); });
   email.addEventListener('input', function () { if (email.getAttribute('aria-invalid') === 'true') checkEmail(); });
@@ -72,7 +77,8 @@
     if (!okConsent) { consent.focus(); return; }
 
     // Qui andrà collegato il servizio di newsletter vero
-    status.textContent = 'Thank you for subscribing!';
+    // un attimo dopo averla svuotata: così un secondo invio viene riletto
+    setTimeout(function () { status.textContent = 'Thank you for subscribing!'; }, 100);
     form.reset();
     field.classList.remove('is-invalid');
   });

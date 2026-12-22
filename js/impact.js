@@ -13,7 +13,7 @@
   var DURATION = 1600;
 
   function motionOn() {
-    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused() : true;
+    return window.RoelmiMotion ? !window.RoelmiMotion.isPaused(nums[0]) : true;
   }
 
   function easeOut(v) { return 1 - Math.pow(1 - v, 3); }

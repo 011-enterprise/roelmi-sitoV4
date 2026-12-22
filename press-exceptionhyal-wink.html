@@ -97,7 +97,7 @@
   <header class="site-header" id="siteHeader">
     <div class="header-pill">
 
-      <a class="header-logo" href="index.html" aria-label="ROELMI HPC — home">
+      <a class="header-logo" href="index.html" aria-label="ROELMI HPC, The Shape of Care — home">
         <span class="logo-full"><svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg></span>
         <span class="logo-drop"><svg class="logo-svg" viewBox="0 0 291.5 430" aria-hidden="true" focusable="false"><use href="#logo-roelmi-drop"/></svg></span>
       </a>
@@ -346,7 +346,7 @@
               <!-- 26/11/2026 (cliente): stessi consensi del modulo Contatti
                    (privacy obbligatoria, marketing facoltativo) e stessa nota
                    sul pixel di tracciamento -->
-              <label class="nl-consent"><input type="checkbox" name="consent" id="nlConsent" required aria-describedby="nlConsentErr"><span class="nl-box" aria-hidden="true"></span><span>I hereby consent to the processing of my personal data in accordance with the <a href="privacy-policy.html">Privacy</a> and <a href="cookie-policy.html">Cookie</a> Policy <span class="nl-req" aria-hidden="true">*</span></span></label>
+              <label class="nl-consent"><input type="checkbox" name="consent" id="nlConsent" aria-required="true" aria-invalid="false" aria-describedby="nlConsentErr"><span class="nl-box" aria-hidden="true"></span><span>I hereby consent to the processing of my personal data in accordance with the <a href="privacy-policy.html">Privacy</a> and <a href="cookie-policy.html">Cookie</a> Policy <span class="nl-req" aria-hidden="true">*</span></span></label>
               <p class="nl-error" id="nlConsentErr"></p>
               <label class="nl-consent"><input type="checkbox" name="marketing" id="nlMarketing"><span class="nl-box" aria-hidden="true"></span><span>I authorize the processing of my personal data to be updated on new arrivals and for direct marketing purposes related to the services offered.</span></label>
               <p class="nl-note">Our emails use a tracking pixel to measure open rates: you can disable this at any time via ‘Manage preferences’ at the bottom of each email.</p>
@@ -383,7 +383,7 @@
 
       <div class="ft-main">
         <div class="ft-brand">
-          <a class="ft-logo" href="#top" aria-label="ROELMI HPC — back to top">
+          <a class="ft-logo" href="#top" aria-label="ROELMI HPC, The Shape of Care — back to top">
             <svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg>
           </a>
           <p class="ft-tag">Sustainable innovations for active and functional ingredients across nutraceutical and personal care markets.</p>
@@ -449,14 +449,14 @@
         <nav class="ft-legal" aria-label="Legal">
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="cookie-policy.html">Cookie Policy</a>
-          <button class="ft-cookie-btn" type="button" data-consent-open>Cookie settings</button>
+          <button class="ft-cookie-btn" type="button" aria-haspopup="dialog" data-consent-open>Cookie settings</button>
           <a href="#">Terms &amp; Conditions</a>
           <a href="#" class="ft-pdf">AI Disclaimer</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
         <button class="motion-toggle ft-motion" type="button" aria-pressed="false" data-motion-toggle>
           <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
           <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
-          <span data-motion-label>Stop animation</span>
+          <span data-motion-label>Stop all animations</span>
         </button>
       </div>
     </div>

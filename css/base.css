@@ -668,8 +668,15 @@ a.btn:not(:has(svg)):hover::after,
 }
 
 .motion-toggle .ic-play { display: none; }
-.motion-paused .motion-toggle .ic-play { display: block; }   /* 10/12/2026: senza aria-pressed, lo stato è la classe su <html> */
+.motion-paused .motion-toggle .ic-play { display: block; }   /* stato = classe su <html> (footer) o sulla sezione */
 .motion-paused .motion-toggle .ic-stop { display: none; }
+
+/* Tutto il sito fermo dal footer (22/12/2026, AccessiWay 2.4.6): i bottoni
+   delle sezioni spariscono (anche dal Tab) ma tengono il posto, si riparte
+   dal footer con "Play all animations" */
+html.motion-paused .motion-toggle:not(.ft-motion) {
+  visibility: hidden;
+}
 
 /* --------------------------------------------------------------------------
    Accessibilità
@@ -1468,8 +1475,8 @@ a.btn:not(:has(svg)):hover::after,
    la riga, visibili solo quando la riga scorre davvero (telefono, zoom).
    Due bottoni rotondi 44px a destra, contorno nel colore del testo della
    sezione (Hard Grey sul chiaro, Ricepaper su Ocean: stessi contrasti del
-   testo); hover pieno. A inizio/fine riga la freccia è spenta (aria-disabled,
-   resta raggiungibile col Tab)
+   testo); hover pieno. A inizio/fine riga la freccia è spenta (aria-disabled
+   e tabindex -1: fuori dal percorso del Tab, 22/12/2026)
    ========================================================================== */
 .scroller-nav {
   display: flex;
@@ -1482,6 +1489,18 @@ a.btn:not(:has(svg)):hover::after,
   display: none;
 }
 
+/* Le frecce nel codice stanno prima delle schede (ordine del Tab: frecce,
+   poi scheda visibile), a vista restano sotto (22/12/2026, AccessiWay 2.4.3) */
+.scroller-box[aria-roledescription] {
+  display: flex;
+  flex-direction: column;
+}
+
+.scroller-box[aria-roledescription] > .scroller-nav,
+.ab-tl-carousel > .scroller-nav {
+  order: 1;
+}
+
 .scroller-btn {
   display: grid;
   place-items: center;
@@ -1490,7 +1509,7 @@ a.btn:not(:has(svg)):hover::after,
   border: 1.5px solid currentColor;
   border-radius: 50%;
   color: var(--fg);
-  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
 }
 
 .scroller-btn svg {
@@ -1512,9 +1531,22 @@ a.btn:not(:has(svg)):hover::after,
   color: var(--bg);
 }
 
+/* Spenta: si schiariscono bordo e freccia, NON il bottone intero, così il
+   contorno del focus resta pieno (22/12/2026, AccessiWay 1.4.11) */
 .scroller-btn[aria-disabled="true"] {
-  opacity: 0.35;
+  border-color: rgba(25, 25, 25, 0.35);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
   cursor: default;
+}
+
+.scroller-btn[aria-disabled="true"] svg {
+  opacity: 0.35;
+}
+
+/* Contorno del focus nel colore del testo della sezione, attiva o spenta */
+.scroller-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
 }
 
 /* Telefono: strumenti della riga del titolo (Stop animation, link "All …")
@@ -1644,6 +1676,16 @@ a.btn:not(:has(svg)):hover::after,
 }
 
 section .cards-tools + :is(ul, div)[class] {
+  margin-top: 0.25rem;
+}
+
+/* Stessa distanza quando js/scroll-buttons.js mette la riga nel suo
+   contenitore .scroller-box (22/12/2026): il margine resta sulla riga */
+section .cards-tools + div.scroller-box[class] {
+  margin-top: 0;
+}
+
+section .cards-tools + .scroller-box > [id] {
   margin-top: 0.25rem;
 }
 

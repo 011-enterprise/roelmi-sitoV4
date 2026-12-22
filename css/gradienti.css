@@ -239,7 +239,8 @@
   animation: pf-wave 4s linear var(--d, 0s) 1;
 }
 
-.motion-paused .pf-gradient .picto-frame::before {
+.motion-paused .pf-gradient .picto-frame::before,
+.pf-gradient.motion-paused .picto-frame::before {
   transition: none;
   animation: none;
 }

@@ -93,7 +93,7 @@
   <header class="site-header" id="siteHeader">
     <div class="header-pill">
 
-      <a class="header-logo" href="index.html" aria-label="ROELMI HPC — home">
+      <a class="header-logo" href="index.html" aria-label="ROELMI HPC, The Shape of Care — home">
         <span class="logo-full"><svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg></span>
         <span class="logo-drop"><svg class="logo-svg" viewBox="0 0 291.5 430" aria-hidden="true" focusable="false"><use href="#logo-roelmi-drop"/></svg></span>
       </a>
@@ -344,7 +344,7 @@
          La scena resta ferma e gli anni scorrono di lato (about.js).
          Senza animazione: riga scorrevole a mano.
          ================================================================== -->
-    <section class="ab-timeline theme-ocean grain" aria-roledescription="carousel" aria-labelledby="ab-tl-title" data-force-field-host>
+    <section class="ab-timeline theme-ocean grain" aria-labelledby="ab-tl-title" data-force-field-host>
       <div class="ab-tl-stage">
         <!-- Force Field dentro la parte ferma (sticky): resta con la linea del tempo -->
         <canvas class="section-field" aria-hidden="true" data-force-field='{"color":[0.259,0.439,0.62],"gridReveal":"both","gridOpacity":0.12,"gridRevealStrength":0.7,"gridRevealRadius":320,"gridFade":0.85,"lineWidth":0.022,"hoverGlow":0.18,"hoverRadius":420,"hoverCharge":0.45,"flashSpeed":0.3,"flashIntensity":0.05,"edgeGlow":0,"rippleSpeed":0.32,"rippleDuration":2.6,"rippleIntensity":0.06,"impactRadius":0.12,"refraction":14,"bloom":0.6,"grain":0.08,"smoothing":0.08}'></canvas>
@@ -365,11 +365,13 @@
           </div>
         </div>
         <!-- 10/12/2026 (AccessiWay, About 4.1.2): schema "carousel" del W3C
-             (APG): sezione con aria-roledescription="carousel", ogni anno è
+             (APG): contenitore region con aria-roledescription="carousel"
+             (22/12/2026: solo anni e frecce, il titolo resta fuori), ogni anno è
              una slide (role group + aria-roledescription slide + "1 of 9"),
              frecce "Previous / Next slide" con aria-controls sulle slide
              (js/scroll-buttons.js legge data-prev-label / data-next-label /
              data-controls). Niente rotazione automatica: niente aria-live -->
+        <div class="ab-tl-carousel" role="region" aria-roledescription="carousel" aria-labelledby="ab-tl-title">
         <div class="ab-tl-viewport" data-prev-label="Previous slide" data-next-label="Next slide" data-controls="ab-tl-slides">
           <div class="ab-tl-track" id="ab-tl-slides">
             <div class="ab-tl-item" role="group" aria-roledescription="slide" aria-label="1 of 9">
@@ -419,6 +421,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -442,15 +445,15 @@
         <div class="ab-partners-track ab-partners-track--x4">
           <ul class="ab-logos" aria-label="Memberships">
             <li class="ab-logo ab-logo--img"><img src="images/loghi/m01-effci.png" alt="EFfCI – European Federation for Cosmetic Ingredients" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m02-mapic.png" alt="Federchimica AISPEC MAPIC" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m03-miaf.png" alt="Federchimica AISPEC MIAF" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m04-lgca.png" alt="LGCA – Lombardy Green Chemistry Association" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m05-spring.png" alt="Spring – Italian Cluster of Green Chemistry" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m02-mapic.png" alt="Federchimica AISPEC MAPIC – Group of raw materials for the cosmetic industry and additives for the cosmetic and pharmaceutical industry" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m03-miaf.png" alt="Federchimica AISPEC MIAF – Group of raw materials for food supplements and functional foods" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m04-lgca.png" alt="Lombardy Green Chemistry Association" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m05-spring.png" alt="Spring – Italian Cluster of the Circular Bioeconomy" loading="lazy" decoding="async"></li>
             <li class="ab-logo ab-logo--img"><img src="images/loghi/m06-sifnut.png" alt="SIFNut" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m07-polo-cosmesi.png" alt="Polo Tecnologico della Cosmesi" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m08-cdo-insubria.png" alt="Compagnia delle Opere Insubria" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m07-polo-cosmesi.png" alt="Member company of Polo Cosmesi – Italian Cosmetics Industry" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m08-cdo-insubria.png" alt="CDO Insubria – Compagnia delle Opere" loading="lazy" decoding="async"></li>
             <li class="ab-logo ab-logo--img"><img src="images/loghi/m09-aice.png" alt="Aice – Italian Association of Foreign Trade" loading="lazy" decoding="async"></li>
-            <li class="ab-logo ab-logo--img"><img src="images/loghi/m10-istituto-imballaggio.png" alt="The Italian Institute of Packaging" loading="lazy" decoding="async"></li>
+            <li class="ab-logo ab-logo--img"><img src="images/loghi/m10-istituto-imballaggio.png" alt="Istituto Italiano Imballaggio – The Italian Institute of Packaging, The packaging community" loading="lazy" decoding="async"></li>
           </ul>
           <ul class="ab-logos" aria-hidden="true">
             <li class="ab-logo ab-logo--img"><img src="images/loghi/m01-effci.png" alt="" loading="lazy" decoding="async"></li>
@@ -587,7 +590,7 @@
 
       <div class="ft-main">
         <div class="ft-brand">
-          <a class="ft-logo" href="#top" aria-label="ROELMI HPC — back to top">
+          <a class="ft-logo" href="#top" aria-label="ROELMI HPC, The Shape of Care — back to top">
             <svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg>
           </a>
           <p class="ft-tag">Sustainable innovations for active and functional ingredients across nutraceutical and personal care markets.</p>
@@ -653,14 +656,14 @@
         <nav class="ft-legal" aria-label="Legal">
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="cookie-policy.html">Cookie Policy</a>
-          <button class="ft-cookie-btn" type="button" data-consent-open>Cookie settings</button>
+          <button class="ft-cookie-btn" type="button" aria-haspopup="dialog" data-consent-open>Cookie settings</button>
           <a href="#">Terms &amp; Conditions</a>
           <a href="#" class="ft-pdf">AI Disclaimer</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
         <button class="motion-toggle ft-motion" type="button" aria-pressed="false" data-motion-toggle>
           <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
           <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
-          <span data-motion-label>Stop animation</span>
+          <span data-motion-label>Stop all animations</span>
         </button>
       </div>
     </div>

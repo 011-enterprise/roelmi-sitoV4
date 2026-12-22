@@ -40,7 +40,7 @@
         '<p>This video is hosted on YouTube, which uses Preferences and Marketing cookies. To watch it here, please accept them.</p>' +
         '<div class="cs-actions">' +
           '<button class="btn btn--solid" type="button" data-video-consent>Accept and watch</button>' +
-          '<button class="btn btn--outline" type="button" data-consent-open>Cookie settings</button>' +
+          '<button class="btn btn--outline" type="button" aria-haspopup="dialog" data-consent-open>Cookie settings</button>' +
         '</div>' +
       '</div>';
     frame.querySelector('[data-video-consent]').addEventListener('click', function () {

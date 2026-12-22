@@ -21,7 +21,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('form[data-validate]'), function (form) {
     var summary = form.querySelector('.fm-summary');
     var status = form.querySelector('.fm-status');
-    var fields = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    var fields = Array.prototype.slice.call(form.querySelectorAll('[required], [aria-required="true"]'));
 
     function errorEl(field) {
       return document.getElementById(field.id + '-err');
@@ -53,11 +53,16 @@
         err.textContent = msg;
         err.hidden = false;
       } else {
-        field.removeAttribute('aria-invalid');
+        field.setAttribute('aria-invalid', 'false');
         err.textContent = '';
         err.hidden = true;
       }
     }
+
+    // Prima dell'invio nessun campo è "non valido": senza questo alcuni screen
+    // reader lo annunciano già sui campi obbligatori vuoti (22/12/2026,
+    // AccessiWay 3.3.1). Diventa true solo quando si prova a inviare
+    fields.forEach(function (field) { field.setAttribute('aria-invalid', 'false'); });
 
     fields.forEach(function (field) {
       var ev = /checkbox|file/.test(field.type) || field.tagName === 'SELECT' ? 'change' : 'input';
@@ -97,7 +102,10 @@
       form.dispatchEvent(new CustomEvent('fm:success'));
       // Qui andrà l'invio al server
       form.reset();
-      if (status) status.textContent = form.getAttribute('data-success') || 'Thank you.';
+      // data-success vuoto: il messaggio lo dà chi usa il modulo (formula).
+      // Un attimo dopo averla svuotata: così un secondo invio viene riletto
+      var done = form.hasAttribute('data-success') ? form.getAttribute('data-success') : 'Thank you.';
+      if (status && done) setTimeout(function () { status.textContent = done; }, 100);
     });
   });
 })();

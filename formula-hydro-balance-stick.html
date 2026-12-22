@@ -101,7 +101,7 @@
   <header class="site-header" id="siteHeader">
     <div class="header-pill">
 
-      <a class="header-logo" href="index.html" aria-label="ROELMI HPC — home">
+      <a class="header-logo" href="index.html" aria-label="ROELMI HPC, The Shape of Care — home">
         <span class="logo-full"><svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg></span>
         <span class="logo-drop"><svg class="logo-svg" viewBox="0 0 291.5 430" aria-hidden="true" focusable="false"><use href="#logo-roelmi-drop"/></svg></span>
       </a>
@@ -243,7 +243,7 @@
           
           <div class="pd-phero-actions">
             <!-- Formula: il PDF dopo il modulo (js/formula-download.js) -->
-            <button class="btn btn--solid" type="button" data-formula-download>Download formula</button>
+            <button class="btn btn--solid" type="button" aria-haspopup="dialog" aria-controls="foDialog" data-formula-download>Download formula</button>
             <a class="btn btn--outline" href="#ingredients">ROELMI ingredients</a>
             <p class="pd-download-status" data-formula-known hidden></p>
             <p class="pd-download-status" data-formula-status role="status" aria-live="polite"></p>
@@ -455,13 +455,14 @@
        questo browser (localStorage) e i download successivi sono diretti.
        In WordPress: invio vero + PDF da Download Manager
        ================================================================== -->
-  <dialog class="fo-dialog" id="foDialog" aria-labelledby="fo-dialog-title">
+  <dialog class="fo-dialog" id="foDialog" aria-labelledby="fo-dialog-title" aria-describedby="fo-dialog-intro fo-dialog-req">
     <div class="fo-dialog-inner">
       <button class="fo-dialog-close" type="button" aria-label="Close" data-formula-close>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <h2 class="fo-dialog-title" id="fo-dialog-title">Download formula</h2>
-      <p class="fo-dialog-intro">Fill in the form once: next time the download will start right away.</p>
+      <p class="fo-dialog-intro" id="fo-dialog-intro">Fill in the form once: next time the download will start right away.</p>
+      <p class="fm-note" id="fo-dialog-req">Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are mandatory.</p>
       <form class="fm-form" id="foForm" action="#" method="post" novalidate data-validate data-success="">
         <p class="fm-summary" role="alert" hidden></p>
         <div class="fm-row">
@@ -501,7 +502,7 @@
         </div>
         <div class="fm-checks">
           <div class="fm-field fm-field--check">
-            <input class="fm-check" id="foPrivacy" name="privacy" type="checkbox" value="1" required aria-describedby="foPrivacy-err">
+            <input class="fm-check" id="foPrivacy" name="privacy" type="checkbox" value="1" aria-required="true" aria-invalid="false" aria-describedby="foPrivacy-err">
             <label for="foPrivacy"><span class="fm-req" aria-hidden="true">*</span> I hereby consent to the processing of my personal data in accordance with the <a href="privacy-policy.html">Privacy</a> and <a href="cookie-policy.html">Cookie</a> Policy</label>
             <p class="fm-error" id="foPrivacy-err" data-msg="Accept the Privacy and Cookie Policy to download the formula." hidden></p>
           </div>
@@ -540,7 +541,7 @@
 
       <div class="ft-main">
         <div class="ft-brand">
-          <a class="ft-logo" href="#top" aria-label="ROELMI HPC — back to top">
+          <a class="ft-logo" href="#top" aria-label="ROELMI HPC, The Shape of Care — back to top">
             <svg class="logo-svg" viewBox="0 0 5742 978" aria-hidden="true" focusable="false"><use href="#logo-roelmi-footer"/></svg>
           </a>
           <p class="ft-tag">Sustainable innovations for active and functional ingredients across nutraceutical and personal care markets.</p>
@@ -606,14 +607,14 @@
         <nav class="ft-legal" aria-label="Legal">
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="cookie-policy.html">Cookie Policy</a>
-          <button class="ft-cookie-btn" type="button" data-consent-open>Cookie settings</button>
+          <button class="ft-cookie-btn" type="button" aria-haspopup="dialog" data-consent-open>Cookie settings</button>
           <a href="#">Terms &amp; Conditions</a>
           <a href="#" class="ft-pdf">AI Disclaimer</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
         <button class="motion-toggle ft-motion" type="button" aria-pressed="false" data-motion-toggle>
           <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
           <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>
-          <span data-motion-label>Stop animation</span>
+          <span data-motion-label>Stop all animations</span>
         </button>
       </div>
     </div>

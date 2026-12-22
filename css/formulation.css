@@ -13,7 +13,18 @@
   color: var(--hard-grey);
 }
 
+/* Vuota: fuori dal flusso (nessuno spazio in più) ma MAI display: none, se no
+   lo screen reader non la segue e non legge il messaggio quando arriva
+   (22/12/2026, AccessiWay 4.1.3) */
 .pd-download-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pd-download-status[hidden] {
   display: none;
 }
 
@@ -108,6 +119,12 @@
 .fo-dialog-intro {
   margin-top: 0.75rem;
   color: var(--muted);
+}
+
+/* Spiegazione dell asterisco (22/12/2026, AccessiWay 3.3.2): vicina alla
+   frase sopra, stesso testo di Contatti e Careers */
+.fo-dialog .fm-note {
+  margin-top: 0.35rem;
 }
 
 .fo-dialog .fm-form {
