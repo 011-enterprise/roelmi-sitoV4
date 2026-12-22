@@ -1,15 +1,25 @@
 /* ==========================================================================
-   Ingrediente nella stampa (10/12/2026, PROVA; genera-press.js)
-   "Tech and Press": una tendina per anno con le uscite. Tendina come i
-   gruppi di Technical details delle pagine prodotto (.pd-group): riga alta
-   64px, titolo Iwona, freccia che gira, linea sottile sotto, hover Ocean.
-   Dentro, ogni uscita: etichetta Cerulean della testata + data, titolo,
-   link con la freccia del sito. Sul Ricepaper liscio: Ocean 4.69:1, grigio
-   secondario 6.2:1, Hard Grey su Cerulean 8.9:1
+   Pagine Tech Press del Blog, una per ingrediente (22/12/2026, Excel della
+   cliente; genera-press.js). Prima: prova del 10/12 con le tendine per anno.
+   "They mentioned <ingrediente>": UNA tendina (details nativo, aperta) con le
+   uscite sulla stampa, senza date (richiesta della cliente). Tendina come i
+   gruppi di Technical details (.pd-group): riga alta 64px, titolo Iwona,
+   freccia che gira, linea sottile, hover Ocean. Ogni uscita: titolo e testata
+   | link a destra con il formato scritto. Sul Ricepaper liscio: Ocean 4.69:1,
+   grigio secondario 6.2:1
+   Spazi: foto → testo = un solo --section-y (fondo dell'apertura) · testo →
+   tendina e tendina → "Back" = --title-gap · titolo → prima uscita ≈1.25rem,
+   tra due uscite 2.5rem con la linea in mezzo
    ========================================================================== */
 
-.pr-years {
-  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+/* Blocco a sé: i margini dei figli non escono dalla sezione */
+.pr .ar-body {
+  display: flow-root;
+}
+
+.ar-col > .pr-mentions {
+  max-width: 68ch;
+  margin-top: var(--title-gap);
   border-top: 1px solid var(--hard-grey);
 }
 
@@ -26,13 +36,14 @@
   display: none;
 }
 
-.pr-year-title {
+.ar-col .pr-year-title {
   position: relative;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.25rem 0.9rem;
   min-height: 64px;
+  margin: 0;
   padding: 1rem 2rem 1rem 0;
   font-family: var(--font-display);
   font-size: var(--fs-h4);
@@ -51,7 +62,7 @@
   color: var(--muted);
 }
 
-.pr-year > summary:hover .pr-year-title {
+.ar-col .pr-year > summary:hover .pr-year-title {
   color: var(--ocean);
 }
 
@@ -82,7 +93,7 @@
 .ar-col .pr-list {
   display: block;
   margin: 0;
-  padding: 0 0 1rem;
+  padding: 0 0 0.5rem;
 }
 
 .ar-col .pr-list > li {
@@ -134,77 +145,16 @@
   transform: none;
 }
 
-/* Segnaposto (testi da fornire, in italiano): corsivo nel grigio secondario */
-.pr-todo {
-  font-style: italic;
-  color: var(--muted);
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .pr-year-title,
-  .pr-year-title::after,
-  .ar-col .pr-link::after {
-    transition: none;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Versione 2 (10/12/2026, Chiara: striscia chiara tra foto e testo e "non
-   si capisce")
-   1 Striscia: il primo titolo della colonna aveva il margine sopra, che
-     usciva dalla sezione (.ar-body ha padding-top 0 dopo l'apertura) e
-     lasciava vedere il fondo della pagina senza grana. Ora la sezione è un
-     blocco a sé (flow-root) e lo spazio sopra è un padding
-   2 Allineamento: il titolo era largo 68ch nella SUA misura (più grande del
-     testo) e partiva più a sinistra. Ora tutto sta in .pr-sec, larga 68ch
-     del testo e centrata come la colonna dell'articolo
-   3 Uscite: riga a tre colonne — data corta (grigio secondario, cifre
-     tabulari) | titolo in Iwona + testata sotto | link a destra con il
-     formato scritto ("Read the PDF" / "Go to the publication"). Tolta
-     l'etichetta Cerulean della testata, che sembrava un bottone o un filtro.
-     Sotto 700px: data, titolo, testata, link uno sotto l'altro
-   -------------------------------------------------------------------------- */
-.pr .ar-body {
-  display: flow-root;
-}
-
-.ar-col > .pr-sec {
-  width: 100%;
-  max-width: 68ch;
-}
-
-.pr-sec-title {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-display);
-  font-size: var(--fs-large);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--ls-title);
-  color: var(--hard-grey);
-}
-
-.ar-col .pr-sec-title {
-  margin-top: 0;
-}
-
-.pr-sec-text {
-  color: var(--muted);
-}
-
 .ar-col .pr-list > li.pr-item {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr) auto;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 0.35rem 1.5rem;
   padding: 1.25rem 0;
 }
 
-.pr-date {
-  font-size: var(--fs-small);
-  line-height: 1.35;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.ar-col .pr-list > li.pr-item:first-child {
+  padding-top: 0.25rem;
 }
 
 .pr-main {
@@ -246,32 +196,23 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Spazi controllati (10/12/2026, skill design-critique, regole del sito)
-   - Foto → "Tech and Press": UN solo --section-y (fondo dell'apertura),
-     come tra due sezioni chiare; .ar-body resta senza padding sopra (il
-     padding messo nella v2 lo raddoppiava)
-   - Titolo e frase → tendine: --title-gap, come titolo → contenuto ovunque
-   - Anno → prima uscita più vicino (≈1.25rem) che tra due uscite (2.5rem
-     con la linea): l'uscita "appartiene" al suo anno
-   - Dopo l'ultima uscita ≈1.75rem prima della linea dell'anno seguente
-   - "Back to all news" senza la sua linea sopra: veniva subito dopo la
-     linea dell'ultima tendina (due righe di fila); spazio --title-gap
-   -------------------------------------------------------------------------- */
-.pr-years {
-  margin-top: var(--title-gap);
-}
-
-.ar-col .pr-list {
-  padding-bottom: 0.5rem;
-}
-
-.ar-col .pr-list > li.pr-item:first-child {
-  padding-top: 0.25rem;
-}
-
+/* "Back to Tech Press" senza la sua linea: viene subito dopo quella della
+   tendina (due righe di fila) */
 .pr .ar-back {
   margin-top: var(--title-gap);
   padding-top: 0;
   border-top: 0;
+}
+
+/* Link alla linea dopo la spiegazione: già alto 44px, basta poco spazio */
+.ar-col > .pr-line {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-year-title,
+  .pr-year-title::after,
+  .ar-col .pr-link::after {
+    transition: none;
+  }
 }

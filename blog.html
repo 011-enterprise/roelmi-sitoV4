@@ -238,12 +238,12 @@
           <h2 class="sr-only" id="bp-latest-title">Latest news</h2>
           <article class="bp-featured" aria-labelledby="bp-featured-title">
             <div class="bp-featured-media" aria-hidden="true">
-              <img src="images/blog/news-isuschem.jpg" alt="" decoding="async">
+              <img src="images/texture/polvere-10.jpg" alt="" decoding="async">
             </div>
             <div class="bp-featured-body">
-              <p class="bp-featured-meta"><span class="bp-badge">Latest</span><span>About us</span><time datetime="2026-09-22">22 September 2026</time></p>
-              <h3 class="bp-featured-title" id="bp-featured-title"><a class="bp-featured-link" href="news-isuschem.html">ROELMI HPC acquires a stake in Isuschem to accelerate growth in the circular economy</a></h3>
-              <p class="bp-featured-text">ROELMI HPC and the Italbiotec Consortium are the new strategic partners. Volano and PZC Lex are the advisors for the transaction.</p>
+              <p class="bp-featured-meta"><span class="bp-badge">Latest</span><span>Events</span><time datetime="2026-12-14">14 December 2026</time></p>
+              <h3 class="bp-featured-title" id="bp-featured-title"><a class="bp-featured-link" href="event-expo-west-2027.html">Natural Products Expo West 2027</a></h3>
+              <p class="bp-featured-text">Natural Products Expo West is an event dedicated to the natural and organic industry, which for 45 years has been a benchmark for the sector’s growth.</p>
               <span class="bp-featured-more" aria-hidden="true">Read more</span>
             </div>
           </article>
@@ -253,10 +253,11 @@
 
     <!-- ==================================================================
          3 · TUTTE LE NEWS — su Ocean come il Blog della home. Ricerca e
-         categorie lavorano insieme; 6 schede, "Load more news" ne mostra
+         categorie lavorano insieme (blog.html?cat=tech-press apre già la
+         categoria: percorso delle pagine ingrediente); 6 schede, "Load more news" ne mostra
          altre 6 (js/blog-page.js). Senza JS: tutte le schede, filtri nascosti
          ================================================================== -->
-    <section class="bp-list section theme-ocean grain" aria-labelledby="bp-list-title">
+    <section class="bp-list section theme-ocean grain" id="all-news" aria-labelledby="bp-list-title">
       <div class="container">
         <div class="bp-section-title eyebrow-head">
           <span class="eyebrow" data-reveal>All news</span>
@@ -272,31 +273,65 @@
           <div class="bp-filters" role="group" aria-label="Filter news by category">
             <button class="filter-pill bp-filter" type="button" data-cat="all" aria-pressed="true">All</button>
             <button class="filter-pill bp-filter" type="button" data-cat="about-us" aria-pressed="false">About us</button>
+            <button class="filter-pill bp-filter" type="button" data-cat="nip" aria-pressed="false">NIP</button>
             <button class="filter-pill bp-filter" type="button" data-cat="events" aria-pressed="false">Events</button>
-            <button class="filter-pill bp-filter" type="button" data-cat="launches" aria-pressed="false">Launches</button>
-            <button class="filter-pill bp-filter" type="button" data-cat="awards" aria-pressed="false">Awards</button>
             <button class="filter-pill bp-filter" type="button" data-cat="tech-press" aria-pressed="false">Tech Press</button>
+            <button class="filter-pill bp-filter" type="button" data-cat="news-from-the-market" aria-pressed="false">News from the market</button>
           </div>
         </div>
 
-        <p class="bp-status" id="bpStatus">11 news</p>
-
-        <!-- Ingrediente nella stampa: solo cercando il suo nome (PROVA 10/12) -->
-        <div class="bp-ingr" id="bpIngr" hidden>
-          <p class="bp-ingr-label">Ingredient in the press</p>
-          <ul class="bp-ingr-list">
-            <li class="bp-ingr-item" data-name="beaulixir" hidden>
-              <a class="bp-ingr-card" href="press-beaulixir.html">
-                <span class="bp-ingr-media" style="--line-color: #F2DE6B" aria-hidden="true"><img src="images/pittogrammi/LIQUIDI.png" alt="" loading="lazy" decoding="async"></span>
-                <span class="bp-ingr-text"><span class="bp-ingr-title">Beaulixir<sup class="reg">®</sup> in the press</span><span class="bp-ingr-count">5 publications in one page</span></span>
-                <span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
+        <p class="bp-status" id="bpStatus">27 news</p>
 
         <div class="blog-grid bp-grid" id="bpGrid">
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/polvere-10.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-12-14">14 December 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-expo-west-2027.html">Natural Products Expo West 2027</a></h3>
+            <p class="post-text">Natural Products Expo West is an event dedicated to the natural and organic industry, which for 45 years has been a benchmark for the sector’s growth.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-1.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-12-14">14 December 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-pchi-2027.html">PCHI 2027</a></h3>
+            <p class="post-text">Join us at PCHi, taking place from 24 to 26 of February at The China Import and Export Fair Complex at Guangzhou (China) at the Booth 3B24 in Hall 3.1</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="news-from-the-market">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-healthy-aging.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>News from the market</span></p>
+            <h3 class="post-title"><a class="post-link" href="news-healthy-aging.html">Healthy Aging: Well-being Starts with Women’s Health, Mobility, and Beauty</a></h3>
+            <p class="post-text">Living longer, but above all, living better. This is the new perspective on healthy aging.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="nip">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/nip.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>NIP</span></p>
+            <h3 class="post-title"><a class="post-link" href="news-ecovadis-gold.html">We celebrate Gold CSR rating by EcoVadis</a></h3>
+            <p class="post-text">Scored 85/100 in 2026, this recognition places us in the top 5% of companies evaluated globally on sustainability.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="news-from-the-market">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-in-out.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>News from the market</span></p>
+            <h3 class="post-title"><a class="post-link" href="news-in-out-approach.html">IN&amp;OUT Approach</a></h3>
+            <p class="post-text">An integrated strategy that combines an internal (‘in’) intervention with an external (‘out’) one.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="nip">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/polvere-nip.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>NIP</span></p>
+            <h3 class="post-title"><a class="post-link" href="news-sustainability-report-2025.html">2025 Sustainability Report: a year of growth, innovation and concrete action for the future</a></h3>
+            <p class="post-text">The eighth edition of the report provides an update on the environmental, social and economic performance.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="nip">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/nip-ciclo-1.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>NIP</span></p>
+            <h3 class="post-title"><a class="post-link" href="news-nip-philosophy.html">NIP: A Philosophy That Places the Value of Life at the Center</a></h3>
+            <p class="post-text">Our voluntary program embodies an integrated vision of the future.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
           <article class="post" data-cat="about-us">
             <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-isuschem.jpg" alt="" loading="lazy" decoding="async"></div>
             <p class="post-cat bp-meta"><span>About us</span><time datetime="2026-09-22">22 September 2026</time></p>
@@ -304,80 +339,329 @@
             <p class="post-text">ROELMI HPC and the Italbiotec Consortium are the new strategic partners. Volano and PZC Lex are the advisors for the transaction.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
-          <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-beaulixir.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span class="press-tag">Press</span><span>Tech Press</span><time datetime="2026-09-11">11 September 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="news-beaulixir.html">Beaulixir<sup class="reg">®</sup>: a botanical answer to hair loss</a></h3>
-            <p class="post-text">Hair loss is a very common concern and is not simply a cosmetic issue.</p>
-            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </article>
-          <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-longevity.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>Tech Press</span><time datetime="2026-08-26">26 August 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Beyond Longevity: Full Spectrum Hyaluronans for Healthy Aging</a></h3>
-            <p class="post-text">Healthy aging is no longer defined solely by longevity: the ExceptionHYAL<sup class="reg">®</sup> line supports vitality, mobility and quality of life.</p>
-            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </article>
-          <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-pigments.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>Tech Press</span><time datetime="2026-08-03">3 August 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Innovative Pigment Technologies for Color Cosmetics</a></h3>
-            <p class="post-text">Discover how innovative pigment technologies are shaping the future of sustainable color cosmetics.</p>
-            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </article>
-          <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-fermentation.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>Tech Press</span><time datetime="2026-08-03">3 August 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Precision Bio-Fermentation: the future of actives</a></h3>
-            <p class="post-text">Precision bio-fermentation is redefining the future of dermocosmetics by combining high biological efficacy, ingredient standardization, and the environment.</p>
-            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </article>
-          <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-celus-bi.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>Tech Press</span><time datetime="2026-06-24">24 June 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Celus-Bi<sup class="reg">®</sup> Feel: microplastic-free solutions for EU cosmetics regulation compliance</a></h3>
-            <p class="post-text">The cosmetics industry is entering a new phase, shaped by sustainability priorities and increasingly strict environmental regulations.</p>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-5.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-06-19">19 June 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-in-cosmetics-asia-2026.html">in-cosmetics Asia 2026</a></h3>
+            <p class="post-text">ROELMI HPC is thrilled to be present at in-cosmetics Asia, from November 3rd to 5th, 2026, at booth AA71.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
           <article class="post" data-cat="events">
             <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-cosmetic-360.jpg" alt="" loading="lazy" decoding="async"></div>
             <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-06-19">19 June 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Cosmetic 360</a></h3>
-            <p class="post-text">ROELMI HPC is glad to announce its participation at Cosmetic 360, on October 14-15, 2026, at the Carrousel du Louvre in Paris.</p>
+            <h3 class="post-title"><a class="post-link" href="event-cosmetic-360.html">Cosmetic 360</a></h3>
+            <p class="post-text">ROELMI HPC is glad to announce its participation at Cosmetic 360.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
           <article class="post" data-cat="events">
             <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-supplyside.jpg" alt="" loading="lazy" decoding="async"></div>
             <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-06-18">18 June 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">SupplySide Global 2026</a></h3>
-            <p class="post-text">ROELMI USA is glad to announce its participation at SupplySide Global 2026, on October 28-30, 2026, at booth 6072, Mandalay Bay in Las Vegas.</p>
+            <h3 class="post-title"><a class="post-link" href="event-supplyside-global-2026.html">SupplySide Global 2026</a></h3>
+            <p class="post-text">ROELMI USA is glad to announce its participation at SupplySide Global 2026.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
           <article class="post" data-cat="events">
             <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-korea.jpg" alt="" loading="lazy" decoding="async"></div>
             <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-05-20">20 May 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">In-cosmetics Korea 2026</a></h3>
+            <h3 class="post-title"><a class="post-link" href="event-in-cosmetics-korea-2026.html">In-cosmetics Korea 2026</a></h3>
             <p class="post-text">ROELMI KOREA is thrilled to invite you to in-cosmetics Korea, the leading exhibition for personal care ingredients in Korea.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-13.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-04-23">23 April 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-nyscc-suppliers-day-2026.html">NYSCC Suppliers’ Day 2026</a></h3>
+            <p class="post-text">ROELMI HPC is excited to invite you to The Suppliers’ Day 2026 at booth 424 in New York City, organized by New York Society of Cosmetic Chemists.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-11.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-04-07">7 April 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-vitafoods-europe-2026.html">ROELMI HPC at Vitafoods Europe 2026</a></h3>
+            <p class="post-text">ROELMI HPC is excited to participate in Vitafoods Europe 2026, at Fira Gran Via, Barcelona, from May 5th to 7th, 2026.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-17.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-03-10">10 March 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-pchi-2026.html">PCHI 2026</a></h3>
+            <p class="post-text">Join us at PCHi, taking place from 18 to 20 March at Hangzhou Grand Convention and Exhibition Center (China).</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-18.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-03-09">9 March 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-in-cosmetics-global-2026.html">in-cosmetics Global 2026</a></h3>
+            <p class="post-text">Join us at in-cosmetics Global, taking place from 14 to 16 April at Paris Expo Porte de Versailles (France).</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/polvere-6.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2026-02-17">17 February 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-expo-west-2026.html">Natural Products Expo West 2026</a></h3>
+            <p class="post-text">Natural Products Expo West is an event dedicated to the natural and organic industry, which for 45 years has been a benchmark for the sector’s growth.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
           <article class="post" data-cat="about-us">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/sole24ore.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>About us</span><time datetime="2026-04-15">15 April 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">Company stories — Il Sole 24 Ore</a></h3>
-            <p class="post-text">ROELMI HPC has chosen to join the “Businesses for People and Society” Manifesto, a UN-backed initiative.</p>
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-employer-branding.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2026-01-21">21 January 2026</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-employer-branding-awards-2025.html">ROELMI HPC: named finalist at the 2025 Employer Branding Awards</a></h3>
+            <p class="post-text">ROELMI HPC has been selected as a finalist in the third edition of the Employer Branding Awards.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="events">
+            <div class="post-thumb" aria-hidden="true"><img src="images/texture/texture-16.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Events</span><time datetime="2025-12-09">9 December 2025</time></p>
+            <h3 class="post-title"><a class="post-link" href="event-cosmetagora-2026.html">Cosmet’Agora 2026</a></h3>
+            <p class="post-text">Organized by the French Society of Cosmetology, Cosmet’Agora has, over the past 18 years, established itself as a must-attend event in the field of cosmetic formulation.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-two-facilities.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2025-02-06">6 February 2025</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-two-new-facilities.html">ROELMI HPC opens two new facilities</a></h3>
+            <p class="post-text">ROELMI HPC is pleased to announce the opening of two new facilities focused on clean technologies in Italy.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-brasca.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2024-12-02">2 December 2024</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-unites-for-excellence.html">Unites for Excellence: Empowering Innovation and Growth in Health &amp; Personal Care</a></h3>
+            <p class="post-text">Effective from January 1st, 2025, BRASCA will be merged into ROELMI HPC.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-manifesto.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2024-07-02">2 July 2024</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-un-global-compact-manifesto.html">Manifesto “Imprese per le Persone e la Società” – UN Global Compact</a></h3>
+            <p class="post-text">ROELMI HPC has signed the “Businesses for People and Society” Manifesto, drafted by the UN Global Compact Network Italy.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-benefit-company.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2024-06-05">5 June 2024</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-benefit-company.html">We are Benefit Company</a></h3>
+            <p class="post-text">ROELMI HPC and SynBalance have officially become Benefit Corporations.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-deloitte.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2023-10-31">31 October 2023</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-deloitte-best-managed-companies-2023.html">Deloitte Best Managed Companies 2023</a></h3>
+            <p class="post-text">ROELMI HPC is among the winners of the sixth edition of the Best Managed Companies Award.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-sole-october.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2023-10-24">24 October 2023</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-il-sole-24-ore-october-2023.html">ROELMI HPC on Il Sole 24 Ore – October Edition</a></h3>
+            <p class="post-text">We are glad to be mentioned in Italy’s prestigious newspaper, “Il Sole 24 Ore”.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-humana.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2023-06-01">1 June 2023</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-humana-2023.html">2023 Second-hand clothing collection for HUMANA</a></h3>
+            <p class="post-text">ROELMI HPC partners with HUMANA for Second-Hand Clothing Collection.</p>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="about-us">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/news-sole-leaders.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>About us</span><time datetime="2023-05-22">22 May 2023</time></p>
+            <h3 class="post-title"><a class="post-link" href="news-sustainability-leaders-2023.html">ROELMI HPC on Il Sole 24 Ore – Sustainability Leaders 2023</a></h3>
+            <p class="post-text">We are glad to have been selected as one of the “Leaders of Sustainability” by the Italian magazine “Il Sole 24 Ore”.</p>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
           <article class="post" data-cat="tech-press">
-            <div class="post-thumb" aria-hidden="true"><img src="images/blog/equibiotics.jpg" alt="" loading="lazy" decoding="async"></div>
-            <p class="post-cat bp-meta"><span>Tech Press</span><time datetime="2026-03-10">10 March 2026</time></p>
-            <h3 class="post-title"><a class="post-link" href="#">A novel approach to skin conditions</a></h3>
-            <p class="post-text">A new range of postbiotic ingredients, EquiBiotics<sup class="reg">®</sup>, offering an innovative way to prevent and restore skin balance.</p>
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-seidotech-lux.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">5 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-seidotech-lux.html">SeidoTech<sup class="reg">®</sup> Lux</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-seidotech-capillys.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">3 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-seidotech-capillys.html">SeidoTech<sup class="reg">®</sup> Capillys</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-beaulixir.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-beaulixir.html">Beaulixir<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-colorest.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-colorest.html">ColorEST<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-colorglam.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-colorglam.html">ColorGLAM<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-selectsieve-hope.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-hope.html">SelectSIEVE<sup class="reg">®</sup> HopE</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-selectsieve-glitter.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-glitter.html">SelectSIEVE<sup class="reg">®</sup> Glitter</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/selectsieve-libra.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-libra.html">SelectSIEVE<sup class="reg">®</sup> Libra</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-selectsieve-rainbow.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">4 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-rainbow.html">SelectSIEVE<sup class="reg">®</sup> Rainbow</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-selectsieve-zen.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-zen.html">SelectSIEVE<sup class="reg">®</sup> Zen</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/selectsieve-apple.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-apple.html">SelectSIEVE<sup class="reg">®</sup> Apple</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/selectsieve-optichol.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">5 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-selectsieve-optichol.html">SelectSIEVE<sup class="reg">®</sup> OptiChol</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-principhyal-aurora.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-principhyal-aurora.html">PrincipHYAL<sup class="reg">®</sup> Aurora</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/principhyal-signal-10.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-principhyal-signal-10.html">PrincipHYAL<sup class="reg">®</sup> Signal-10</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/principhyal-cube3.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-principhyal-cube3.html">PrincipHYAL<sup class="reg">®</sup> Cube3</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/exceptionhyal-jump.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">3 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-exceptionhyal-jump.html">ExceptionHYAL<sup class="reg">®</sup> Jump</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/celus-bi-feel.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">3 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-celus-bi-feel.html">Celus-Bi<sup class="reg">®</sup> Feel</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-exceptionhyal-blossom.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">4 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-exceptionhyal-blossom.html">ExceptionHYAL<sup class="reg">®</sup> Blossom</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-equibiotics-lrh.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">4 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-equibiotics-lrh.html">EquiBiotics<sup class="reg">®</sup> LRh</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-equibiotics-la.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">4 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-equibiotics-la.html">EquiBiotics<sup class="reg">®</sup> LA</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-defensowin.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-defensowin.html">DefensoWin<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/exceptionhyal-relief.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-exceptionhyal-relief.html">ExceptionHYAL<sup class="reg">®</sup> Relief</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/exceptionhyal-star.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">6 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-exceptionhyal-star.html">ExceptionHYAL<sup class="reg">®</sup> Star</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/exceptionhyal-wink.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">3 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-exceptionhyal-wink.html">ExceptionHYAL<sup class="reg">®</sup> Wink</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-cerafluid.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">3 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-cerafluid.html">CeraFluid<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-cytofruit.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">2 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-cytofruit.html">CytoFruit<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/blog/press-technohyal-hyapearl.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-technohyal-hyapearl.html">TechnoHYAL HyaPearl</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/emotion-light.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">4 publications</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-emotion.html">EMotion<sup class="reg">®</sup></a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/abwax-sunflower.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-abwax-mimic-beeswax.html">Abwax<sup class="reg">®</sup> Mimic Beeswax</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/abwax-revomul.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-abwax-revomul.html">Abwax<sup class="reg">®</sup> Revomul</a></h3>
+            <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </article>
+          <article class="post" data-cat="tech-press">
+            <div class="post-thumb" aria-hidden="true"><img src="images/prodotti/key-benefits/idrawax-revo.jpg" alt="" loading="lazy" decoding="async"></div>
+            <p class="post-cat bp-meta"><span>Tech Press</span><span class="bp-count">1 publication</span></p>
+            <h3 class="post-title"><a class="post-link" href="press-idrawax-revo.html">Idrawax<sup class="reg">®</sup> Revo</a></h3>
             <span class="post-more" aria-hidden="true"><span class="post-more-text">Read more</span><span class="post-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </article>
         </div>
 
         <div class="bp-empty" id="bpEmpty" hidden>
-          <p>No news match your search. Try another word or category.</p>
+          <p>Nothing matches your search. Try another word or category.</p>
           <button class="btn btn--outline" type="button" id="bpReset">Show all news</button>
         </div>
 
@@ -537,7 +821,7 @@
           <a href="cookie-policy.html">Cookie Policy</a>
           <button class="ft-cookie-btn" type="button" data-consent-open>Cookie settings</button>
           <a href="#">Terms &amp; Conditions</a>
-          <a href="#" class="ft-pdf">AI Disclaimer (PDF)</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
+          <a href="#" class="ft-pdf">AI Disclaimer</a>   <!-- PDF della cliente da scaricare: quando arriva, href al file + download -->
         </nav>
         <button class="motion-toggle ft-motion" type="button" aria-pressed="false" data-motion-toggle>
           <svg class="ic-stop" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.5" height="9"/><rect x="7.5" y="1.5" width="2.5" height="9"/></svg>
