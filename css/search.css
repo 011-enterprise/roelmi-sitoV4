@@ -3,6 +3,7 @@
    genera-ricerca-404.js. Apertura .page-hero comune (base.css), percorso e
    pillole dei filtri da blog-page.css (.bp-*). Qui: campo nel vetro, elenco
    dei risultati, ricerche frequenti.
+   404 (.nf-*, in fondo): una schermata, "404" con la goccia del logo.
    Contrasti: Hard Grey su Ricepaper 16:1, grigio secondario 6.2:1, pillola
    scelta Ricepaper su Ocean 4.69:1; nel vetro solo Hard Grey (≥ 8:1)
    ========================================================================== */
@@ -35,13 +36,6 @@
 /* Il contorno di focus è quello della pillola intera */
 .page-stage-glass.glass .se-search .pill-input:focus-visible {
   outline: none;
-}
-
-.se-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -236,14 +230,87 @@
     width: auto;
     padding-inline: 1.1rem;
   }
-
-  .se-actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 /* Senza JS la ricerca non può funzionare: restano le pagine principali */
 .no-js .se-popular {
   display: none;
+}
+
+/* ==========================================================================
+   404 — una schermata: "4 goccia 4", titolo, ricerca, ritorno alla home.
+   Tutto centrato e senza foto (scelta di Chiara, 22/12/2026: unica pagina
+   senza l'apertura .page-hero). Fondo Ricepaper con il gradiente Cerulean
+   comune (.page-grad-bg) nella metà bassa: il numero e la goccia restano sul
+   chiaro. Contrasti: Hard Grey su Cerulean 8.9:1; il campo di ricerca ha il
+   fondo Ricepaper
+   ========================================================================== */
+.nf {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + 1rem);
+  background-image: none;   /* niente macchie pastello di theme-soft */
+}
+
+.nf-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Il numero segue larghezza E altezza della finestra: la ricerca resta
+   visibile senza scorrere anche sui portatili bassi */
+.nf-digits {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.05em;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, min(40vw, 32vh), 20rem);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: 0;
+}
+
+/* Goccia un po' più alta delle cifre, appoggiata sulla stessa riga */
+.nf-drop {
+  flex: none;
+  width: 0.57em;
+  height: 0.84em;
+}
+
+.nf-title {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-title);
+}
+
+.nf-text {
+  max-width: 46ch;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.nf .se-search {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.nf .se-search .pill-field {
+  background-color: var(--ricepaper);
+  text-align: left;
+}
+
+.nf .pill-input::placeholder {
+  color: var(--hard-grey);
+}
+
+.nf-home {
+  margin-top: 1rem;
 }

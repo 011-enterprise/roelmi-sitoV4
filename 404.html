@@ -206,35 +206,23 @@
   <main id="main" tabindex="-1">
     <span id="top"></span>
 
-    <!-- 1 · APERTURA — modello comune .page-hero (base.css) con ricerca e ritorno alla home -->
-    <section class="page-hero se-hero section theme-soft grain" aria-labelledby="nf-title">
-      <div class="page-grad-bg page-grad-bg--olive" aria-hidden="true">
+    <!-- 404 con la goccia (22/12/2026, scelta di Chiara): UNA schermata, senza
+         percorso, foto ed elenco. Lo zero è la goccia del logo (#logo-roelmi-drop);
+         il numero è decorativo, per lo screen reader c'è "Error 404" -->
+    <section class="nf section theme-soft grain" aria-labelledby="nf-title">
+      <div class="page-grad-bg" aria-hidden="true">
         <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
           <defs>
-            <filter id="seHeroBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="80"/></filter>
+            <filter id="nfBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="80"/></filter>
           </defs>
-          <path class="page-grad-blob" d="M560 250C800 110 1190 80 1390 200C1560 300 1540 560 1430 730C1300 910 980 970 760 905C560 850 430 720 440 560C450 430 420 330 560 250Z" filter="url(#seHeroBlur)"/>
+          <path class="page-grad-blob" d="M300 540C500 400 720 450 920 400C1140 345 1400 440 1420 640C1440 830 1190 960 930 975C680 990 380 950 250 820C150 720 180 620 300 540Z" filter="url(#nfBlur)"/>
         </svg>
       </div>
-      <div class="container">
-        <nav class="bp-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#top" aria-current="page">Page not found</a></li>
-          </ol>
-        </nav>
-
-        <div class="page-stage">
-          <div class="page-stage-media" aria-hidden="true">
-            <img src="images/texture/polvere-12.jpg" alt="" decoding="async" fetchpriority="high">
-          </div>
-          <div class="page-stage-glass glass">
-            <div class="page-stage-title eyebrow-head">
-              <span class="eyebrow">Error 404</span>
-              <h1 class="eyebrow-head-title" id="nf-title"><span>We can’t find this page</span>
-            </h1></div>
-            <p class="page-stage-lead">It may have been moved, or the address may be incorrect. Search the site or go back to the home page.</p>
-            <form class="se-search" role="search" aria-label="Search the whole site" action="search.html" method="get">
+      <div class="container nf-inner">
+        <p class="nf-code"><span class="sr-only">Error 404</span><span class="nf-digits" aria-hidden="true"><span>4</span><svg class="nf-drop" viewBox="0 0 291.5 430" focusable="false"><use href="#logo-roelmi-drop"/></svg><span>4</span></span></p>
+        <h1 class="nf-title" id="nf-title">We can’t find this page</h1>
+        <p class="nf-text">It may have been moved, or the address may be incorrect. Search the site or go back to the home page.</p>
+        <form class="se-search" role="search" aria-label="Search the whole site" action="search.html" method="get">
               <label class="sr-only" for="nfSearch">Search ingredients, formulas, news and pages</label>
               <div class="pill-field">
                 <svg class="se-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -242,50 +230,7 @@
                 <button class="pill-submit" type="submit">Search</button>
               </div>
             </form>
-            <div class="se-actions">
-              <a class="btn btn--outline" href="index.html">Back to home</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 · PAGINE PRINCIPALI — stesso elenco della Ricerca -->
-    <section class="se-results section theme-light grain" aria-labelledby="nf-links">
-      <div class="container">
-        <h2 class="se-title" id="nf-links">Start from here</h2>
-        <ul class="se-list">
-          <li class="se-item">
-            <div class="se-body">
-              <h3 class="se-name"><a class="se-link" href="ingredient-finder.html">Ingredient Finder</a></h3>
-              <p class="se-text">Our full portfolio of active and functional ingredients.</p>
-            </div>
-          </li>
-          <li class="se-item">
-            <div class="se-body">
-              <h3 class="se-name"><a class="se-link" href="formulation-area.html">Formulation Area</a></h3>
-              <p class="se-text">Formulas developed by the ROELMI HPC lab with our ingredients.</p>
-            </div>
-          </li>
-          <li class="se-item">
-            <div class="se-body">
-              <h3 class="se-name"><a class="se-link" href="about.html">About us</a></h3>
-              <p class="se-text">Who we are and the story behind our name.</p>
-            </div>
-          </li>
-          <li class="se-item">
-            <div class="se-body">
-              <h3 class="se-name"><a class="se-link" href="blog.html">Blog</a></h3>
-              <p class="se-text">News, exhibitions and the science behind our ingredients.</p>
-            </div>
-          </li>
-          <li class="se-item">
-            <div class="se-body">
-              <h3 class="se-name"><a class="se-link" href="contact.html">Contact</a></h3>
-              <p class="se-text">Write to our team or find the office nearest to you.</p>
-            </div>
-          </li>
-        </ul>
+        <a class="btn btn--outline nf-home" href="index.html">Back to home</a>
       </div>
     </section>
   </main>
